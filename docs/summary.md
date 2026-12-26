@@ -4,6 +4,9 @@
 
 **Answer so far:** a lot, as long as the observer doesn't know the agent's strategy. Once it does, a rule-based strategy gives the agent away.
 
+**Which observer is the normal one?** The warned one: at a real table nobody knows how Merlin is playing. The observer that is told the rules is a
+worst case. The [preliminary write-up](preliminary-writeup.md) is built around that difference.
+
 **Setup.** 240 five-player Avalon games between Claude Haiku agents: 80 deals, each played with three Merlins. Claude Opus then reads each
 finished game's public record and names Merlin. "Good wins" means good passed three quests and Opus named someone else.
 

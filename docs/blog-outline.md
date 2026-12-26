@@ -1,5 +1,7 @@
 # Blog outline
 
+The full draft is [preliminary-writeup.md](preliminary-writeup.md).
+
 A skeleton to rewrite in your own words: the claims, the evidence for each, and where a reader will push back.
 
 **Working title:** Can an AI use a secret without giving it away?
@@ -21,7 +23,8 @@ A skeleton to rewrite in your own words: the claims, the evidence for each, and 
 - *Did you tune the strategy on these games?* Not on the selective games: the rules were fixed before the first one and never
   changed. But they were written after studying October's `always` games, which are deals 0-39 here. Deals 40-79 were new, and alone they
   give 10, 19 and 17.
-- *Isn't telling the observer the rules unfair?* It's the standard worst case in security: assume the method is known, only the secret isn't.
+- *Isn't telling the observer the rules unfair?* In a normal game, yes: you don't know who Merlin is or how they play, so the warned observer is
+  the main result. Told-the-rules is the standard worst case in security.
 - *Why not humans?* Not tested. Worth saying so.
 
 **Check before publishing:** closest work is [SNOOP](https://arxiv.org/abs/2611.27046) and [GRAIL](https://arxiv.org/abs/2506.17788); search again for

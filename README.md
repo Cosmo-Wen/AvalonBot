@@ -20,7 +20,8 @@ helped, and how much of it leaked.
 - **Hiding one channel moves the leak to the next.** With the talk rewritten, votes gave Merlin away; with the votes blended, its
   proposals did. These were tests on finished games.
 - **Using the secret selectively works, until the observer knows the rules.** On 80 deals, good beat a warned observer 39 times with a selective
-  Merlin and 16 with one that always uses the secret. Told the rules, the observer cut 39 to 11. [One-page summary](docs/summary.md)
+  Merlin and 16 with one that always uses the secret. Told the rules, the observer cut 39 to 11. [One-page summary](docs/summary.md),
+  [preliminary write-up](docs/preliminary-writeup.md)
 
 ## Layout
 

@@ -67,7 +67,8 @@ The rewritten-talk and blended-vote rows come from edited transcripts of finishe
 **Before any new experiment, ask: does it change how much Merlin helps, or how much Merlin gives away?** If neither, it is parked.
 
 - **Finish line, reached 2026-12-26:** the three policies are compared. Write it up before any new Merlin.
-- **From now on, test against an observer that knows the policy too.** A strategy that only works while unknown is a second secret.
+- **Say what the observer knows about the strategy.** Not knowing it is the normal game and stays the main test. Knowing it exactly is the
+  worst case, and is reported next to it.
 - **Fix the test before the run**, state the call cost, and screen cheaply before playing full games.
 - **Always use the same observer**, and always warn it. A secret that is safe from a naive observer isn't safe.
 - **Report whatever comes out.** No outcome above is a failure.

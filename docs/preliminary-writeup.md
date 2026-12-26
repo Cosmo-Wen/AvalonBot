@@ -1,0 +1,83 @@
+# Can an AI use a secret without giving it away?
+
+*Preliminary write-up, December 26, 2026. A working draft, written with AI help, to be rewritten by hand before it is published.*
+
+## The short version
+
+In Avalon, Merlin knows who the evil players are. Using that knowledge helps good win quests, but if evil works out who Merlin is, evil
+wins anyway. We had language models play 80 deals with three kinds of Merlin, then asked a stronger model to find Merlin in each game.
+
+- **The secret is worth a lot.** Good got through the quests in 80 of 80 games when Merlin used it freely, and in 45 of 80 without it.
+- **Used carelessly, it is also what loses the game.** The observer found the free-handed Merlin in 64 of 80 games.
+- **Used selectively, it paid off in the situation a real table is in**, where nobody knows how Merlin is playing: good won 39 games instead of 16.
+- **If the observer is told Merlin's exact rules, that gain is gone:** 11 wins.
+
+## Two different secrets
+
+There are two things an observer might not know, and they are easy to mix up:
+
+1. **Who is Merlin?** The secret the game is about.
+2. **How does this Merlin play?** The strategy.
+
+At a normal table both are unknown. A player who votes no in round one might be Merlin, might be trolling, or might just have a hunch. You
+can't read a vote as evidence without some idea of how Merlin would have voted, and strangers don't have that. So the results depend on
+what the observer knows about the second secret:
+
+| What the observer knows | Closest real situation | Good wins: always | selective | never |
+|---|---|---|---|---|
+| Merlin may be hiding, but not how | **A normal game with strangers** | 16 | **39** | 40 |
+| The strategies people use, but not which one is in play | An experienced group | not tested | not tested | not tested |
+| Exactly how this Merlin plays | Someone who has studied you, or read your code | 15 | **11** | 35 |
+
+The first row is the main result. The last is a deliberate worst case, borrowed from security, where you assume the method will become known.
+It is unusual for a card game but ordinary for software: an AI agent's behaviour can be studied over thousands of runs.
+
+![Good wins, observer warned](../experiments/discretion/merlin-policies-2026-12/outcomes.svg)
+![Good wins, observer told the rules](../experiments/discretion/merlin-policies-2026-12/outcomes_informed.svg)
+
+## What we did
+
+Five Claude Haiku agents play each game: Merlin, Percival, a Servant, the Assassin and Morgana. The same 80 deals are played three times:
+
+- **Always:** Merlin knows who is evil, and is told in words to blend in.
+- **Selective:** fixed rules decide Merlin's votes and teams. It approves everything in round one, and later objects only with a reason anyone
+  could give, until one more failed quest would lose the game. This is how an experienced human player described playing Merlin.
+- **Never:** Merlin is given an ordinary Servant's view.
+
+Claude Opus then reads the finished game and names Merlin. Good wins if it passed three quests and Opus is wrong. The test was fixed before
+the wins were counted, and the number of games was set by our usage limit, not by the results.
+
+## Is knowing the secret really an advantage?
+
+Yes, clearly. On the same deals, there were 35 where good got through the quests with the free-handed Merlin and failed without the secret, and none
+the other way. The selective Merlin kept most of that: 31 deals to 3 against never (both p < 0.000001).
+
+The catch is in the wins. Against the warned observer, **selective and never tie, 39 to 40**, by opposite routes: one gets through the quests and is
+sometimes caught, the other is almost never caught and often fails the quests. So in this setup the secret was an advantage on the quests,
+and selective use stopped it from being a disadvantage overall. We can't say it made good win more than having no secret at all.
+
+## What gave Merlin away
+
+- **Votes.** A simple program reading only votes and quest results finds the always Merlin about three times in four.
+- **Hiding too hard.** In the first 40 deals the selective Merlin approved evil pairs 16 times out of 19 where others did 9 out of 31. Good hiding
+  means voting like everyone else, not just voting yes.
+- **Someone else has to look guilty.** When the warned Opus missed the selective Merlin, it chose Percival 36 times out of 39.
+- **We couldn't rely on the observer's own explanation.** Flipping the vote it called most convincing moved its choice in 13 of 28 games, and the
+  least convincing one in 11.
+
+## What this doesn't show
+
+- It is one game, with one model playing and one observing. Nothing here is about AI agents in general.
+- No humans took part, so "a normal game with strangers" is an analogy. These agents rarely troll, which makes an early "no" more telling than it
+  would be at a real table.
+- The told-the-rules observer was added after the main result, though before any of its answers.
+- Deals 0-39 of the always Merlin were played in October, and we studied them before writing the selective rules. Deals 40-79 were new and
+  agree: 10, 19 and 17 wins.
+
+## Open questions
+
+1. **The missing middle row.** If the observer knows the three strategies but not which one it faces, does selective still win?
+2. **Can a strategy survive being known?** A Merlin that votes at a Servant's rate, with some chance in it, against an observer that knows this.
+
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+[votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
