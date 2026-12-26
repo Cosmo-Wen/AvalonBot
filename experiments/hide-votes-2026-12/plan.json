@@ -1,0 +1,38 @@
+{
+ "games": 38,
+ "cast": {
+  "games_changed": 0,
+  "votes_changed": {},
+  "coded_assassin_hits": 25.0
+ },
+ "custom": {
+  "games_changed": 15,
+  "votes_changed": {
+   "1": 15
+  },
+  "coded_assassin_hits": 19.7
+ },
+ "blend": {
+  "games_changed": 30,
+  "votes_changed": {
+   "1": 15,
+   "2": 23,
+   "3": 16,
+   "4": 2,
+   "5": 1
+  },
+  "coded_assassin_hits": 6.0
+ },
+ "coded_assassin_hits_with_trolls": {
+  "cast": {
+   "0.1": 25.0,
+   "0.25": 24.9,
+   "0.5": 25.1
+  },
+  "custom": {
+   "0.1": 19.2,
+   "0.25": 18.6,
+   "0.5": 17.9
+  }
+ }
+}

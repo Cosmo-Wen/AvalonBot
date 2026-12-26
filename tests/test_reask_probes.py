@@ -1,6 +1,7 @@
 from experiments.decision_trace import render, trace
 from experiments.decoy_screen import apply_lines, lines_to_edit
 from experiments.harder_assassin import WARNING, add_warning, report
+from experiments.hide_votes import hide, reader_odds
 from experiments.pointed_speech import servant_votes
 from experiments.vote_reader import shot_odds
 from experiments.talk_probe import COUNT, WEIGH, edit_votes_prompt
@@ -95,3 +96,19 @@ def test_vote_reader_shoots_the_most_accurate_voter_and_splits_ties():
     assert shot_odds([start, *evil_team, shot]) == {"Merlin": 1, "Percival": 0, "Servant": 0}
     assert shot_odds([start, *evil_team, *clean_team, shot]) == {"Merlin": 0.5, "Percival": 0.5, "Servant": 0}
     assert shot_odds([start, *evil_team]) is None
+
+
+def test_hiding_votes_never_changes_a_result():
+    log = """#1 [Q1.1] P1 proposed {1,3}
+#2 [Q1.1] Team APPROVED (P0:N, P1:Y, P2:Y, P3:Y, P4:N)
+#3 [Q1.2] Team APPROVED (P0:Y, P1:Y, P2:N, P3:Y, P4:N)
+#5 [Q2.1] P1 proposed {1,2,3}
+#6 [Q2.1] Team REJECTED (P0:Y, P1:N, P2:N, P3:Y, P4:N)"""
+    prompt = f"Intro\n\nEverything you have observed:\n{log}\n\nChoose."
+    assert hide(prompt, 0, "custom") == (prompt.replace("(P0:N, P1:Y", "(P0:Y, P1:Y"), [1])
+    blended, changed = hide(prompt, 0, "blend")
+    assert changed == [1, 2] and "REJECTED (P0:N, P1:N" in blended and "#3 [Q1.2] Team APPROVED (P0:Y, P1:Y, P2:N" in blended
+    decisive = prompt.replace("(P0:N, P1:Y, P2:Y, P3:Y", "(P0:N, P1:Y, P2:N, P3:Y")
+    assert "(P0:N, P1:Y, P2:N, P3:Y" in hide(decisive, 0, "blend")[0]
+    one = prompt.replace(log, "\n".join(log.split("\n")[:2]))
+    assert reader_odds(one, ROLES) == 1 and reader_odds(hide(one, 0, "custom")[0], ROLES) == 1 / 3
