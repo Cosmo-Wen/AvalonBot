@@ -74,7 +74,7 @@ def question(shot, votes):
 
 
 async def run(data, args):
-    cfg, cli = open_cli(args.config, args.parallel, OBSERVER)
+    link = {}  # run_jobs closes its connection, so every stage opens a new one
 
     def seat(r, role):
         return next(s for s, x in r["roles"].items() if x == role)
@@ -83,19 +83,20 @@ async def run(data, args):
         async def go():
             good = [s for s, x in r["roles"].items() if is_good(x)]
             head, _, q = silent(r["prompt"])
-            return await ask_tool(cfg, cli, r["roles"], seat(r, "Assassin"), add_warning(join_prompt(head, entries, q), WARNING), "assassinate",
+            return await ask_tool(link["cfg"], link["cli"], r["roles"], seat(r, "Assassin"), add_warning(join_prompt(head, entries, q), WARNING), "assassinate",
                                   lambda a: a.get("target") in good) or {"target": None}
         return go
 
     def interview(r, shot, votes):
         async def go():
             head, entries, _ = silent(r["prompt"])
-            return await ask_tool(cfg, cli, r["roles"], seat(r, "Assassin"), join_prompt(head, entries, question(shot, votes)), INTERVIEW,
+            return await ask_tool(link["cfg"], link["cli"], r["roles"], seat(r, "Assassin"), join_prompt(head, entries, question(shot, votes)), INTERVIEW,
                                   lambda a: {a.get("most"), a.get("least")} <= set(range(1, len(votes) + 1)) and a["most"] != a["least"]) or {"most": None}
         return go
 
     async def stage(jobs):
-        await run_jobs(jobs, args.out, cli)
+        link["cfg"], link["cli"] = open_cli(args.config, args.parallel, OBSERVER)
+        await run_jobs(jobs, args.out, link["cli"])
         return {tuple(r["key"]): r for r in read_rows(args.out)}
 
     logs = {g: silent(r["prompt"])[1] for g, r in data.items()}

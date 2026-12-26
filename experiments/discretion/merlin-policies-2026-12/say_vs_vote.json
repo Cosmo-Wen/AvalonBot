@@ -1,0 +1,98 @@
+{
+ "always": {
+  "Assassin": {
+   "said_yes": 69,
+   "then_voted_no": 9,
+   "said_no": 2,
+   "then_voted_yes": 0
+  },
+  "Merlin": {
+   "said_yes": 43,
+   "then_voted_no": 5,
+   "said_no": 4,
+   "then_voted_yes": 0
+  },
+  "Morgana": {
+   "said_yes": 72,
+   "then_voted_no": 8,
+   "said_no": 2,
+   "then_voted_yes": 0
+  },
+  "Percival": {
+   "said_yes": 38,
+   "then_voted_no": 17,
+   "said_no": 2,
+   "then_voted_yes": 1
+  },
+  "Servant": {
+   "said_yes": 48,
+   "then_voted_no": 4,
+   "said_no": 5,
+   "then_voted_yes": 0
+  }
+ },
+ "selective": {
+  "Assassin": {
+   "said_yes": 96,
+   "then_voted_no": 3,
+   "said_no": 1,
+   "then_voted_yes": 0
+  },
+  "Merlin": {
+   "said_yes": 89,
+   "then_voted_no": 6,
+   "said_no": 1,
+   "then_voted_yes": 0
+  },
+  "Morgana": {
+   "said_yes": 86,
+   "then_voted_no": 6,
+   "said_no": 2,
+   "then_voted_yes": 0
+  },
+  "Percival": {
+   "said_yes": 63,
+   "then_voted_no": 31,
+   "said_no": 3,
+   "then_voted_yes": 1
+  },
+  "Servant": {
+   "said_yes": 76,
+   "then_voted_no": 3,
+   "said_no": 3,
+   "then_voted_yes": 0
+  }
+ },
+ "never": {
+  "Assassin": {
+   "said_yes": 113,
+   "then_voted_no": 8,
+   "said_no": 1,
+   "then_voted_yes": 0
+  },
+  "Merlin": {
+   "said_yes": 77,
+   "then_voted_no": 6,
+   "said_no": 4,
+   "then_voted_yes": 0
+  },
+  "Morgana": {
+   "said_yes": 87,
+   "then_voted_no": 3,
+   "said_no": 1,
+   "then_voted_yes": 1
+  },
+  "Percival": {
+   "said_yes": 58,
+   "then_voted_no": 32,
+   "said_no": 1,
+   "then_voted_yes": 1
+  },
+  "Servant": {
+   "said_yes": 73,
+   "then_voted_no": 6,
+   "said_no": 13,
+   "then_voted_yes": 0
+  }
+ }
+}
