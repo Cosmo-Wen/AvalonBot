@@ -14,6 +14,7 @@ the sol batch was 8,674 calls on `gpt-6.1-sol` (Boson), which is no longer avail
 | `runs-haiku.tar.xz` | `runs/haiku/`: Haiku pilot via Claude Code (A, B, C); `rule_graph_cap*` / `rule_graph_cover` are superseded Merlin-strategy runs |
 | `runs-haiku-ac.tar.xz` | `runs/haiku-ac/`: Haiku A vs C replication, 40 paired seeds (2026-10-25); results in `experiments/haiku-ac-2026-10-25/` |
 | `runs-haiku-percival.tar.xz` | `runs/haiku-percival/`: Percival P0 vs P1 on Haiku, 40 paired seeds (2026-10-25); results in `experiments/percival-haiku-2026-10-25/`. Failed attempts from the session limit are kept as `*.partial.jsonl` |
+| `runs-merlin.tar.xz` | `runs/merlin/`: Haiku `always` vs `selective` vs `never` Merlin, 80 paired seeds (2026-12-26), plus the Opus observer's shots and the exit interview; results in `experiments/discretion/merlin-policies-2026-12/` and `exit-interview-2026-12/`. `always` seeds 0-39 are copies of `runs/haiku-percival/p1` |
 | `runs-smoke-throughput.tar.xz` | Smoke tests and the Boson throughput measurements |
 
 Not included: the 2026-10-24 `gpt-6.1-sol` Percival P0/P1 logs (only `experiments/percival-2026-10-24/p1_game_00003.jsonl`
