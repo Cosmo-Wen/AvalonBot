@@ -69,7 +69,8 @@ The rewritten-talk and blended-vote rows come from edited transcripts of finishe
 
 **Before any new experiment, ask: does it change how much Merlin helps, or how much Merlin gives away?** If neither, it is parked.
 
-- **Finish line, reached 2026-12-26:** the three policies are compared. Write it up before any new Merlin.
+- **First finish line, reached 2026-12-26:** the policies are compared. The [draft](preliminary-writeup.md) stays up to date while experiments go on;
+  nothing is published before mid-January 2027.
 - **Say what the observer knows about the strategy.** Not knowing it is the normal game and stays the main test. Knowing it exactly is the
   worst case, and is reported next to it.
 - **Fix the test before the run**, state the call cost, and screen cheaply before playing full games.

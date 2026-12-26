@@ -245,3 +245,13 @@ def test_the_coin_is_fixed_per_proposal_and_near_its_chance():
     assert all(m.corrects(2, 1, []) == m.corrects(2, 1, []) for m in coins[:50])
     assert abs(sum(m.corrects(2, 1, []) for m in coins) / 2000 - 0.5) < 0.04
     assert abs(sum(m.corrects(3, 1, log) for m in coins) / 2000 - 0.9) < 0.03
+
+
+def test_taking_percival_out_changes_only_those_two_seats():
+    swap = {"Percival": "Servant", "Morgana": "Minion"}
+    for policy in ("always", "never", "mixed"):
+        a, b = load_config(f"configs/arena/merlin_{policy}.yaml"), load_config(f"configs/arena/no_percival/merlin_{policy}.yaml")
+        assert b.merlin_policy == policy and a.condition == b.condition and [s.model for s in a.seats] == [s.model for s in b.seats]
+        for i in range(80):
+            x, y = deal(a, i), deal(b, i)
+            assert [swap.get(r, r) for r in x.role_names] == list(y.role_names) and x.agent_seeds == y.agent_seeds

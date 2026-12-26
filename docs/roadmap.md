@@ -38,6 +38,17 @@ If it goes on, the main test is good wins against the **informed** observer, `mi
 Added after the pilot, before any further game: the same test against `never`, which asks whether the secret is worth having at all. Two tests, so
 a p-value between 0.025 and 0.05 is suggestive only. Pilot games count, since nothing changes after them.
 
+## Without Percival, fixed before its first game (2026-12-26)
+
+When the informed observer missed `mixed`, it named Percival 34 times out of 40. Does Merlin need a decoy at the table to stay hidden?
+A Servant takes Percival's seat and a Minion takes Morgana's; the deals are otherwise the same (`configs/arena/no_percival/`).
+
+**Pilot:** `mixed` and `never`, seeds 0-9, about 1,100 Haiku calls and up to 20 Opus (informed observer). It is only a check that the comparison
+can be measured: go on to 80 deals, with approval, if good passes 3 quests in at least 5 of 10 `mixed` games. Fewer would leave too few shots.
+
+**Tests, if it goes on,** all against the informed observer: (1) how often it finds `mixed` without Percival against with Percival (31 of 71), Fisher's
+exact test on games that reach the shot; (2) good wins, `mixed` against `never` without Percival, exact McNemar.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
@@ -90,4 +101,4 @@ a p-value between 0.025 and 0.05 is suggestive only. Pilot games count, since no
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next:** the write-up. Then, not started: other settings of the coin, to see how much a secret is worth at each level of risk.
+**Next:** the no-Percival pilot. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: other settings of the coin, to see how much a secret is worth at each level of risk.
