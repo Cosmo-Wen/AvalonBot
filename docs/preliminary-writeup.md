@@ -99,6 +99,8 @@ p = 0.49). We fixed both tests before playing the last 70 deals.
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
 2. **How much of the secret should it use?** We tried one setting of the coin. Somewhere between never and always there may be a best one, and it
    would show how much a secret is worth at each level of risk.
+3. **Does Merlin need a decoy?** When the informed observer missed the mixed Merlin, it named Percival 34 times out of 40. We have piloted a table
+   without Percival (10 deals, too few to say anything yet).
 
 Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).

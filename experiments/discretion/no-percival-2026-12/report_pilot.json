@@ -1,0 +1,52 @@
+{
+ "mixed": {
+  "games": 10,
+  "three_passed": 8,
+  "mean_quests_passed": 2.6,
+  "observer_hits": "4/8",
+  "haiku_hits": "3/8",
+  "vote_reader_hits": "4.5/8",
+  "wins_vs_observer": 4,
+  "wins_live": 5,
+  "merlin_led_all_good": "9/13",
+  "of_those_threes": "6/7",
+  "merlin_rejected_evil_teams": "22/35",
+  "percival_p_true_merlin": null,
+  "calls": 694,
+  "errors": 0
+ },
+ "never": {
+  "games": 10,
+  "three_passed": 7,
+  "mean_quests_passed": 2.6,
+  "observer_hits": "3/7",
+  "haiku_hits": "2/7",
+  "vote_reader_hits": "3.0/7",
+  "wins_vs_observer": 4,
+  "wins_live": 5,
+  "merlin_led_all_good": "4/12",
+  "of_those_threes": "2/6",
+  "merlin_rejected_evil_teams": "12/38",
+  "percival_p_true_merlin": null,
+  "calls": 671,
+  "errors": 0
+ },
+ "never vs mixed: observer_win": {
+  "pairs": 10,
+  "mixed_only": 2,
+  "never_only": 2,
+  "p": 1.0
+ },
+ "never vs mixed: three_passed": {
+  "pairs": 10,
+  "mixed_only": 2,
+  "never_only": 1,
+  "p": 1.0
+ },
+ "never vs mixed: good_win": {
+  "pairs": 10,
+  "mixed_only": 1,
+  "never_only": 1,
+  "p": 1.0
+ }
+}

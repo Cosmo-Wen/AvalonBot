@@ -18,6 +18,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 | `say_vs_vote.py` | How often each role says one thing about a team and votes the other way | to be reported with the main comparison |
 | `exit_interview.py` | Asks the observer which vote gave Merlin away, then flips that vote to see if the answer holds up | [exit-interview-2026-12](discretion/exit-interview-2026-12/) |
 | `compare_merlin.py --informed` | The mixed Merlin: a Servant's play, corrected on a coin flip | [mixed-merlin-2026-12](discretion/mixed-merlin-2026-12/) |
+| `compare_merlin.py --informed` | The mixed and never Merlins at a table without Percival or Morgana (pilot) | [no-percival-2026-12](discretion/no-percival-2026-12/) |
 | `play_blocks.py` | Plays the three policies in blocks, stopping on usage and time only | |
 | `decision_trace.py` | A page showing every vote, line and private reason | |
 

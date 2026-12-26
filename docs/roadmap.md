@@ -97,6 +97,7 @@ exact test on games that reach the shot; (2) good wins, `mixed` against `never` 
 | 2026-12-26 | Exit interview | Flipping the vote Opus called most convincing moved its shot in 13 of 28 games, the least convincing in 11. [Results](../experiments/discretion/exit-interview-2026-12/) |
 | 2026-12-26 | Mixed Merlin, pilot | Passed: 3 quests in 9 of 10, informed observer 2 of 9. [Results](../experiments/discretion/mixed-merlin-2026-12/) |
 | 2026-12-26 | Mixed Merlin, 80 deals | Wins against the informed observer 40, against 11 for selective (p < 0.000001) and 35 for never (p = 0.49). [Results](../experiments/discretion/mixed-merlin-2026-12/) |
+| 2026-12-26 | Without Percival, pilot | Passed: 3 quests in 8 of 10 `mixed` games, informed observer 4 of 8 (`never`: 7 of 10, 3 of 7). Next: 80 deals, waiting for approval. [Results](../experiments/discretion/no-percival-2026-12/) |
 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
