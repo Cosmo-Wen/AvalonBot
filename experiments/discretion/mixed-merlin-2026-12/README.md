@@ -16,6 +16,6 @@ and the informed text were fixed at `ca87eec`, before the first game. Seeds 0-9;
 **Both marks are passed. Ten games can't rank the policies:** `mixed` is one win ahead of `never` against the informed observer.
 
 - The coin was obeyed in every vote it covered.
-- When either observer missed, it named Percival 9 times and the Servant 6. Its reasons cite the same things as before (a lone "no", an all-good team), but
+- When either observer missed, it named Percival 10 times and the Servant 5. Its reasons cite the same things as before (a lone "no", an all-good team), but
   now other players do them too.
 - Luck helped: several teams with evil on them passed because evil chose not to fail the quest.

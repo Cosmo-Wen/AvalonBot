@@ -89,4 +89,4 @@ a p-value between 0.025 and 0.05 is suggestive only. Pilot games count, since no
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next, not started:** a selective Merlin that votes at the Servants' rate with some randomness, tested against an observer that knows it does.
+**Next, needs approval:** `mixed` on seeds 10-79, about 4,100 Haiku and up to 140 Opus calls.
