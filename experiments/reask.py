@@ -63,6 +63,7 @@ class AskTransport(ClaudeCLITransport):
 
 async def ask_tool(cfg, cli, roles, seat, prompt, tool, valid):
     r"""Puts `prompt` to this seat exactly as a game would, and returns the tool's arguments (None if unusable)."""
+    spec = tool if isinstance(tool, dict) else get_tool(tool)  # a dict is a tool the games do not have
     role = ARENA_ROLES[roles[seat]]
     agent = AskTransport(player_id=seat, role=role, condition="chat_only", model=cfg.seats[0].model,
                                api_key="claude-cli", cli=cli)
@@ -70,7 +71,7 @@ async def ask_tool(cfg, cli, roles, seat, prompt, tool, valid):
     agent.set_private_info({"role": role, "side": is_good(roles[seat]), "percival_game": "Percival" in roles.values(),
                             "seen_evil": [s for s, r in roles.items() if s != seat and not is_good(r)] if sees_evil else []})
     payload = {"messages": [{"role": "system", "content": agent._build_system_prompt()}, {"role": "user", "content": prompt}],
-               "tools": [get_tool(tool)], "tool_choice": {"type": "function", "function": {"name": tool}}}
+               "tools": [spec], "tool_choice": {"type": "function", "function": {"name": spec["function"]["name"]}}}
     for attempt in range(4):
         try:
             data = await agent._post(payload)
