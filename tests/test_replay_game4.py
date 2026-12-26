@@ -1,5 +1,5 @@
 """
-Reenacts the recorded pilot game 4 (experiments/avalon-llm-haiku-pilot/game4-all-fixes) through
+Reenacts the recorded pilot game 4 (experiments/earlier/avalon-llm-haiku-pilot/game4-all-fixes) through
 each player's own memory and checks the knowledge graphs it builds.
 
 Seats: P0 Merlin, P1 Assassin, P2 and P3 Loyal Servants, P4 Minion. First leader P3.
@@ -18,7 +18,7 @@ from avalon.replay import load_events, load_talk_edges, replay_arena_game
 from avalon.visualize import build_data, render_html
 
 GAME_DIR = os.path.join(
-    os.path.dirname(__file__), "..", "experiments", "avalon-llm-haiku-pilot", "game4-all-fixes"
+    os.path.dirname(__file__), "..", "experiments", "earlier", "avalon-llm-haiku-pilot", "game4-all-fixes"
 )
 EVENTS = load_events(os.path.join(GAME_DIR, "games", "game_00000.jsonl"))
 TALK_EDGES = load_talk_edges(os.path.join(GAME_DIR, "talk_edges.json"))

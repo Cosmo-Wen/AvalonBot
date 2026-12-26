@@ -1,0 +1,23 @@
+# Merlin uses the secret selectively (avalon/merlin.py): rules pick its votes and teams, the model talks.
+# Percival knows the custom, so it reads nothing into quest 1 votes. Everything else matches merlin_always.yaml, seed by seed.
+#   python -m arena run --config configs/arena/merlin_selective.yaml --run-dir runs/merlin/selective
+seats:
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+roles: [Merlin, Percival, Servant, Assassin, Morgana]
+condition: rule_graph
+percival_condition: four_world
+merlin_policy: selective
+num_games: 40
+base_seed: 0
+shuffle_roles: true
+shuffle_seats: false
+random_leader: true
+concurrency: 10
+max_inflight_requests: 10
+cli_max_parallel: 10
+max_game_retries: 0
+llm_timeout_s: 180

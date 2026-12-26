@@ -9,7 +9,7 @@ Game actions:
 - vote_on_quest(pass_quest)
 - assassinate(target, reason)
 
-Memory (see MEMORY_MODEL.md):
+Memory (see docs/memory-model.md):
 - record_observations(edges, p_evil, notes): a player's own extraction call
 - report_beliefs(p_evil): final P(evil) in condition A
 - recall / quote / evidence / my_record: exact lookup over the caller's own memory

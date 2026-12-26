@@ -39,8 +39,10 @@ class Agent(ABC):
         seed: Optional[int] = None,
         merlin_graph: bool = False,  # Demo only: evil keeps P(Merlin). Keep off in the ablation.
         percival_condition: str = "chat_only",
+        merlin_policy: str = "always",
     ):
         self.percival_condition = percival_condition
+        self.merlin_policy = merlin_policy
         self.merlin_graph = merlin_graph
         self.player_id = player_id
         self.role = role
@@ -74,6 +76,7 @@ class Agent(ABC):
             belief_mode=belief_mode,
             merlin_graph=self.merlin_graph,
             percival_condition=self.percival_condition,
+            merlin_policy=self.merlin_policy,
         )
 
     @property

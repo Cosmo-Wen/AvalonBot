@@ -1,5 +1,5 @@
 """
-Knowledge graph and beliefs for one player's memory (see MEMORY_MODEL.md).
+Knowledge graph and beliefs for one player's memory (see docs/memory-model.md).
 
 - KnowledgeGraph: team nodes plus typed edges. Every edge cites the log entries
   (by seq) it came from.

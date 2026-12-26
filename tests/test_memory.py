@@ -1,4 +1,4 @@
-"""Unit tests for per-player memory, the knowledge graph, and beliefs (MEMORY_MODEL.md)."""
+"""Unit tests for per-player memory, the knowledge graph, and beliefs (docs/memory-model.md)."""
 
 import asyncio
 import json
@@ -47,7 +47,7 @@ class Feed:
 
 
 def doc_example(memory: PlayerMemory) -> Feed:
-    """The worked example from MEMORY_MODEL.md, from Servant P0's point of view."""
+    """The worked example from docs/memory-model.md, from Servant P0's point of view."""
     feed = Feed(memory)
     for p in range(5):
         feed.say(0, 0, p, "Let's be careful on the first quest.")

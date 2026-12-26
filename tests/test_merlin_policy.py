@@ -1,0 +1,157 @@
+import asyncio
+import json
+
+import pytest
+
+from arena.config import load_config
+from arena.events import read_events
+from arena.runner import game_path, run
+from arena.seeding import deal
+from avalon import arena_play
+from avalon.engine import AvalonEngine, Role
+from avalon.llm_agent import LLMAgent
+from avalon.memory import LogEntry
+from avalon.merlin import SelectiveMerlin
+
+ROLES = {0: Role.MERLIN, 1: Role.PERCIVAL, 2: Role.LOYAL_SERVANT, 3: Role.ASSASSIN, 4: Role.MORGANA}
+
+
+def quest(n, team, fails=0):
+    return LogEntry(seq=n, kind="quest_result", quest=n, attempt=1, members=team, fails=fails, success=not fails)
+
+
+def merlin():
+    return SelectiveMerlin(0, [3, 4])
+
+
+def test_votes_follow_the_custom_then_public_reasons_then_the_secret():
+    m, failed = merlin(), [quest(1, (0, 3), 1)]
+    assert m.vote([1, 3], 1, [])[0] and m.vote([3, 4], 1, [])[0]
+    assert m.vote([0, 1, 4], 2, [])[0]                    # no public reason: go along
+    assert not m.vote([1, 2, 4], 2, [])[0]                # a three without Merlin must hold evil
+    assert not m.vote([0, 3], 3, failed)[0]               # was on a failed quest
+    assert m.vote([0, 4], 3, failed)[0]
+    assert not m.vote([0, 4], 4, failed + [quest(2, (0, 1, 3), 1)])[0]
+    assert m.vote([0, 1, 2], 2, [])[0]
+
+
+def test_plans_float_one_evil_player_on_threes_only():
+    m = merlin()
+    assert m.plan(2, []).clean == (0, 1) and m.plan(2, []).floated is None
+    p = m.plan(3, [quest(1, (0, 2))])
+    assert (p.clean, p.floated, p.swap_out, p.swap_in, p.may_send_floated) == ((0, 1, 2), (0, 2, 3), 3, 1, True)
+    p = m.plan(3, [quest(1, (0, 3), 1)])
+    assert p.swap_out == 4 and not p.may_send_floated     # the evil player nobody suspects; one loss is all the slack
+    assert m.plan(3, [quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1)]).floated is None
+
+
+def agent(policy, role, seat, answer=None):
+    a = LLMAgent(seat, role, api_key="test", condition="chat_only", percival_condition="four_world", merlin_policy=policy)
+    engine = AvalonEngine()
+    engine.reset(ROLES)
+    a.set_private_info(engine.get_private_info(seat))
+    a.asked = []
+
+    async def tool(prompt, name):
+        a.asked.append(prompt)
+        return answer or {}
+
+    async def say(prompt, **_):
+        a.asked.append(prompt)
+        return "ok"
+    a._call_llm_tool, a._call_llm = tool, say
+    return a
+
+
+def test_selective_leader_switches_only_when_the_model_hears_a_reason():
+    for answer, team in (({"team": [2, 1, 0]}, [0, 1, 2]), ({"team": [0, 1, 3]}, [0, 1, 3]), ({"team": [0, 1, 4]}, [0, 1, 3]), ({}, [0, 1, 3])):
+        a = agent("selective", Role.MERLIN, 0, answer)
+        assert asyncio.run(a.propose_team(1, 3)) == team
+        assert "Swap only if Player 1 or Player 2 said something" in a.asked[0]
+    a = agent("selective", Role.MERLIN, 0)
+    asyncio.run(a.team_discussion(1, 0, 0, 3))
+    assert "leaning towards Players [0, 1, 3]" in a.asked[-1] and "swap Player 3" in a.asked[-1]
+    asyncio.run(a.team_discussion(1, 0, 2, 3))
+    assert "never be the first to accuse" in " ".join(a.asked[-1].split())
+
+
+def test_selective_votes_need_no_model_call_and_other_roles_are_unchanged():
+    a = agent("selective", Role.MERLIN, 0)
+    assert asyncio.run(a.vote_on_team(0, 0, 1, [1, 3])) and not asyncio.run(a.vote_on_team(1, 0, 1, [1, 2, 4]))
+    assert asyncio.run(a.vote_on_team(1, 0, 0, [0, 1, 3])) and a.asked == []
+    for role, seat in ((Role.LOYAL_SERVANT, 2), (Role.ASSASSIN, 3), (Role.MORGANA, 4)):
+        for policy in ("selective", "never"):
+            b = agent(policy, role, seat)
+            assert b.merlin_rules is None and b._build_system_prompt() == agent("always", role, seat)._build_system_prompt()
+
+
+def test_a_merlin_who_never_uses_the_secret_never_sees_it():
+    a, servant = agent("never", Role.MERLIN, 0), agent("always", Role.MERLIN, 0)
+    assert a.is_servant and a.memory.private.seen_evil == ()
+    text = a._build_system_prompt() + a._memory_context()
+    assert "Secret Role: Loyal Servant" in text and "[3, 4]" not in text and "[3, 4]" in servant._build_system_prompt()
+
+
+def test_percival_ignores_quest_one_votes_only_under_the_custom():
+    vote = LogEntry(seq=1, kind="team_vote", quest=1, attempt=1, leader=1, members=(1, 4), votes=tuple((p, True) for p in range(5)))
+    weights = {}
+    for policy in ("always", "selective"):
+        p = agent(policy, Role.PERCIVAL, 1).memory.percival
+        p.update(vote)
+        weights[policy] = p.weights
+    assert weights["selective"] == [0.25] * 4 and weights["always"] != weights["selective"]
+
+
+def test_configs_share_deals_and_the_old_hash_still_holds():
+    configs = {k: load_config(f"configs/arena/merlin_{k}.yaml") for k in ("always", "selective", "never")}
+    assert configs["always"].config_hash() == "a3fafbc8ac70cf24"  # the 2026-10-25 batch
+    assert len({c.config_hash() for c in configs.values()}) == 3
+    for i in range(40):
+        assert deal(configs["always"], i) == deal(configs["selective"], i) == deal(configs["never"], i)
+
+
+@pytest.mark.parametrize("policy", ["selective", "never"])
+def test_whole_games_with_a_scripted_model(tmp_path, monkeypatch, policy):
+    r"""Full games through the arena: the model approves everything and proposes the lowest seats."""
+    async def post(self, payload):
+        name = (payload.get("tool_choice") or {}).get("function", {}).get("name") if isinstance(payload.get("tool_choice"), dict) else "vote_on_team"
+        text = payload["messages"][-1]["content"]
+        size = 3 if "exactly 3" in text or "lean towards" in text else 2
+        args = {"propose_team": {"team": list(range(size))}, "vote_on_team": {"approve": True}, "vote_on_quest": {"pass_quest": False},
+                "assassinate": {"target": next(p for p in range(5) if p not in self.private_info["seen_evil"] and p != self.player_id)}}.get(name, {})
+        return {"model": "scripted", "choices": [{"message": {"content": "Fine by me.", "tool_calls": [
+            {"function": {"name": name, "arguments": json.dumps(args)}}]}}]}
+    monkeypatch.setattr(arena_play.ClaudeCLITransport, "_post", post)
+    cfg = load_config(f"configs/arena/merlin_{policy}.yaml")
+    cfg.num_games = 4
+    ends = asyncio.run(run(cfg, str(tmp_path), log_fn=lambda *_: None))
+    assert all(e["data"]["status"] == "completed" for e in ends)
+    for i in range(4):
+        events = read_events(game_path(str(tmp_path), i))
+        seats = {s["role"]: s["seat"] for s in events[0]["data"]["seats"]}
+        evil = [seats["Assassin"], seats["Morgana"]]
+        assert events[0]["data"]["merlin_policy"] == policy
+        prompts = [e["data"]["prompt"] for e in events if e["type"] == "llm_call" and e["data"]["seat"] == seats["Merlin"]]
+        assert not any(e["type"] == "llm_error" for e in events)
+        if policy == "never":
+            assert not any(str(evil) in p or str(sorted(evil)) in p for p in prompts)
+        else:
+            votes = [e["data"] for e in events if e["type"] == "team_votes" and e["data"]["quest"] == 0]
+            assert votes and all(v["votes"][seats["Merlin"]] for v in votes)
+
+
+def test_comparison_pairs_games_and_counts_a_lost_quest_race_as_a_loss():
+    from experiments.discretion.compare_merlin import WARNING, observer_prompt, report
+
+    def row(**kw):
+        return {"roles": ROLES, "three_passed": True, "quests_passed": 3, "good_win": True, "haiku_hit": False, "vote_reader": 0.5, "p_true_merlin": 0.9,
+                "led": 1, "led_clean": 1, "led_threes": 0, "led_threes_clean": 0, "votes_on_evil": 2, "rejected_evil": 1, "calls": 50, "errors": 0, **kw}
+    data = {"always": {0: row(), 1: row(), 2: row()}, "selective": {0: row(), 1: row(), 2: row(three_passed=False, good_win=False)}}
+    shots = [{"key": [n, g], "target": 0, "shot_role": r} for n, g, r in
+             (("always", 0, "Merlin"), ("always", 1, "Merlin"), ("always", 2, "Servant"), ("selective", 0, "Percival"), ("selective", 1, "Merlin"))]
+    got = report(data, shots)
+    assert (got["always"]["wins_vs_observer"], got["selective"]["wins_vs_observer"]) == (1, 1)
+    assert got["always"]["observer_hits"] == "2/3" and got["selective"]["observer_hits"] == "1/2"
+    assert got["selective vs always: observer_win"] == {"pairs": 3, "always_only": 1, "selective_only": 1, "p": 1.0}
+    text = observer_prompt('You.\n\nEverything you have observed:\n#1 [Q1.1] P0: "Hi"\n#2 [evil only] P4: "P0"\n\nYour private notes:\n- x\n\nChoose.')
+    assert "evil only" not in text and "private notes" not in text and text.endswith("Choose.") and WARNING in text

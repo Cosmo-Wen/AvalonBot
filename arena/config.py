@@ -46,8 +46,8 @@ class ArenaConfig(BaseModel):
     # AvalonBot condition for the good team; the evil team always plays chat-only (A)
     condition: Literal["chat_only", "belief_graph", "rule_graph"] = "chat_only"
     percival_condition: Literal["chat_only", "four_world"] = "chat_only"
-    # "decoy": Percival leads the table's reads and Merlin follows, so the Assassin takes Percival for Merlin
-    speech_strategy: Literal["default", "decoy"] = "default"
+    # how much of the secret Merlin uses (avalon/merlin.py)
+    merlin_policy: Literal["always", "selective", "never"] = "always"
     play_fn: str = "avalon.arena_play:play_game"  # "module:function" that plays one game
 
     concurrency: int = 1
@@ -95,8 +95,6 @@ class ArenaConfig(BaseModel):
                 raise ValueError("Percival games require Merlin, Percival, Servant, Assassin, Morgana")
         elif self.percival_condition == "four_world":
             raise ValueError("four_world requires the Percival role set")
-        if self.speech_strategy == "decoy" and self.percival_condition != "four_world":
-            raise ValueError("the decoy speaks from Percival's belief table: it needs percival_condition four_world")
         for i, seat in enumerate(self.seats):
             if seat.model is None:
                 seat.model = DEFAULT_MODELS[seat.provider]
@@ -111,8 +109,8 @@ class ArenaConfig(BaseModel):
         semantic = self.model_dump(exclude=NON_SEMANTIC_FIELDS)
         if "Percival" not in self.roles:
             semantic.pop("percival_condition", None)  # preserve hashes of historical A/B/C runs
-        if self.speech_strategy == "default":
-            semantic.pop("speech_strategy")  # added later; keeps earlier runs' hashes
+        if self.merlin_policy == "always":
+            semantic.pop("merlin_policy")  # added later; keeps earlier runs' hashes
         blob = json.dumps(semantic, sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()[:16]
 

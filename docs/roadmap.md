@@ -1,0 +1,47 @@
+# Roadmap
+
+Steps towards the [north star](north-star.md), as far as we can see them. Costs are model calls on a Claude Code subscription.
+Written 2026-12-25, before the first pilot game.
+
+| Step | What | Cost | Go on if |
+|---|---|---|---|
+| 1 | **Selective pilot:** seeds 0-9, plus the observer's shot on these and the same 10 `always` games | ~500 Haiku, up to 20 Opus | Good passes 3 quests in at least 8 of 10, **and** Merlin rejects under half of the evil teams (`always`: 85 of 94) |
+| 2 | **Selective, seeds 10-39** | ~1,550 Haiku, up to 60 Opus | |
+| 3 | **Never:** seeds 0-39, starting with 10 | ~2,050 Haiku, up to 40 Opus | |
+| 4 | **Compare the three and write the result**, whatever it is | none | |
+| 5 | **The evil side:** how well do votes and proposals alone expose Assassin and Morgana, in the games we have? | none for a coded observer | Worth a model observer only if the coded one beats chance |
+| 6 | **Write-up:** a blog post and a preprint, as a case study | none | |
+| 7 | Optional: a second model on the good team, then one setting outside Avalon (a negotiation with a secret price limit) | about 4,000 per model | Only if step 4 gives something worth generalising |
+
+Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
+
+## The test, fixed in advance
+
+`experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
+
+- **Primary:** good wins against the fixed observer (3 quests passed, and the observer's shot misses Merlin). Exact McNemar.
+- **Help:** good passes 3 quests. **Exposure:** the observer hits Merlin, among games that reach the shot.
+- Two comparisons (selective, never), so read a p-value between 0.025 and 0.05 as suggestive only.
+- The pilot games count towards the 40 only if nothing about the policy, the prompts or the observer changes after them.
+
+## Big assumptions, and how we would notice they are wrong
+
+1. **40 games are enough.** They are only if the effect is big. If `always` wins 25% against the observer, 40 pairs detect a jump to 60%
+   about 85% of the time, to 50% about 55%, to 40% about 22%. A null result would mean "no large effect", not "no effect".
+2. **Percival can carry the quests with less help.** Replaying the October games with selective votes, Percival ends up believing the
+   wrong Merlin in 9 of 40 games instead of 2, and its best three is all good at 63 of 142 checks instead of 81. Letting Percival
+   ignore quest 1 votes recovers part of that (72), so it does under this policy. The pilot's quest results test the rest.
+3. **That change to Percival is part of the policy.** Selective therefore differs from `always` in two seats: Merlin, and a Percival who
+   knows the custom. On the October games it hardly changes Percival's teams (80 of 142 against 81).
+4. **Haiku can talk like it has no secret.** The rules decide votes and teams, but the talk is the model's. We read the pilot's lines.
+5. **A warned Opus stands in for a smart observer.** One model and one wording. Both stay the same for every policy.
+6. **October and December games compare.** Same deals, prompts and model id (`claude-haiku-5-5`), but a newer Claude Code version runs them.
+   If step 2 looks surprising, replay 10 `always` games.
+7. **The selective rules are one hand-written policy.** If it loses, this policy lost, not every way of being selective.
+8. **Avalon says something about discretion elsewhere.** Untested until step 7, so it stays in the discussion, not the results.
+
+## Log
+
+| Date | Step | Outcome |
+|---|---|---|
+| 2026-12-25 | Direction set, repo reorganised, policies built | |

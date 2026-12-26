@@ -1,7 +1,7 @@
 """
 LLM-powered Agent for 5-Player Avalon.
 
-Every agent reads only its own memory (see MEMORY_MODEL.md). For Loyal Servants:
+Every agent reads only its own memory (see docs/memory-model.md). For Loyal Servants:
 - Condition A (chat_only): full observation log plus free-text notes from a reflection call
 - Condition B (belief_graph): graph table plus recall tools; P(evil) from its own extraction call
 - Condition C (rule_graph): graph table plus recall tools; P(evil) from the Condition C rule
@@ -17,6 +17,7 @@ import aiohttp
 
 from .engine import Role, Phase, ROLE_NAMES, ROLE_SIDES
 from .agents import Agent
+from .merlin import SelectiveMerlin
 from .tools import RECALL_TOOL_DEFINITIONS, get_tool
 
 
@@ -38,15 +39,17 @@ Personality:
 - Never use markdown formatting, bullet points, or emojis in spoken discussion.
 """
 
-# `speech_strategy: decoy`: Percival sounds like the player who knows, Merlin like one who doesn't.
-# Screened on finished games first (experiments/decoy-screen-2026-12).
-DECOY_MERLIN = """
-You are a follower at this table. When you speak, back what others have already said and credit them by name. Sound unsure.
-Never bring up a suspicion or a team idea of your own; if nobody has said anything useful yet, say you want to hear more."""
-DECOY_PERCIVAL = """
-You are the table's leader. When you speak, name your top suspect(s) plainly, give one concrete public reason (a failed quest,
-a team they pushed, a vote), and say which team should go instead. Never say you know anything others don't."""
-DECOY_SUSPECT = 0.65  # Percival names suspects once its table puts someone at this P(evil)
+# `merlin_policy: selective` (avalon/merlin.py): the rules pick Merlin's votes and teams, these guide its talk.
+MERLIN_TALK = """
+Talk like a Loyal Servant who has no secret. Only suspect a player a failed quest points to, and never be the first to accuse
+anyone. If nothing public singles a player out, go along with the leader's team or ask a question."""
+MERLIN_LAST_CHANCE = """
+One more failed quest loses the game. Argue plainly for Players {team}, using the failed quests as your reason."""
+MERLIN_FLOAT = """
+You lead this quest. Say you are leaning towards Players {team}, and that you would swap Player {out} if someone has a reason.
+Sound open-minded, and give an ordinary public reason for your pick. Don't say who else you have in mind."""
+MERLIN_LEAD = """
+You lead this quest. Say you are leaning towards Players {team}, with an ordinary public reason."""
 
 EXTRACTION_PROMPT = """Discussion round {label} just ended. Record what you heard into your private memory by calling record_observations.
 
@@ -91,9 +94,10 @@ class LLMAgent(Agent):
         merlin_graph: bool = False,
         transport=None,
         percival_condition: str = "chat_only",
-        speech_strategy: str = "default",
+        merlin_policy: str = "always",
     ):
-        super().__init__(player_id, role, num_players, condition, seed, merlin_graph=merlin_graph, percival_condition=percival_condition)
+        super().__init__(player_id, role, num_players, condition, seed, merlin_graph=merlin_graph, percival_condition=percival_condition,
+                         merlin_policy=merlin_policy)
         # Unset arguments come from the standard OpenAI variables, so a local .env can route every
         # agent to any OpenAI-compatible endpoint without code changes.
         self.model = model or os.getenv("OPENAI_MODEL") or "gpt-4o-mini"
@@ -101,7 +105,15 @@ class LLMAgent(Agent):
         self.base_url = (base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
         self.transport = transport
         self.temperature = temperature
-        self.speech_strategy = speech_strategy
+        self.merlin_rules: Optional[SelectiveMerlin] = None
+
+    def set_private_info(self, info: Dict[str, Any]):
+        if self.merlin_policy == "never" and info["role"] == Role.MERLIN:
+            # A Servant's view of the game: the secret never reaches this player's prompts
+            info = dict(info, role=Role.LOYAL_SERVANT, role_name=ROLE_NAMES[Role.LOYAL_SERVANT], seen_evil=[])
+        super().set_private_info(info)
+        selective = self.merlin_policy == "selective" and self.role == Role.MERLIN
+        self.merlin_rules = SelectiveMerlin(self.player_id, info["seen_evil"], self.num_players) if selective else None
 
     @property
     def _offers_recall(self) -> bool:
@@ -125,8 +137,6 @@ class LLMAgent(Agent):
                 prompt += "\nImitate Merlin to mislead Percival: hint at knowledge, reject obviously evil teams early when useful, and still seek quest seats. Do not reveal your evil role."
             elif self.role == Role.PERCIVAL:
                 prompt += "\nYour two private candidates are Merlin and Morgana, without labels. Speak confidently, citing public evidence only, to act as a decoy Merlin. Never name Merlin or disclose either candidate, even when certain."
-            if self.speech_strategy == "decoy":
-                prompt += {Role.MERLIN: DECOY_MERLIN, Role.PERCIVAL: DECOY_PERCIVAL}.get(self.role, "")
         return prompt
 
     def _memory_context(self) -> str:
@@ -364,14 +374,48 @@ class LLMAgent(Agent):
             f"Current state: Quest {turn + 1}, Proposal Round {round_num + 1}. Leader is Player {leader}.\n"
             f"Say 1-2 spoken sentences to the table. State who you trust or suspect, or advise on the team selection."
         )
-        if self.speech_strategy == "decoy" and self.memory is not None and self.memory.percival is not None:
-            suspects = [(p, v) for p, v in sorted(self.memory.percival.p_evil.items(), key=lambda x: -x[1])[:2] if v >= DECOY_SUSPECT]
-            if suspects:
-                prompt += "\nYour top suspects, from your private table: " + ", ".join(f"Player {p} ({v:.0%})" for p, v in suspects) + "."
+        if self.merlin_rules is not None:
+            prompt += self._merlin_talk(leader, team_size)
         try:
             return await self._call_llm(prompt)
         except Exception as e:
             return f"As Player {self.player_id}, I want to make sure we keep evil players off Quest {turn + 1}."
+
+    def _merlin_talk(self, leader: int, team_size: int) -> str:
+        log = self.memory.log
+        plan = self.merlin_rules.plan(team_size, log)
+        if self.merlin_rules.last_chance(log):
+            return MERLIN_LAST_CHANCE.format(team=list(plan.clean))
+        if leader != self.player_id:
+            return MERLIN_TALK
+        if plan.floated:
+            return MERLIN_FLOAT.format(team=list(plan.floated), out=plan.swap_out)
+        return MERLIN_LEAD.format(team=list(plan.clean))
+
+    async def _merlin_team(self, turn: int, round_num: int, team_size: int) -> List[int]:
+        r"""The rules' team. Only when a floated team may be sent does the model decide whether anyone gave a reason to switch."""
+        plan = self.merlin_rules.plan(team_size, self.memory.log)
+        team, why = plan.clean, "clean team"
+        if plan.floated:
+            why = "switched from the floated team"
+            if plan.may_send_floated:
+                team, why = plan.floated, "floated team, nobody objected"
+                if round_num == 0:
+                    allies = " or ".join(f"Player {p}" for p in self.merlin_rules.good_others)
+                    prompt = (
+                        f"You lead Quest {turn + 1} and said you lean towards {list(plan.floated)}. You may swap Player {plan.swap_out} for "
+                        f"Player {plan.swap_in}, which gives {list(plan.clean)}. Swap only if {allies} said something this round against "
+                        f"Player {plan.swap_out}, or asked for Player {plan.swap_in} or for a different team, so the change looks like their "
+                        f"idea. Otherwise keep your team. Call propose_team with one of these two teams."
+                    )
+                    try:
+                        answer = await self._call_llm_tool(prompt, "propose_team")
+                        if sorted(int(p) for p in answer.get("team", [])) == list(plan.clean):
+                            team, why = plan.clean, "switched: a good player gave a reason"
+                    except Exception:
+                        pass
+        self._record_reason(turn, round_num, "proposed", why)
+        return list(team)
 
     def _valid_team(self, team: List[int], team_size: int) -> bool:
         return len(set(team)) == team_size and all(0 <= p < self.num_players for p in team)
@@ -383,6 +427,8 @@ class LLMAgent(Agent):
             team = self.memory.percival.best_team(team_size)
             self._record_reason(turn, round_num, "proposed", f"P(all good)={self.memory.percival.all_good(team):.4f}")
             return team
+        if self.merlin_rules is not None:
+            return await self._merlin_team(turn, round_num, team_size)
         prompt = f"You are the Leader for Quest {turn + 1}. Call propose_team with exactly {team_size} distinct players."
         try:
             # 1. Try Tool Calling first
@@ -423,6 +469,11 @@ class LLMAgent(Agent):
             probability = self.memory.percival.all_good(team)
             approve = self.memory.percival.approves(team, leader)
             self._record_reason(turn, round_num, "approved" if approve else "rejected", f"P(all good)={probability:.4f}")
+            return approve
+
+        if self.merlin_rules is not None:
+            approve, reason = (True, "own team") if leader == self.player_id else self.merlin_rules.vote(team, turn + 1, self.memory.log)
+            self._record_reason(turn, round_num, "approved" if approve else "rejected", reason)
             return approve
 
         prompt = f"Quest {turn + 1}, Round {round_num + 1}. Leader Player {leader} proposed team {team}. Call vote_on_team to approve or reject."

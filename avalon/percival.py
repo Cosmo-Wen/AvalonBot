@@ -24,7 +24,9 @@ class World:
 
 
 class PercivalBelief:
-    def __init__(self, owner, candidates, num_players=5):
+    def __init__(self, owner, candidates, num_players=5, quest1_votes=True):
+        r"""`quest1_votes=False`: a Merlin who approves every quest 1 team by custom tells Percival nothing by it."""
+        self.quest1_votes = quest1_votes
         self.owner = owner
         self.num_players = num_players
         candidates = tuple(sorted(candidates))
@@ -92,7 +94,7 @@ class PercivalBelief:
             if entry.kind == "quest_result" and not entry.success:
                 if len(world.evil.intersection(entry.members)) < entry.fails:
                     updated[i] = -math.inf
-            elif entry.kind == "proposal" or (entry.kind == "team_vote" and entry.attempt < 5):
+            elif entry.kind == "proposal" or (entry.kind == "team_vote" and entry.attempt < 5 and (self.quest1_votes or entry.quest > 1)):
                 votes = dict(entry.votes)
                 merlin_supports = (entry.leader == world.merlin if entry.kind == "proposal" else votes.get(world.merlin) is True)
                 if merlin_supports:

@@ -1,6 +1,6 @@
 import pytest
 
-from experiments.assassin_probe import edit_prompt, report
+from experiments.discretion.assassin_probe import edit_prompt, report
 
 PROMPT = """You are Player 4, Assassin (Evil).
 Your evil partner: P1.

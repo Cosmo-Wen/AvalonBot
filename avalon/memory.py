@@ -1,5 +1,5 @@
 """
-Per-player memory (see MEMORY_MODEL.md).
+Per-player memory (see docs/memory-model.md).
 
 Layer 1, observation log: what this player saw or heard. Written only from delivered events.
 Layer 2, private knowledge: role, who it saw at the start, its own quest cards.
@@ -111,6 +111,7 @@ class PlayerMemory:
         belief_mode: str = "rule",
         merlin_graph: bool = False,
         percival_condition: str = "chat_only",
+        merlin_policy: str = "always",
     ):
         self.owner = owner
         self.num_players = num_players
@@ -121,7 +122,8 @@ class PlayerMemory:
             merlin_candidates=tuple(private_info.get("merlin_candidates", [])),
         )
         from .percival import PercivalBelief
-        self.percival = (PercivalBelief(owner, self.private.merlin_candidates, num_players)
+        self.percival = (PercivalBelief(owner, self.private.merlin_candidates, num_players,
+                                        quest1_votes=merlin_policy != "selective")
                          if self.private.role == Role.PERCIVAL and percival_condition == "four_world" else None)
         self.log: List[LogEntry] = []
         self._by_seq: Dict[int, LogEntry] = {}

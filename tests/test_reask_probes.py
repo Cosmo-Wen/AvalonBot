@@ -1,10 +1,10 @@
-from experiments.decision_trace import render, trace
-from experiments.decoy_screen import apply_lines, lines_to_edit
-from experiments.harder_assassin import WARNING, add_warning, report
-from experiments.hide_votes import hide, reader_odds
-from experiments.pointed_speech import servant_votes
-from experiments.vote_reader import shot_odds
-from experiments.talk_probe import COUNT, WEIGH, edit_votes_prompt
+from experiments.discretion.decision_trace import render, trace
+from experiments.discretion.decoy_screen import apply_lines, lines_to_edit
+from experiments.discretion.harder_assassin import WARNING, add_warning, report
+from experiments.discretion.hide_votes import hide, reader_odds
+from experiments.earlier.pointed_speech import servant_votes
+from experiments.discretion.vote_reader import shot_odds
+from experiments.earlier.talk_probe import COUNT, WEIGH, edit_votes_prompt
 
 ROLES = {0: "Merlin", 1: "Percival", 2: "Servant", 3: "Assassin", 4: "Morgana"}
 LOG = """#1 [Q1.1] P0: "Quest one talk."

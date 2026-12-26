@@ -217,7 +217,7 @@ def test_real_agent_methods_call_transport_without_key(monkeypatch):
 
 @pytest.mark.parametrize('label', ['p0', 'p1'])
 def test_offline_games_replay_and_metrics(tmp_path, label):
-    config = load_config(f'configs/arena/percival_{label}.yaml')
+    config = load_config(f'configs/arena/earlier/percival_{label}.yaml')
     config.num_games = 3
     for seat in config.seats:
         seat.provider = 'fake'
@@ -235,7 +235,7 @@ def test_offline_games_replay_and_metrics(tmp_path, label):
 
 
 def test_paired_configs_and_metrics():
-    p0, p1 = [load_config(f'configs/arena/percival_{label}.yaml') for label in ['p0', 'p1']]
+    p0, p1 = [load_config(f'configs/arena/earlier/percival_{label}.yaml') for label in ['p0', 'p1']]
     for i in range(40):
         assert deal(p0, i) == deal(p1, i)
     assert p0.config_hash() != p1.config_hash()
@@ -256,8 +256,8 @@ def test_legacy_hash_and_privacy():
     import hashlib
     import json
     from arena.config import NON_SEMANTIC_FIELDS
-    config = load_config('configs/arena/sol_chat_only.yaml')
-    old = config.model_dump(exclude=NON_SEMANTIC_FIELDS | {'percival_condition', 'speech_strategy'})
+    config = load_config('configs/arena/earlier/sol_chat_only.yaml')
+    old = config.model_dump(exclude=NON_SEMANTIC_FIELDS | {'percival_condition', 'merlin_policy'})
     assert config.config_hash() == hashlib.sha256(json.dumps(old, sort_keys=True).encode()).hexdigest()[:16]
     e = AvalonEngine()
     e.reset(ROLES)

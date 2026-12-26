@@ -233,11 +233,14 @@ def build_agents(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[int,
     agents: Dict[int, Agent] = {}
     for seat, spec in enumerate(setup.seat_specs):
         role = ARENA_ROLES[setup.role_names[seat]]
-        condition = cfg.condition if role == Role.LOYAL_SERVANT else "chat_only"
+        plays_servant = role == Role.LOYAL_SERVANT or (role == Role.MERLIN and cfg.merlin_policy == "never")
+        condition = cfg.condition if plays_servant else "chat_only"
         if not any(name == "Percival" for name in setup.role_names):
             condition = cfg.condition if ROLE_SIDES[role] else "chat_only"
         seed = setup.agent_seeds[seat]
         if spec.provider == "fake":
+            if cfg.merlin_policy != "always":
+                raise FatalBackendError("offline heuristic bots only play merlin_policy: always")
             agents[seat] = HeuristicAgent(player_id=seat, role=role, condition=condition, seed=seed, percival_condition=cfg.percival_condition)
         elif spec.provider in ("openai", "codex_cli"):
             transport = None
@@ -248,7 +251,7 @@ def build_agents(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[int,
                 raise NotLoggedIn("no OpenAI API key: set OPENAI_API_KEY (for example in a local .env file)")
             agents[seat] = LoggedLLMAgent(player_id=seat, role=role, condition=condition, model=spec.model,
                                           seed=seed, log=log, transport=transport, percival_condition=cfg.percival_condition,
-                                          speech_strategy=cfg.speech_strategy, max_inflight=cfg.max_inflight_requests,
+                                          merlin_policy=cfg.merlin_policy, max_inflight=cfg.max_inflight_requests,
                                           max_retries=cfg.llm_max_retries, backoff_base_s=cfg.backoff_base_s,
                                           backoff_max_s=cfg.backoff_max_s, request_timeout_s=cfg.llm_timeout_s)
         elif spec.provider == "claude_cli":
@@ -256,7 +259,7 @@ def build_agents(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[int,
                                           api_key="claude-cli",  # LLMAgent plays mock lines without a key
                                           cli=ClaudeCLIBackend(spec.model, cfg, effort=spec.effort),
                                           seed=seed, log=log, percival_condition=cfg.percival_condition,
-                                          speech_strategy=cfg.speech_strategy,
+                                          merlin_policy=cfg.merlin_policy,
                                           max_inflight=cfg.max_inflight_requests,
                                           max_retries=cfg.llm_max_retries, backoff_base_s=cfg.backoff_base_s,
                                           backoff_max_s=cfg.backoff_max_s, request_timeout_s=cfg.llm_timeout_s)
@@ -319,7 +322,7 @@ async def play_game(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[s
         config_hash=cfg.config_hash(),
         condition=cfg.condition,
         percival_condition=cfg.percival_condition,
-        speech_strategy=cfg.speech_strategy,
+        merlin_policy=cfg.merlin_policy,
         quest_leader=setup.quest_leader,
         seats=[
             {"seat": i, "participant": setup.seat_participants[i], "name": spec.name, "agent": spec.agent,

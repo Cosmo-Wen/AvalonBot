@@ -64,7 +64,7 @@ print(json.dumps({{"type": "turn.completed", "usage": {{"input_tokens": 2, "outp
 
 def test_configs():
     for condition in ("chat_only", "belief_graph", "rule_graph"):
-        config = load_config(f"configs/arena/codex_{condition}.yaml")
+        config = load_config(f"configs/arena/earlier/codex_{condition}.yaml")
         assert config.condition == condition
         assert all(s.provider == "codex_cli" for s in config.seats)
 

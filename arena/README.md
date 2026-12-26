@@ -23,8 +23,8 @@ What it does:
 Run from the repository root:
 
 ```bash
-python -m arena check     --config configs/arena/sol_chat_only.yaml
-python -m arena run       --config configs/arena/sol_chat_only.yaml --run-dir runs/sol/chat_only [--shard 0/2]
+python -m arena check     --config configs/arena/earlier/sol_chat_only.yaml
+python -m arena run       --config configs/arena/earlier/sol_chat_only.yaml --run-dir runs/sol/chat_only [--shard 0/2]
 python -m arena summarize --run-dir runs/sol/chat_only
 ```
 

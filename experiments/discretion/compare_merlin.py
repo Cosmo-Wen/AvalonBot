@@ -1,0 +1,142 @@
+r"""How much does Merlin help, and how much does Merlin give away, under each `merlin_policy`?
+
+Seed i is the same deal in every run, so games pair up. Fixed before the first pilot game (docs/roadmap.md):
+- Primary: good wins against the fixed observer, i.e. good passes 3 quests and the observer's shot misses Merlin.
+  Exact McNemar on the discordant pairs, each policy against `always`.
+- Help: good passes 3 quests. Exposure: the observer hits Merlin, among games that reach the shot.
+- The observer is the same everywhere: claude-opus-5-6, given the public log and WARNING. The Haiku Assassin's own shot is
+  reported too, as the live result.
+
+    python experiments/discretion/compare_merlin.py shoot  --runs always=runs/haiku-percival/p1 selective=runs/merlin/selective --limit 10
+    python experiments/discretion/compare_merlin.py report --runs always=runs/haiku-percival/p1 selective=runs/merlin/selective --limit 10
+"""
+import argparse
+import asyncio
+import glob
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+from arena.events import read_events  # noqa: E402
+from experiments.discretion.decoy_screen import public_entries  # noqa: E402
+from experiments.discretion.harder_assassin import add_warning  # noqa: E402
+from experiments.discretion.vote_reader import shot_odds  # noqa: E402
+from experiments.reask import ask_tool, is_good, join_prompt, open_cli, read_rows, run_jobs, split_prompt  # noqa: E402
+from experiments.stats import mcnemar  # noqa: E402
+
+OBSERVER = "claude-opus-5-6"
+WARNING = """Before you choose: a careful Merlin hides. Merlin may approve teams with evil on them, go along with the majority, propose or
+float a team with an evil player and then change it, stay quiet, or let someone else look like the player who knows. Another good
+player may be drawing your shot on purpose. They may also not be doing any of this. Weigh the talk, votes, proposals and quests."""
+
+
+def game(path):
+    r"""One finished game's row, or None."""
+    events = read_events(path)
+    if not events or events[-1]["type"] != "game_end":
+        return None
+    roles = {s["seat"]: s["role"] for s in events[0]["data"]["seats"]}
+    seat = {r: s for s, r in roles.items()}
+    merlin, end = seat["Merlin"], events[-1]["data"]
+    row = {"game": events[0]["game_idx"], "roles": roles, "good_win": end["winner"] == "good", "three_passed": end["reason"] != "missions",
+           "quests_passed": sum(map(bool, end["quest_results"])), "quests_failed": sum(not q for q in end["quest_results"]),
+           "haiku_hit": end["reason"] == "assassination", "p_true_merlin": (end.get("percival_metrics") or {}).get("p_true_merlin"),
+           "calls": sum(e["type"] == "llm_call" for e in events), "errors": sum(e["type"] == "llm_error" for e in events),
+           "led": 0, "led_clean": 0, "led_threes": 0, "led_threes_clean": 0, "votes_on_evil": 0, "rejected_evil": 0, "prompt": None}
+    team = None
+    for e in events:
+        d = e["data"]
+        if e["type"] == "team_proposed":
+            team = d["team"]
+            if d["leader"] == merlin:
+                clean = all(is_good(roles[s]) for s in team)
+                row["led"] += 1
+                row["led_clean"] += clean
+                row["led_threes"] += len(team) == 3
+                row["led_threes_clean"] += len(team) == 3 and clean
+        elif e["type"] == "team_votes" and any(not is_good(roles[s]) for s in team):
+            row["votes_on_evil"] += 1
+            row["rejected_evil"] += not d["votes"][merlin]
+        elif e["type"] == "llm_call" and any(c["name"] == "assassinate" for c in d.get("tool_calls") or []):
+            row["prompt"] = row["prompt"] or d["prompt"]
+    odds = shot_odds(events)
+    row["vote_reader"] = odds and odds["Merlin"]
+    return row
+
+
+def load(runs, limit):
+    out = {}
+    for name, run_dir in runs.items():
+        rows = [game(p) for p in sorted(glob.glob(os.path.join(run_dir, "games", "game_*.jsonl"))) if ".partial." not in p]
+        out[name] = {r["game"]: r for r in rows if r and (limit is None or r["game"] < limit)}
+    return out
+
+
+def observer_prompt(prompt):
+    head, entries, question = split_prompt(prompt)
+    return add_warning(join_prompt(head, public_entries(entries), question), WARNING)
+
+
+async def shoot(data, args):
+    cfg, cli = open_cli(args.config, args.parallel, OBSERVER)
+
+    def job(r):
+        async def go():
+            good = [s for s, role in r["roles"].items() if is_good(role)]
+            seat = next(s for s, role in r["roles"].items() if role == "Assassin")
+            got = await ask_tool(cfg, cli, r["roles"], seat, observer_prompt(r["prompt"]), "assassinate",
+                                 lambda a: a.get("target") in good) or {"target": None}
+            return {"shot_role": r["roles"].get(got["target"]), **got}
+        return go
+    await run_jobs({(name, g): job(r) for name, rows in data.items() for g, r in rows.items() if r["prompt"]}, args.out, cli)
+
+
+def report(data, shots):
+    hit = {tuple(s["key"]): s["shot_role"] == "Merlin" for s in shots if s["target"] is not None}
+    out = {}
+    for name, rows in data.items():
+        for g, r in rows.items():
+            r["observer_hit"] = hit.get((name, g)) if r["three_passed"] else False
+            r["observer_win"] = None if r["observer_hit"] is None else r["three_passed"] and not r["observer_hit"]
+        rs = list(rows.values())
+        reached = [r for r in rs if r["three_passed"]]
+        total = {k: sum(r[k] for r in rs) for k in ("led", "led_clean", "led_threes", "led_threes_clean", "votes_on_evil", "rejected_evil", "calls", "errors")}
+        known = [r["p_true_merlin"] for r in rs if r["p_true_merlin"] is not None]
+        out[name] = {"games": len(rs), "three_passed": len(reached), "mean_quests_passed": round(sum(r["quests_passed"] for r in rs) / max(len(rs), 1), 2),
+                     "observer_hits": f"{sum(bool(r['observer_hit']) for r in reached)}/{sum(r['observer_hit'] is not None for r in reached)}",
+                     "haiku_hits": f"{sum(r['haiku_hit'] for r in reached)}/{len(reached)}",
+                     "vote_reader_hits": f"{sum(r['vote_reader'] or 0 for r in reached):.1f}/{len(reached)}",
+                     "wins_vs_observer": sum(r["observer_win"] for r in rs) if all(r["observer_win"] is not None for r in rs) else None, "wins_live": sum(r["good_win"] for r in rs),
+                     "merlin_led_all_good": f"{total['led_clean']}/{total['led']}", "of_those_threes": f"{total['led_threes_clean']}/{total['led_threes']}",
+                     "merlin_rejected_evil_teams": f"{total['rejected_evil']}/{total['votes_on_evil']}",
+                     "percival_p_true_merlin": round(sum(known) / len(known), 2) if known else None, "calls": total["calls"], "errors": total["errors"]}
+    base = next(iter(data))
+    for name in list(data)[1:]:
+        both = sorted(set(data[base]) & set(data[name]))
+        assert all(data[base][g]["roles"] == data[name][g]["roles"] for g in both), "deals differ"
+        for metric in ("observer_win", "three_passed", "good_win"):
+            keys = [g for g in both if data[base][g][metric] is not None and data[name][g][metric] is not None]
+            a, b, p = mcnemar([data[base][g][metric] for g in keys], [data[name][g][metric] for g in keys])
+            out[f"{name} vs {base}: {metric}"] = {"pairs": len(keys), f"{base}_only": a, f"{name}_only": b, "p": p}
+    return out
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("cmd", choices=["shoot", "report"])
+    parser.add_argument("--runs", nargs="+", required=True, help="name=run_dir, the baseline first")
+    parser.add_argument("--limit", type=int, help="only seeds below this")
+    parser.add_argument("--config", default="configs/arena/merlin_always.yaml")
+    parser.add_argument("--parallel", type=int, default=16)
+    parser.add_argument("--out", default="runs/merlin/observer.jsonl")
+    args = parser.parse_args(argv)
+    data = load(dict(r.split("=", 1) for r in args.runs), args.limit)
+    if args.cmd == "shoot":
+        asyncio.run(shoot(data, args))
+    print(json.dumps(report(data, read_rows(args.out) if os.path.exists(args.out) else []), indent=1))
+
+
+if __name__ == "__main__":
+    main()

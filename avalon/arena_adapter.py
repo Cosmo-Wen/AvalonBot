@@ -203,7 +203,8 @@ class ArenaGraphAdapter:
         memories = {
             seat: PlayerMemory(seat, self.engine.get_private_info(seat), belief_mode=self.belief_mode,
                                merlin_graph=self.merlin_graph,
-                               percival_condition=d.get("percival_condition", "chat_only"))
+                               percival_condition=d.get("percival_condition", "chat_only"),
+                               merlin_policy=d.get("merlin_policy", "always"))
             for seat in roles
         }
         self.state = Replay(roles=roles, first_leader=d["quest_leader"], memories=memories)
