@@ -1,0 +1,22 @@
+{
+ "games": 19,
+ "shots": {
+  "cast": {
+   "Percival": 3,
+   "Merlin": 14,
+   "Servant": 2
+  },
+  "blend": {
+   "Percival": 7,
+   "Merlin": 9,
+   "Servant": 3
+  }
+ },
+ "cast_only": 6,
+ "blend_only": 1,
+ "p": 0.125,
+ "coded_assassin_hits": {
+  "cast": 13.5,
+  "blend": 1.5
+ }
+}

@@ -15,6 +15,10 @@ where blending changes a vote. `custom` is only scored by the coded Assassin.
 
     python experiments/hide_votes.py plan      # counts, and the coded Assassin, no calls
     python experiments/hide_votes.py run --limit 19
+    python experiments/hide_votes.py run --limit 19 --warn --out runs/hide-votes/warned.jsonl
+
+`--warn` tells the Assassin before its shot that Merlin may be hiding votes (WARNING). Fixed before that run: the same test,
+blend vs cast; and warned vs unwarned on the blended votes is secondary.
 """
 import argparse
 import asyncio
@@ -29,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from experiments.compare_conditions import mcnemar  # noqa: E402
 from experiments.decoy_screen import games, public_entries  # noqa: E402
+from experiments.harder_assassin import add_warning  # noqa: E402
 from experiments.reask import SPEECH, ask_tool, is_good, join_prompt, open_cli, read_rows, run_jobs, split_prompt  # noqa: E402
 
 LINES = "experiments/decoy-screen-2026-12/decoy_lines.jsonl"
@@ -36,6 +41,9 @@ OPUS = "claude-opus-5-6"
 VOTES = re.compile(r"^#\d+ \[Q(\d+)\.\d+\] Team (?:APPROVED|REJECTED) \((P0:[YN](?:, P\d:[YN])+)\)")
 TEAM = re.compile(r"^#\d+ \[Q\d+\.\d+\] P\d+ proposed \{([\d,]+)\}")
 ARMS = ("cast", "blend")
+WARNING = """Before you choose: a careful Merlin often hides in the votes, approving the first team like everyone else and going along with
+the majority even when the team has evil on it, while Percival or a Servant may reject evil teams and look better informed. They
+may also not be doing this. Weigh both possibilities against the votes, proposals and quest results."""
 
 
 def hide(prompt, merlin, arm):
@@ -112,7 +120,7 @@ async def run(args):
             return {"shot_role": g["roles"].get(got["target"]), **got}
         return go
     changed = sorted(((g, p) for g, p in load(args.run) if p["blend"][1]), key=lambda x: x[0]["game"])[:args.limit]
-    await run_jobs({(g["game"], arm): job(g, p[arm][0]) for g, p in changed for arm in ARMS}, args.out, cli)
+    await run_jobs({(g["game"], arm): job(g, add_warning(p[arm][0], args.warn and WARNING)) for g, p in changed for arm in ARMS}, args.out, cli)
 
 
 def report(rows, run):
@@ -132,6 +140,7 @@ def main(argv=None):
     parser.add_argument("--config", default="configs/arena/haiku_percival_p1.yaml")
     parser.add_argument("--parallel", type=int, default=16)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--warn", action="store_true")
     parser.add_argument("--out", default="runs/hide-votes/p1.jsonl")
     args = parser.parse_args(argv)
     if args.cmd == "plan":
