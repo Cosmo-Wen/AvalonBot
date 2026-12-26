@@ -12,7 +12,7 @@ A skeleton to rewrite in your own words: the claims, the evidence for each, and 
    An observer can be a rival (we want hiding to work) or an overseer (we want it to fail).
 3. **The three Merlins.** Always, selective, never. Your strategy is the middle one: go along early, object only with a reason anyone could give.
 4. **Result one: selective wins, 39 to 16.** Figure `outcomes.svg`. Say plainly that never using the secret tied it, at 40.
-5. **The twist: tell the observer the rules.** 39 falls to 11. Figure `outcomes_informed.svg`. This is the heart of the post.
+5. **The twist: tell the observer the rules.** 39 falls to 11. Even with the rules as one of three possibilities, it falls to 15. Figure `outcomes_informed.svg`. This is the heart of the post.
    A strategy that works only while it is secret is a second secret to keep.
 6. **Who took the shot.** Percival, 36 of the 39 misses. Hiding is relative: you need someone else who looks like they know.
 7. **Can you ask the observer how it knew?** The flipped-vote test, 13 against 11 of 28. Small, so "we found no sign", not "it can't".

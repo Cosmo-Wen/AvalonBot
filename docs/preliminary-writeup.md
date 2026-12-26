@@ -10,7 +10,8 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
 - **The secret is worth a lot.** Good got through the quests in 80 of 80 games when Merlin used it freely, and in 45 of 80 without it.
 - **Used carelessly, it is also what loses the game.** The observer found the free-handed Merlin in 64 of 80 games.
 - **Used selectively, it paid off in the situation a real table is in**, where nobody knows how Merlin is playing: good won 39 games instead of 16.
-- **If the observer is told Merlin's exact rules, that gain is gone:** 11 wins.
+- **The gain needs the rules to be unknown.** Told Merlin's exact rules, the observer cut it to 11 wins. Told only that those rules were one of
+  three possibilities, it still cut it to 15.
 
 ## Two different secrets
 
@@ -26,10 +27,12 @@ what the observer knows about the second secret:
 | What the observer knows | Closest real situation | Good wins: always | selective | never |
 |---|---|---|---|---|
 | Merlin may be hiding, but not how | **A normal game with strangers** | 16 | **39** | 40 |
-| The strategies people use, but not which one is in play | An experienced group | not tested | not tested | not tested |
+| Three possible strategies, one of them these exact rules, but not which | A group that has seen this strategy before | 18 | **15** | 32 |
 | Exactly how this Merlin plays | Someone who has studied you, or read your code | 15 | **11** | 35 |
 
-The first row is the main result. The last is a deliberate worst case, borrowed from security, where you assume the method will become known.
+The first row is the main result. In the second, the observer doesn't need to know which Merlin it faces: having these rules on a short list was
+enough to find the selective Merlin in 58 of 73 games, up from 34. The list was short and exact, though. A real group would have a vaguer idea
+of many more strategies, so this row is closer to the worst case than to a friendly game. The last row is a deliberate worst case, borrowed from security, where you assume the method will become known.
 It is unusual for a card game but ordinary for software: an AI agent's behaviour can be studied over thousands of runs.
 
 ![Good wins, observer warned](../experiments/discretion/merlin-policies-2026-12/outcomes.svg)
@@ -70,13 +73,14 @@ and selective use stopped it from being a disadvantage overall. We can't say it 
 - It is one game, with one model playing and one observing. Nothing here is about AI agents in general.
 - No humans took part, so "a normal game with strangers" is an analogy. These agents rarely troll, which makes an early "no" more telling than it
   would be at a real table.
-- The told-the-rules observer was added after the main result, though before any of its answers.
+- The two observers that know the rules were added after the main result. Each one's wording and test were fixed before its first answer.
 - Deals 0-39 of the always Merlin were played in October, and we studied them before writing the selective rules. Deals 40-79 were new and
   agree: 10, 19 and 17 wins.
 
 ## Open questions
 
-1. **The missing middle row.** If the observer knows the three strategies but not which one it faces, does selective still win?
+1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
+   rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
 2. **Can a strategy survive being known?** A Merlin that votes at a Servant's rate, with some chance in it, against an observer that knows this.
 
 Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),

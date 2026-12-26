@@ -69,7 +69,7 @@ it was the observer's ignorance, not discretion.
 | 2026-12-26 | 2-4. Main comparison, 80 deals | Wins against the warned observer 16, 39, 40 (always, selective, never). Told the rules, the observer takes the selective gain away: 15, 11, 35. [Results](../experiments/discretion/merlin-policies-2026-12/) |
 | 2026-12-26 | Exit interview | Flipping the vote Opus called most convincing moved its shot in 13 of 28 games, the least convincing in 11. [Results](../experiments/discretion/exit-interview-2026-12/) |
 
-**Approved 2026-12-26:** an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
+**Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
 **Next, not started:** a selective Merlin that votes at the Servants' rate with some randomness, tested against an observer that knows it does.

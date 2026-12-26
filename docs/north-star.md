@@ -27,7 +27,8 @@ The same 80 deals with three Merlins, and the same warned observer (`claude-opus
 | `never` | not at all: it is dealt a Servant's view | 80 games |
 
 **Answered on 2026-12-26** ([summary](summary.md), [data](../experiments/discretion/merlin-policies-2026-12/)): against the warned observer good
-wins 16, 39 and 40 of 80. Told how each Merlin plays, the observer cuts that to 15, 11 and 35. Selective use hides the secret only while
+wins 16, 39 and 40 of 80. Told how each Merlin plays, the observer cuts that to 15, 11 and 35; told
+the three strategies but not which, to 18, 15 and 32. Selective use hides the secret only while
 the strategy is unknown.
 
 Every outcome was worth reporting:

@@ -17,11 +17,12 @@ finished game's public record and names Merlin. "Good wins" means good passed th
 |---|---|---|---|
 | Good passes three quests | 80 | 73 | 45 |
 | Good wins, Opus warned that Merlin may hide (**main test**) | 16 | 39 | 40 |
+| Good wins, Opus told the three strategies but not which | 18 | 15 | 32 |
 | Good wins, Opus told how this Merlin plays | 15 | 11 | 35 |
 
 1. **Selective use beat constant use** against the warned observer (p = 0.0004), and again with the warning reworded.
-2. **The gain needed the observer's ignorance.** Told the rules, Opus found the selective Merlin in 62 of 73 games, up from 34. Its reasons are
-   eliminations: a player who breaks a rule can't be Merlin.
+2. **The gain needed the observer's ignorance.** Told the rules, Opus found the selective Merlin in 62 of 73 games, up from 34. Having
+   the rules on a list of three possible strategies was enough: 58 of 73.
 3. **Percival took the shot.** When the warned Opus missed the selective Merlin, it named Percival 36 times out of 39.
 4. **Never using the secret is the only version that held up,** and it costs 35 of 80 games on quests.
 5. **The observer's explanation wasn't a reliable guide.** Flipping the vote it called most convincing moved its pick in 13 of 28 games; the least
