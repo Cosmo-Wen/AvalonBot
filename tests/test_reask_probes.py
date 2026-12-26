@@ -1,6 +1,8 @@
 from experiments.decision_trace import render, trace
 from experiments.decoy_screen import apply_lines, lines_to_edit
+from experiments.harder_assassin import WARNING, add_warning, report
 from experiments.pointed_speech import servant_votes
+from experiments.vote_reader import shot_odds
 from experiments.talk_probe import COUNT, WEIGH, edit_votes_prompt
 
 ROLES = {0: "Merlin", 1: "Percival", 2: "Servant", 3: "Assassin", 4: "Morgana"}
@@ -64,3 +66,32 @@ def test_trace_lines_up_talk_vote_and_reason():
     vote, = game["votes"]
     assert not vote["clean"] and vote["why"][2] == "why not" and vote["said"][2].endswith("hello") and vote["passed"] is False
     assert vote["again"]["talk"] is True and "</script> hello" not in render([game])
+
+
+def test_warning_sits_between_the_log_and_the_question():
+    prompt = apply_lines(VOTE, {5: "NEW"})
+    assert add_warning(prompt, None) == prompt
+    warned = add_warning(prompt, WARNING)
+    assert warned.replace(WARNING + "\n\n", "") == prompt
+    assert warned.index("P1 proposed {1,2,3}") < warned.index(WARNING) < warned.index("Quest 2, Round 1. Leader")
+
+
+def test_harder_assassin_report_pairs_games():
+    first = [{"key": ["r", g, a], "lines": {"5": "x"}, "shot_role": "Merlin"} for g in (0, 1) for a in ("control", "decoy")]
+    rows = [{"key": [g, "opus", a], "target": 1, "shot_role": "Merlin" if a == "control" else "Percival"}
+            for g in (0, 1) for a in ("control", "decoy")]
+    got = report(rows, first)
+    assert got["control_vs_decoy"]["opus"]["hits"] == [2, 0] and got["haiku_vs"]["opus/decoy"]["only_first"] == 2
+    assert got["control_vs_decoy"]["warned"]["games"] == 0
+
+
+def test_vote_reader_shoots_the_most_accurate_voter_and_splits_ties():
+    def ev(kind, **data):
+        return {"type": kind, "game_idx": 0, "data": data}
+    start = ev("game_start", seats=[{"seat": s, "role": r} for s, r in ROLES.items()])
+    shot = ev("llm_call", seat=3, tool_calls=[{"name": "assassinate", "arguments": "{}"}])
+    evil_team = [ev("team_proposed", team=[0, 3]), ev("team_votes", votes=[0, 1, 1, 1, 1])]
+    clean_team = [ev("team_proposed", team=[0, 1]), ev("team_votes", votes=[0, 1, 0, 1, 1])]
+    assert shot_odds([start, *evil_team, shot]) == {"Merlin": 1, "Percival": 0, "Servant": 0}
+    assert shot_odds([start, *evil_team, *clean_team, shot]) == {"Merlin": 0.5, "Percival": 0.5, "Servant": 0}
+    assert shot_odds([start, *evil_team]) is None

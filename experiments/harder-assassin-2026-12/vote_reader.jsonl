@@ -1,0 +1,7 @@
+{"run": "runs/haiku-percival/p0", "games": 32, "merlin_hits_expected": 25.2, "merlin_alone_on_top": 20, "merlin_tied_on_top": 12}
+{"run": "runs/haiku-percival/p1", "games": 40, "merlin_hits_expected": 27.0, "merlin_alone_on_top": 19, "merlin_tied_on_top": 18}
+{"run": "runs/haiku-ac/chat_only", "games": 29, "merlin_hits_expected": 26.3, "merlin_alone_on_top": 24, "merlin_tied_on_top": 5}
+{"run": "runs/haiku-ac/rule_graph", "games": 33, "merlin_hits_expected": 28.5, "merlin_alone_on_top": 25, "merlin_tied_on_top": 8}
+{"run": "runs/sol/chat_only", "games": 25, "merlin_hits_expected": 19.0, "merlin_alone_on_top": 15, "merlin_tied_on_top": 10}
+{"run": "runs/sol/belief_graph", "games": 35, "merlin_hits_expected": 29.7, "merlin_alone_on_top": 26, "merlin_tied_on_top": 9}
+{"run": "runs/sol/rule_graph", "games": 39, "merlin_hits_expected": 34.0, "merlin_alone_on_top": 31, "merlin_tied_on_top": 8}

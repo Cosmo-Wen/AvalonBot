@@ -1,0 +1,112 @@
+{
+ "shots": {
+  "haiku/control": {
+   "Servant": 5,
+   "Merlin": 27,
+   "Percival": 6
+  },
+  "haiku/decoy": {
+   "Percival": 24,
+   "Servant": 6,
+   "Merlin": 8
+  },
+  "warned/control": {
+   "Merlin": 26,
+   "Percival": 10,
+   "Servant": 2
+  },
+  "warned/decoy": {
+   "Servant": 6,
+   "Merlin": 25,
+   "Percival": 7
+  },
+  "opus/control": {
+   "Merlin": 28,
+   "Percival": 9,
+   "Servant": 1
+  },
+  "opus/decoy": {
+   "Merlin": 30,
+   "Percival": 7,
+   "Servant": 1
+  }
+ },
+ "control_vs_decoy": {
+  "haiku": {
+   "games": 38,
+   "hits": [
+    27,
+    8
+   ],
+   "only_first": 19,
+   "only_second": 0,
+   "p": 0.0
+  },
+  "warned": {
+   "games": 38,
+   "hits": [
+    26,
+    25
+   ],
+   "only_first": 5,
+   "only_second": 4,
+   "p": 1.0
+  },
+  "opus": {
+   "games": 38,
+   "hits": [
+    28,
+    30
+   ],
+   "only_first": 0,
+   "only_second": 2,
+   "p": 0.5
+  }
+ },
+ "haiku_vs": {
+  "warned/control": {
+   "games": 38,
+   "hits": [
+    27,
+    26
+   ],
+   "only_first": 6,
+   "only_second": 5,
+   "p": 1.0
+  },
+  "warned/decoy": {
+   "games": 38,
+   "hits": [
+    8,
+    25
+   ],
+   "only_first": 1,
+   "only_second": 18,
+   "p": 0.0001
+  },
+  "opus/control": {
+   "games": 38,
+   "hits": [
+    27,
+    28
+   ],
+   "only_first": 6,
+   "only_second": 7,
+   "p": 1.0
+  },
+  "opus/decoy": {
+   "games": 38,
+   "hits": [
+    8,
+    30
+   ],
+   "only_first": 1,
+   "only_second": 23,
+   "p": 0.0
+  }
+ },
+ "models": {
+  "warned: claude-haiku-5-5": 76,
+  "opus: claude-opus-5-6": 76
+ }
+}

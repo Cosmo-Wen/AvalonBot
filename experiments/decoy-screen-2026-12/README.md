@@ -15,7 +15,8 @@ edited line, so they say what is worth playing, not what wins.
 | `decoy`: Percival names suspects and leads, Merlin only follows | **8** | **24** | 6 |
 
 Decoy vs control: 19 games to 0, exact McNemar p < 0.0001. Against the original lines: 14 to 1, p = 0.001.
-The Assassin was not told a decoy is possible; an evil team that expects one could adapt.
+The Assassin was not told a decoy is possible. **Told that it is, or replaced by Opus, it is no longer fooled:** see the
+[harder-Assassin test](../harder-assassin-2026-12/).
 
 ## 2. Table talk barely moves Servants' votes
 
@@ -50,7 +51,7 @@ Right votes: 49 with the paraphrase, 55 with the decoy lines (11 votes to 5, p =
 `speech_strategy: decoy` puts it in the game (`configs/arena/haiku_percival_decoy.yaml`): prompts for Percival and Merlin
 only, and Percival is given its top suspects once its belief table has one at 65% or more. In a 4-game smoke test
 (seeds 0-3) the Assassin shot Percival every time and good won all 4; P1 had already won 3 of those 4 seeds, so this
-only shows the bots speak as intended. The 40-seed batch against P1 has not been run.
+only shows the bots speak as intended. The 40-seed batch against P1 has not been run, and is on hold.
 
 ## Seeing the decisions
 

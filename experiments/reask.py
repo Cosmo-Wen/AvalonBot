@@ -49,8 +49,9 @@ def join_prompt(head, entries, question):
     return f"{head}{LOG_HEADER}" + "\n".join(entries) + f"\n\n{question}"
 
 
-def open_cli(config, parallel):
+def open_cli(config, parallel, model=None):
     cfg = load_config(config)
+    cfg.seats[0].model = model or cfg.seats[0].model
     cfg.cli_max_parallel = parallel
     return cfg, ClaudeCLIBackend(cfg.seats[0].model, cfg, effort=cfg.seats[0].effort)
 
