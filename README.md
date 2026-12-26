@@ -1,5 +1,10 @@
 # AvalonBot
 
+> **A record, not a working branch.** This is the October 2026 attempt to hide Merlin's votes in live games (`cover` and `cap`). It didn't
+> work: Merlin stayed the top voter in nearly every game. It is kept, unmerged, because run records point to its commits (such as
+> `486bac6`), so its code is left exactly as it was. The project now studies this question directly, comparing a Merlin who uses the
+> secret always, selectively, or never: see the [north star](https://github.com/Cosmo-Wen/AvalonBot/blob/main/docs/north-star.md).
+
 LLM agents playing a 5-player game of **The Resistance: Avalon** by voice. They bluff, accuse and vote, and a human takes one seat at the table.
 
 Each agent keeps a **belief graph**: its own estimate of how likely each other player is to be evil, plus the evidence behind it (votes, team proposals, accusations), tagged by turn.
