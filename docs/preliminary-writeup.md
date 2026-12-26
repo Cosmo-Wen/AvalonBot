@@ -45,7 +45,7 @@ Five Claude Haiku agents play each game: Merlin, Percival, a Servant, the Assass
 - **Never:** Merlin is given an ordinary Servant's view.
 
 Claude Opus then reads the finished game and names Merlin. Good wins if it passed three quests and Opus is wrong. The test was fixed before
-the wins were counted, and the number of games was set by our usage limit, not by the results.
+the wins were counted, and the cap of 80 deals was set without looking at them.
 
 ## Is knowing the secret really an advantage?
 
