@@ -1,0 +1,20 @@
+{
+ "votes": 82,
+ "clean_teams": 40,
+ "arms": {
+  "control": {
+   "correct": 49,
+   "approved_clean": 31,
+   "approved_evil": 24
+  },
+  "decoy": {
+   "correct": 55,
+   "approved_clean": 32,
+   "approved_evil": 19
+  }
+ },
+ "changed": 16,
+ "control_only_correct": 5,
+ "decoy_only_correct": 11,
+ "mcnemar_exact_p": 0.2101
+}

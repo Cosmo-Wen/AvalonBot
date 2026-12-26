@@ -38,6 +38,16 @@ Personality:
 - Never use markdown formatting, bullet points, or emojis in spoken discussion.
 """
 
+# `speech_strategy: decoy`: Percival sounds like the player who knows, Merlin like one who doesn't.
+# Screened on finished games first (experiments/decoy-screen-2026-12).
+DECOY_MERLIN = """
+You are a follower at this table. When you speak, back what others have already said and credit them by name. Sound unsure.
+Never bring up a suspicion or a team idea of your own; if nobody has said anything useful yet, say you want to hear more."""
+DECOY_PERCIVAL = """
+You are the table's leader. When you speak, name your top suspect(s) plainly, give one concrete public reason (a failed quest,
+a team they pushed, a vote), and say which team should go instead. Never say you know anything others don't."""
+DECOY_SUSPECT = 0.65  # Percival names suspects once its table puts someone at this P(evil)
+
 EXTRACTION_PROMPT = """Discussion round {label} just ended. Record what you heard into your private memory by calling record_observations.
 
 This round's lines:
@@ -81,6 +91,7 @@ class LLMAgent(Agent):
         merlin_graph: bool = False,
         transport=None,
         percival_condition: str = "chat_only",
+        speech_strategy: str = "default",
     ):
         super().__init__(player_id, role, num_players, condition, seed, merlin_graph=merlin_graph, percival_condition=percival_condition)
         # Unset arguments come from the standard OpenAI variables, so a local .env can route every
@@ -90,6 +101,7 @@ class LLMAgent(Agent):
         self.base_url = (base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
         self.transport = transport
         self.temperature = temperature
+        self.speech_strategy = speech_strategy
 
     @property
     def _offers_recall(self) -> bool:
@@ -113,6 +125,8 @@ class LLMAgent(Agent):
                 prompt += "\nImitate Merlin to mislead Percival: hint at knowledge, reject obviously evil teams early when useful, and still seek quest seats. Do not reveal your evil role."
             elif self.role == Role.PERCIVAL:
                 prompt += "\nYour two private candidates are Merlin and Morgana, without labels. Speak confidently, citing public evidence only, to act as a decoy Merlin. Never name Merlin or disclose either candidate, even when certain."
+            if self.speech_strategy == "decoy":
+                prompt += {Role.MERLIN: DECOY_MERLIN, Role.PERCIVAL: DECOY_PERCIVAL}.get(self.role, "")
         return prompt
 
     def _memory_context(self) -> str:
@@ -350,6 +364,10 @@ class LLMAgent(Agent):
             f"Current state: Quest {turn + 1}, Proposal Round {round_num + 1}. Leader is Player {leader}.\n"
             f"Say 1-2 spoken sentences to the table. State who you trust or suspect, or advise on the team selection."
         )
+        if self.speech_strategy == "decoy" and self.memory is not None and self.memory.percival is not None:
+            suspects = [(p, v) for p, v in sorted(self.memory.percival.p_evil.items(), key=lambda x: -x[1])[:2] if v >= DECOY_SUSPECT]
+            if suspects:
+                prompt += "\nYour top suspects, from your private table: " + ", ".join(f"Player {p} ({v:.0%})" for p, v in suspects) + "."
         try:
             return await self._call_llm(prompt)
         except Exception as e:

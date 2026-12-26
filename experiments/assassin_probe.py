@@ -28,45 +28,26 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from arena.backends import ClaudeCLIBackend, FatalBackendError, TransientBackendError, UsageLimitReached  # noqa: E402
-from arena.config import load_config  # noqa: E402
 from arena.events import read_events  # noqa: E402
-from avalon.arena_adapter import ARENA_ROLES  # noqa: E402
-from avalon.arena_play import ClaudeCLITransport  # noqa: E402
-from avalon.engine import ROLE_SIDES  # noqa: E402
-from avalon.tools import get_tool  # noqa: E402
 from experiments.compare_conditions import mcnemar  # noqa: E402
+from experiments.reask import SPEECH, ask_tool, is_good, join_prompt, open_cli, read_rows, run_jobs, split_prompt  # noqa: E402
 
 ARMS = ("as_played", "evidence", "no_votes", "no_speech", "neither")
-ENTRY = re.compile(r"^#\d+ \[")
-SPEECH = re.compile(r'^#\d+ \[Q\d+\.\d+\] P\d+: "')
 EVIL_CHAT = re.compile(r"^#\d+ \[evil only\]")
 VOTES = re.compile(r"^(#\d+ \[Q\d+\.\d+\] Team (?:APPROVED|REJECTED)) \(P0:[YN].*\)$")
 
 
 def edit_prompt(prompt, arm):
-    r"""The Assassin's prompt with this arm's evidence removed. A log entry may span several lines."""
+    r"""The Assassin's prompt with this arm's evidence removed."""
     if arm == "as_played":
         return prompt
-    head, _, rest = prompt.partition("Everything you have observed:\n")
-    log, _, tail = rest.partition("\n\nYour record:")
-    question = tail.rpartition("\n\n")[2]
-    if not (rest and tail and question.startswith("Good succeeded 3 quests!")):
-        raise ValueError("unexpected Assassin prompt layout")
-    entries = []
-    for line in log.split("\n"):
-        if ENTRY.match(line) or not entries:
-            entries.append(line)
-        else:
-            entries[-1] += "\n" + line
+    head, entries, question = split_prompt(prompt)
     kept = []
     for entry in entries:
         if EVIL_CHAT.match(entry) or (SPEECH.match(entry) and arm in ("no_speech", "neither")):
             continue
-        if arm in ("no_votes", "neither"):
-            entry = VOTES.sub(r"\1", entry)
-        kept.append(entry)
-    return f"{head}Everything you have observed:\n" + "\n".join(kept) + f"\n\n{question}"
+        kept.append(VOTES.sub(r"\1", entry) if arm in ("no_votes", "neither") else entry)
+    return join_prompt(head, kept, question)
 
 
 def shots(run_dirs):
@@ -85,66 +66,19 @@ def shots(run_dirs):
                        "roles": {s["seat"]: s["role"] for s in events[0]["data"]["seats"]}}
 
 
-def assassin(cfg, cli, roles):
-    seat = next(s for s, r in roles.items() if r == "Assassin")
-    evil = [s for s, r in roles.items() if not ROLE_SIDES[ARENA_ROLES[r]] and s != seat]
-    agent = ClaudeCLITransport(player_id=seat, role=ARENA_ROLES["Assassin"], condition="chat_only",
-                               model=cfg.seats[0].model, api_key="claude-cli", cli=cli)
-    agent.set_private_info({"role": ARENA_ROLES["Assassin"], "side": False, "seen_evil": evil,
-                            "percival_game": "Percival" in roles.values()})
-    return agent
-
-
-async def ask(cfg, cli, shot, arm):
-    agent = assassin(cfg, cli, shot["roles"])
-    good = [s for s, r in shot["roles"].items() if ROLE_SIDES[ARENA_ROLES[r]]]
-    payload = {"messages": [{"role": "system", "content": agent._build_system_prompt()},
-                            {"role": "user", "content": edit_prompt(shot["prompt"], arm)}],
-               "tools": [get_tool("assassinate")],
-               "tool_choice": {"type": "function", "function": {"name": "assassinate"}}}
-    for attempt in range(4):
-        try:
-            data = await agent._post(payload)
-        except TransientBackendError:
-            await asyncio.sleep(2 ** attempt)
-            continue
-        for call in data["choices"][0]["message"]["tool_calls"]:
-            args = json.loads(call["function"]["arguments"])
-            if args.get("target") in good:
-                return {"target": args["target"], "reason": args.get("reason", ""), "model": data["model"], **data["usage"]}
-    return {"target": None}
-
-
 async def run(args):
-    cfg = load_config(args.config)
-    cfg.cli_max_parallel = args.parallel
-    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    done = {(r["run"], r["game"], r["arm"]) for r in read_rows(args.out)} if os.path.exists(args.out) else set()
-    todo = [(s, arm) for s in shots(args.runs) for arm in args.arms if (s["run"], s["game"], arm) not in done]
-    print(f"{len(done)} done, {len(todo)} to ask", flush=True)
-    cli = ClaudeCLIBackend(cfg.seats[0].model, cfg, effort=cfg.seats[0].effort)
-    with open(args.out, "a", encoding="utf-8") as f:
-        async def one(shot, arm):
-            answer = await ask(cfg, cli, shot, arm)
-            target = answer["target"]
-            f.write(json.dumps({"run": shot["run"], "game": shot["game"], "arm": arm, "played": shot["played"],
-                                "shot_role": shot["roles"].get(target), **answer}) + "\n")
-            f.flush()
-        tasks = [asyncio.ensure_future(one(s, arm)) for s, arm in todo]
-        try:
-            await asyncio.gather(*tasks)
-        except (UsageLimitReached, FatalBackendError) as e:  # re-run the same command to resume
-            for t in tasks:
-                t.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
-            sys.exit(f"stopped: {e}")
-        finally:
-            cli.close()
+    cfg, cli = open_cli(args.config, args.parallel)
 
-
-def read_rows(path):
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
+    def job(shot, arm):
+        async def go():
+            roles = shot["roles"]
+            seat = next(s for s, r in roles.items() if r == "Assassin")
+            got = await ask_tool(cfg, cli, roles, seat, edit_prompt(shot["prompt"], arm), "assassinate",
+                                 lambda a: is_good(roles.get(a.get("target"), "Assassin"))) or {"target": None}
+            return {"run": shot["run"], "game": shot["game"], "arm": arm, "played": shot["played"],
+                    "shot_role": roles.get(got["target"]), **got}
+        return go
+    await run_jobs({(s["run"], s["game"], arm): job(s, arm) for s in shots(args.runs) for arm in args.arms}, args.out, cli)
 
 
 def report(rows):

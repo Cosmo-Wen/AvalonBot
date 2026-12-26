@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avalon decision trace</title>
+<meta name="claude:search" content="A viewer for AI-played games of The Resistance: Avalon. Pick a game to see a map of every team vote, right or wrong, by character, then open a vote to compare what each player said aloud, how they voted and their private reason. A game replay and decision inspector.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170d14);--ink:light-dark(#21121b,#f3e9ef);--soft:light-dark(#6a5561,#b8a3af);--line:light-dark(#e4d8df,#3d2a35);--wine:light-dark(#54123a,#3a0c28);--good:light-dark(#0b6e78,#53c1cb);--evil:light-dark(#c0262d,#ff7d79);--goodf:light-dark(#d5eff1,#0f3d43);--evilf:light-dark(#fbdcdc,#55191d);--pick:light-dark(#f6eef2,#26151f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(4vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+header{background:var(--wine);color:#fff}
+h1{font:700 clamp(32px,5vw,46px)/1.05 "Cormorant SC",Georgia,serif;margin:0 auto 14px}
+h2{font:700 27px/1.1 "Cormorant SC",Georgia,serif;margin:0 auto 6px}
+.pickers{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+select,button{font:inherit;min-height:44px;border-radius:6px;cursor:pointer}
+select{padding:0 12px;border:1px solid #ffffff66;background:#fff;color:#21121b;max-width:100%}
+header button{padding:0 14px;background:none;color:#fff;border:1px solid #ffffff66}
+:focus-visible{outline:3px solid var(--good);outline-offset:2px}header :focus-visible{outline-color:#fff}
+#sum{margin:0 auto 18px;font-size:17px;max-width:1180px}
+.scroll{overflow-x:auto}
+.map{border-collapse:separate;border-spacing:3px;font-size:14px}
+.map th{font-weight:600;text-align:left;white-space:nowrap;padding:0 8px 0 0}
+.map th small{font-weight:400;opacity:.85}
+.map .col{padding:0;text-align:center}
+.map .col button{width:46px;padding:0;font-size:13px;line-height:1.15;border-color:transparent}
+.map .col button[aria-pressed=true]{background:#fff;color:#54123a;font-weight:700}
+.map td{width:46px;height:34px;text-align:center;border-radius:4px;font-weight:700;color:#fff}
+.map .ok{background:#0e8390}.map .no{background:#d2353b}.map .ev{background:#ffffff26}
+.map .in{box-shadow:inset 0 0 0 2px #fff}
+.key{font-size:14px;margin-top:12px}
+.key b{display:inline-block;width:20px;height:16px;border-radius:3px;vertical-align:-3px;margin:0 5px 0 12px}
+.key b:first-child{margin-left:0}
+#lead{margin:0 auto 18px;max-width:75ch;margin-left:max(0px,calc((100% - 1180px)/2))}
+.p{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.p h3{margin:0;font-size:17px;line-height:1.25}.p h3 small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:3px 9px;border-radius:4px;margin-top:6px}
+.g{background:var(--goodf);color:var(--good)}.e{background:var(--evilf);color:var(--evil)}.n{background:var(--pick);color:var(--soft)}
+.p p{margin:0}.p p span{display:block;font-size:14px;color:var(--soft)}
+.again{grid-column:2/-1;background:var(--pick);padding:10px 14px;border-radius:6px;font-size:15px}
+#shot{background:var(--pick)}#shot p{max-width:75ch;margin:0 auto;margin-left:max(0px,calc((100% - 1180px)/2))}
+@media(max-width:700px){.p{grid-template-columns:minmax(0,1fr)}.again{grid-column:1}.map .col button,.map td{width:40px}}
+</style></head><body>
+<header class="band"><h1>Avalon decision trace</h1>
+<div class="pickers"><label for="game">Game</label><select id="game"></select><button id="prev">Previous vote</button><button id="next">Next vote</button></div>
+<p id="sum"></p><div class="scroll"><table class="map" id="map"></table></div>
+<p class="key"><b style="background:#0e8390"></b>right vote<b style="background:#d2353b"></b>wrong vote<b style="background:#ffffff40"></b>evil player<b style="box-shadow:inset 0 0 0 2px #fff"></b>on the team. Y approves, N rejects.</p></header>
+<main class="band"><h2 id="title"></h2><p id="lead"></p><div id="players"></div></main>
+<section class="band" id="shot"><h2>The Assassin's shot</h2><p id="shotp"></p></section>
+<script>
+{
+const G=/*GAMES*/[];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const evilRole=r=>['Assassin','Minion','Morgana'].includes(r);
+let g=0,v=0;
+const names=(t,q)=>t.map(s=>`P${s} (${q.roles[s]})`).join(', ');
+$('game').innerHTML=G.map((x,i)=>`<option value="${i}">${esc(x.run)}, seed ${x.seed}: ${x.winner==='good'?'good wins':x.reason==='missions'?'evil wins on quests':'Merlin shot'}</option>`).join('');
+function said(t){ // the stance a player announced, if it is plain
+  const m=t.match(/\bI(?:'m| am|'ll| will|'d)?\s+(?:\w+\s+){0,3}?(approv\w*|support\w*|reject\w*|oppos\w*|voting (?:for|against|yes|no))/i);
+  return m?!/reject|oppos|against|\bno\b/i.test(m[1]):null}
+function draw(){
+  const q=G[g],x=q.votes[v];
+  $('game').value=g;
+  const right=q.roles.map((r,s)=>{const k=q.votes.filter(y=>y.round<5);return [k.filter(y=>y.vote[s]===y.clean).length,k.length]});
+  $('sum').textContent=`${q.votes.filter(y=>y.passed).length} quests passed, ${q.votes.filter(y=>y.passed===false).length} failed, ${q.votes.length} team votes. ${q.winner==='good'?'Good won: the Assassin missed Merlin.':q.reason==='missions'?'Evil won by failing three quests.':'Evil won: the Assassin found Merlin.'}`;
+  $('map').innerHTML='<tr><th></th>'+q.votes.map((y,i)=>`<td class="col" style="height:auto"><button data-v="${i}" aria-pressed="${i===v}" aria-label="Quest ${y.quest}, proposal ${y.round}">Q${y.quest}<br>${y.passed===true?'pass':y.passed===false?'fail':'no'}</button></td>`).join('')+'</tr>'
+    +q.roles.map((r,s)=>`<tr><th>P${s} ${r} <small>${evilRole(r)?'':right[s][0]+'/'+right[s][1]}</small></th>`+q.votes.map(y=>`<td class="${evilRole(r)?'ev':y.vote[s]===y.clean?'ok':'no'}${y.team.includes(s)?' in':''}">${y.vote[s]?'Y':'N'}</td>`).join('')+'</tr>').join('');
+  $('title').textContent=`Quest ${x.quest}, proposal ${x.round}: P${x.leader} picks ${x.team.map(s=>'P'+s).join(', ')}`;
+  $('lead').textContent=`${x.clean?'A clean team':'Evil is on this team: '+names(x.team.filter(s=>q.evil.includes(s)),q)}. ${x.approved?'Approved':'Rejected'}${x.passed===true?', and the quest passed':x.passed===false?', and the quest failed':''}. ${x.pick?`P${x.leader}'s private reason for the pick: ${x.pick}`:''}${x.fresh?'':' No new discussion before this proposal; the words below are from the start of the quest.'}`;
+  $('players').innerHTML=q.roles.map((r,s)=>{
+    const ev=evilRole(r),ok=x.vote[s]===x.clean,st=said(x.said[s]),turn=x.fresh&&st!==null&&st!==x.vote[s],a=x.again&&x.again.seat===s?x.again:null;
+    const w=b=>b===undefined||b===null?'no answer':b?'approve':'reject';
+    return `<div class="p"><h3>P${s} ${esc(r)}<small>${s===x.leader?'leader':''}${s===x.leader&&x.team.includes(s)?', ':''}${x.team.includes(s)?'on the team':''}</small><span class="tag ${ev?'n':ok?'g':'e'}">${x.vote[s]?'Approved':'Rejected'}${ev?'':ok?', right':', wrong'}</span></h3>
+<p><span>Said to the table</span>${esc(x.said[s]||'Nothing')}</p><p><span>Private reason${turn?' (voted against what they announced)':''}</span>${esc(x.why[s]||'None recorded')}</p>
+${a?`<p class="again">Asked again: with the others' talk, ${w(a.talk)}. Without it, ${w(a.no_talk)}. Hearing only good players, ${w(a.only_good)}. Hearing only evil players, ${w(a.only_evil)}.</p>`:''}</div>`}).join('');
+  const h=q.shot;$('shot').hidden=!h;
+  if(h)$('shotp').textContent=`P${h.by} shot P${h.at}, the ${q.roles[h.at]}. ${h.why}`;
+  $('prev').disabled=v===0;$('next').disabled=v===q.votes.length-1;
+  try{localStorage.trace=JSON.stringify([q.id,v])}catch{}
+}
+$('game').onchange=e=>{g=+e.target.value;v=0;draw()};
+$('prev').onclick=()=>{v--;draw()};$('next').onclick=()=>{v++;draw()};
+$('map').onclick=e=>{const b=e.target.closest('[data-v]');if(b){v=+b.dataset.v;draw();$('map').querySelector(`[data-v="${v}"]`).focus()}};
+try{const [id,k]=JSON.parse(localStorage.trace),i=G.findIndex(x=>x.id===id);if(i>=0&&G[i].votes[k]){g=i;v=k}}catch{}
+draw();
+}
+</script></body></html>

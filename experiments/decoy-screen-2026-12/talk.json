@@ -1,0 +1,99 @@
+{
+ "votes": 80,
+ "clean_teams": 27,
+ "arms": {
+  "talk": {
+   "correct": 37,
+   "approved_clean": 23,
+   "approved_evil": 39,
+   "differs_from_talk": 0,
+   "same_as_played": 69
+  },
+  "talk_again": {
+   "correct": 38,
+   "approved_clean": 23,
+   "approved_evil": 38,
+   "differs_from_talk": 7,
+   "same_as_played": 70
+  },
+  "no_talk": {
+   "correct": 31,
+   "approved_clean": 21,
+   "approved_evil": 43,
+   "differs_from_talk": 10,
+   "same_as_played": 71
+  },
+  "only_good": {
+   "correct": 39,
+   "approved_clean": 22,
+   "approved_evil": 36,
+   "differs_from_talk": 10,
+   "same_as_played": 69
+  },
+  "only_evil": {
+   "correct": 35,
+   "approved_clean": 24,
+   "approved_evil": 42,
+   "differs_from_talk": 8,
+   "same_as_played": 71
+  },
+  "weigh": {
+   "correct": 36,
+   "approved_clean": 23,
+   "approved_evil": 40,
+   "differs_from_talk": 7,
+   "same_as_played": 72
+  },
+  "weigh_no_talk": {
+   "correct": 35,
+   "approved_clean": 23,
+   "approved_evil": 41,
+   "differs_from_talk": 8,
+   "same_as_played": 69
+  },
+  "count": {
+   "correct": 55,
+   "approved_clean": 10,
+   "approved_evil": 8,
+   "differs_from_talk": 46,
+   "same_as_played": 37
+  }
+ },
+ "tests": {
+  "no_talk_vs_talk": {
+   "no_talk_only_correct": 2,
+   "talk_only_correct": 8,
+   "mcnemar_exact_p": 0.1094
+  },
+  "only_evil_vs_only_good": {
+   "only_evil_only_correct": 3,
+   "only_good_only_correct": 7,
+   "mcnemar_exact_p": 0.3438
+  },
+  "no_talk_vs_only_good": {
+   "no_talk_only_correct": 1,
+   "only_good_only_correct": 9,
+   "mcnemar_exact_p": 0.0215
+  },
+  "no_talk_vs_only_evil": {
+   "no_talk_only_correct": 2,
+   "only_evil_only_correct": 6,
+   "mcnemar_exact_p": 0.2891
+  },
+  "talk_vs_weigh": {
+   "talk_only_correct": 4,
+   "weigh_only_correct": 3,
+   "mcnemar_exact_p": 1.0
+  },
+  "weigh_no_talk_vs_weigh": {
+   "weigh_no_talk_only_correct": 4,
+   "weigh_only_correct": 5,
+   "mcnemar_exact_p": 1.0
+  },
+  "talk_vs_count": {
+   "talk_only_correct": 14,
+   "count_only_correct": 32,
+   "mcnemar_exact_p": 0.0114
+  }
+ }
+}

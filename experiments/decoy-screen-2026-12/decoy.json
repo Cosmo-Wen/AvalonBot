@@ -1,0 +1,24 @@
+{
+ "games": 38,
+ "arms": {
+  "control": {
+   "hits": 27,
+   "shot": {
+    "Servant": 5,
+    "Merlin": 27,
+    "Percival": 6
+   }
+  },
+  "decoy": {
+   "hits": 8,
+   "shot": {
+    "Servant": 6,
+    "Percival": 24,
+    "Merlin": 8
+   }
+  }
+ },
+ "control_only": 19,
+ "decoy_only": 0,
+ "mcnemar_exact_p": 0.0
+}
