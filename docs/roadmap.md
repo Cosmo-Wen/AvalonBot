@@ -25,6 +25,7 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
 - **Amended 2026-12-26,** after seeing the selective pilot's result and before looking at any `never` result: the target is as many seeds as
   the quota allows, up to 80, played in blocks of 10 with every policy finishing a block before the next starts (`play_blocks.py`).
   Usage and time decide when to stop, never results. Wins are compared once, on every block all three policies finished.
+  While checking progress on 2026-12-26 a few single-game outcomes in block 10-19 were seen; the stopping rule doesn't use them.
 - `always` seeds 0-39 are the October games; 40 and up are new, which also shows whether the two dates agree.
 - The pilot games count towards the 40 only if nothing about the policy, the prompts or the observer changes after them.
 
@@ -51,3 +52,4 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
 |---|---|---|
 | 2026-12-25 | Direction set, repo reorganised, policies built | |
 | 2026-12-25 | 1. Selective pilot | Passed: 3 quests in 9 of 10, evil teams rejected 12 of 26. Wins against the observer 4 vs 2 of 10 (p = 0.69). [Results](../experiments/discretion/merlin-policies-2026-12/) |
+| 2026-12-26 | 5. The evil side, coded observer | Votes give Merlin away (69-90% found, about 33% once redrawn). Evil's votes add 0 to 9 points over a whole game, more early on for sol. [Results](../experiments/discretion/role-reader-2026-12/) |

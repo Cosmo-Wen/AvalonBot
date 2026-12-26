@@ -1,0 +1,210 @@
+{
+ "sol": {
+  "games": 120,
+  "reached_shot": 99,
+  "results": {
+   "evil": 0.396,
+   "evil_ci": [
+    0.34,
+    0.46
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.652,
+   "evil_ci": [
+    0.58,
+    0.72
+   ],
+   "merlin": 0.367,
+   "merlin_ci": [
+    0.32,
+    0.41
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.642,
+   "evil_ci": [
+    0.56,
+    0.72
+   ],
+   "merlin": 0.567,
+   "merlin_ci": [
+    0.49,
+    0.64
+   ]
+  },
+  "everything": {
+   "evil": 0.835,
+   "evil_ci": [
+    0.78,
+    0.89
+   ],
+   "merlin": 0.589,
+   "merlin_ci": [
+    0.51,
+    0.67
+   ]
+  }
+ },
+ "haiku": {
+  "games": 80,
+  "reached_shot": 62,
+  "results": {
+   "evil": 0.404,
+   "evil_ci": [
+    0.3,
+    0.51
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.455,
+   "evil_ci": [
+    0.37,
+    0.54
+   ],
+   "merlin": 0.347,
+   "merlin_ci": [
+    0.3,
+    0.39
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.425,
+   "evil_ci": [
+    0.33,
+    0.54
+   ],
+   "merlin": 0.543,
+   "merlin_ci": [
+    0.45,
+    0.64
+   ]
+  },
+  "everything": {
+   "evil": 0.499,
+   "evil_ci": [
+    0.39,
+    0.6
+   ],
+   "merlin": 0.532,
+   "merlin_ci": [
+    0.44,
+    0.63
+   ]
+  }
+ },
+ "haiku_percival_chat": {
+  "games": 40,
+  "reached_shot": 32,
+  "results": {
+   "evil": 0.294,
+   "evil_ci": [
+    0.17,
+    0.43
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.28,
+   "evil_ci": [
+    0.18,
+    0.39
+   ],
+   "merlin": 0.338,
+   "merlin_ci": [
+    0.28,
+    0.4
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.313,
+   "evil_ci": [
+    0.18,
+    0.45
+   ],
+   "merlin": 0.646,
+   "merlin_ci": [
+    0.52,
+    0.78
+   ]
+  },
+  "everything": {
+   "evil": 0.299,
+   "evil_ci": [
+    0.18,
+    0.44
+   ],
+   "merlin": 0.595,
+   "merlin_ci": [
+    0.47,
+    0.72
+   ]
+  }
+ },
+ "haiku_percival_table": {
+  "games": 40,
+  "reached_shot": 40,
+  "results": {
+   "evil": 0.442,
+   "evil_ci": [
+    0.3,
+    0.58
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.401,
+   "evil_ci": [
+    0.27,
+    0.53
+   ],
+   "merlin": 0.349,
+   "merlin_ci": [
+    0.3,
+    0.4
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.475,
+   "evil_ci": [
+    0.33,
+    0.63
+   ],
+   "merlin": 0.463,
+   "merlin_ci": [
+    0.33,
+    0.59
+   ]
+  },
+  "everything": {
+   "evil": 0.578,
+   "evil_ci": [
+    0.44,
+    0.7
+   ],
+   "merlin": 0.473,
+   "merlin_ci": [
+    0.38,
+    0.57
+   ]
+  }
+ }
+}
