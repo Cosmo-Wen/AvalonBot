@@ -56,10 +56,15 @@ def open_cli(config, parallel, model=None):
     return cfg, ClaudeCLIBackend(cfg.seats[0].model, cfg, effort=cfg.seats[0].effort)
 
 
+class AskTransport(ClaudeCLITransport):
+    r"""Opus sometimes writes {"name": ...} instead of {"tool": ...}; for one re-asked decision both are read."""
+    tool_keys = ("tool", "name")
+
+
 async def ask_tool(cfg, cli, roles, seat, prompt, tool, valid):
     r"""Puts `prompt` to this seat exactly as a game would, and returns the tool's arguments (None if unusable)."""
     role = ARENA_ROLES[roles[seat]]
-    agent = ClaudeCLITransport(player_id=seat, role=role, condition="chat_only", model=cfg.seats[0].model,
+    agent = AskTransport(player_id=seat, role=role, condition="chat_only", model=cfg.seats[0].model,
                                api_key="claude-cli", cli=cli)
     sees_evil = roles[seat] == "Merlin" or not is_good(roles[seat])
     agent.set_private_info({"role": role, "side": is_good(roles[seat]), "percival_game": "Percival" in roles.values(),

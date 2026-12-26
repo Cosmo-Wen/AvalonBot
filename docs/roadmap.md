@@ -27,7 +27,8 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
   Usage and time decide when to stop, never results. Wins are compared once, on every block all three policies finished.
   Seen before the end on 2026-12-26: a few single-game outcomes in block 10-19, and how many of deals 0-39 reached the shot (40, 38, 24).
   The stopping rule uses neither.
-- A shot the observer fails to answer is asked again until it answers, under every policy.
+- A shot the observer fails to answer is asked again until it answers, under every policy. One shot (selective, deal 20) kept failing because
+  Opus named the tool under another key; the shot reader now accepts both, and the first answer after that fix counts. Games are read as before.
 - **Wording check, secondary:** the observer shoots again with a differently worded warning (`--second-warning`). It is reported next to the
   primary result and can't replace it.
 - `always` seeds 0-39 are the October games; 40 and up are new, which also shows whether the two dates agree.

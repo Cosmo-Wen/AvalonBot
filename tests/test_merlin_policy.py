@@ -179,3 +179,12 @@ def test_unanswered_shots_are_dropped_so_they_are_asked_again(tmp_path):
     drop_unanswered(str(path))
     assert [json.loads(line)["key"][1] for line in path.read_text().splitlines()] == [0, 2]
     drop_unanswered(str(tmp_path / "missing.jsonl"))
+
+
+def test_a_reasked_decision_accepts_either_key_but_games_do_not():
+    from avalon.arena_play import ClaudeCLITransport, _parse_tool_reply
+    from experiments.reask import AskTransport
+    reply = '{"name": "assassinate", "arguments": {"target": 1}}'
+    assert _parse_tool_reply(reply, ["assassinate"], AskTransport.tool_keys)["tool"] == "assassinate"
+    assert _parse_tool_reply(reply, ["assassinate"], ClaudeCLITransport.tool_keys) is None
+    assert _parse_tool_reply('{"tool": "vote", "arguments": {}}', ["vote"])["tool"] == "vote"

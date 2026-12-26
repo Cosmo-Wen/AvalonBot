@@ -159,8 +159,8 @@ def _render_conversation(messages: List[Dict[str, Any]]) -> str:
     return "\n\n".join(parts)
 
 
-def _parse_tool_reply(text: str, names: List[str]) -> Optional[Dict[str, Any]]:
-    r"""The first JSON object in the reply that names one of the offered tools."""
+def _parse_tool_reply(text: str, names: List[str], keys=("tool",)) -> Optional[Dict[str, Any]]:
+    r"""The first JSON object in the reply that names one of the offered tools, under one of `keys`."""
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     decoder = json.JSONDecoder()
     for start in [m.start() for m in re.finditer(r"\{", text)]:
@@ -168,8 +168,10 @@ def _parse_tool_reply(text: str, names: List[str]) -> Optional[Dict[str, Any]]:
             obj, _ = decoder.raw_decode(text[start:])
         except json.JSONDecodeError:
             continue
-        if isinstance(obj, dict) and obj.get("tool") in names:
-            return obj
+        if isinstance(obj, dict):
+            for key in keys:
+                if obj.get(key) in names:
+                    return {**obj, "tool": obj[key]}
     return None
 
 
@@ -181,6 +183,8 @@ class ClaudeCLITransport(LLMAgent):
     asked for as a JSON reply. The reply is parsed back into an OpenAI-shaped response, so the agent,
     logging, retries and in-flight cap above it are unchanged. Sampling settings are not passed.
     """
+
+    tool_keys = ("tool",)  # what may name the tool in a reply; games keep this fixed so batches stay comparable
 
     def __init__(self, *args, cli: ClaudeCLIBackend, **kwargs):
         super().__init__(*args, **kwargs)
@@ -202,7 +206,7 @@ class ClaudeCLITransport(LLMAgent):
         done = await self.cli.complete(messages[0]["content"], [("user", prompt)])
         msg: Dict[str, Any] = {"role": "assistant", "content": done.text}
         if tools:
-            call = _parse_tool_reply(done.text, [t["function"]["name"] for t in tools])
+            call = _parse_tool_reply(done.text, [t["function"]["name"] for t in tools], self.tool_keys)
             msg = {"role": "assistant", "content": None, "tool_calls": [] if call is None else [{
                 "id": f"call_{uuid.uuid4().hex[:12]}", "type": "function",
                 "function": {"name": call["tool"], "arguments": json.dumps(call.get("arguments") or {})}}]}
