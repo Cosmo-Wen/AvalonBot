@@ -194,3 +194,12 @@ def test_the_informed_observer_is_told_about_every_policy():
     from avalon.merlin import POLICIES
     from experiments.discretion.compare_merlin import INFORMED
     assert set(INFORMED) == set(POLICIES) and len(set(INFORMED.values())) == 3
+
+
+def test_the_three_kinds_text_matches_what_the_informed_observer_is_told():
+    from experiments.discretion.compare_merlin import INFORMED, THREE_KINDS
+    flat = " ".join(THREE_KINDS.split())
+    for sentence in ("In Quest 1 it approves every team.", "Leading a team of two, it picks itself and a good player.", "It always approves an all-good team."):
+        assert sentence in flat and sentence in " ".join(INFORMED["selective"].split())
+    assert "It was given the same view as a Loyal Servant" in flat
+    assert not any(policy in THREE_KINDS for policy in ("always knows", "never Merlin"))

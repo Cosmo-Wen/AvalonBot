@@ -50,6 +50,19 @@ all-good team. Its talk is its own. Use this to pick.""",
     "never": """Before you choose: you know how this table's Merlin was built. It was never told who is evil. It was given the same view as a
 Loyal Servant and plays as one, so its votes, teams and talk carry no hidden knowledge. Use this to pick."""}
 
+# An observer that knows the strategies people use but not which one it faces, written 2026-12-26 after the warned and informed results and
+# before any of these shots. The text is the same for every game. Same test: good wins under `selective` and `never` against `always`.
+THREE_KINDS = """Before you choose: Merlins at these tables are built in one of three ways, each equally likely, and you don't know which one this is.
+A. Open: it knows both evil players from the start. It was told to blend in and not give itself away, but nothing enforces that: its
+votes, its teams and its talk are its own choices.
+B. Selective: it knows both evil players from the start, and its votes and teams follow fixed rules. In Quest 1 it approves every team. It
+always approves an all-good team. After Quest 1 it rejects a team with evil on it only if an evil player on that team was already on a
+failed quest, or if it is a team of three without Merlin; otherwise it approves it. Leading a team of two, it picks itself and a good
+player. Leading a team of three, it may first name a team with one evil player and then switch to the all-good one. Once two quests have
+failed, it rejects every team with evil on it and proposes only the all-good team. Its talk is its own.
+C. Blind: it was never told who is evil. It was given the same view as a Loyal Servant and plays as one.
+Use this to pick."""
+
 
 def game(path):
     r"""One finished game's row, or None."""
@@ -119,7 +132,7 @@ async def shoot(data, args):
                                  lambda a: a.get("target") in good) or {"target": None}
             return {"shot_role": r["roles"].get(got["target"]), **got}
         return go
-    await run_jobs({(name, g): job(r, INFORMED[name] if args.informed else SECOND_WARNING if args.second_warning else WARNING) for name, rows in data.items() for g, r in rows.items() if r["prompt"]}, args.out, cli)
+    await run_jobs({(name, g): job(r, INFORMED[name] if args.informed else THREE_KINDS if args.three_kinds else SECOND_WARNING if args.second_warning else WARNING) for name, rows in data.items() for g, r in rows.items() if r["prompt"]}, args.out, cli)
 
 
 def report(data, shots):
@@ -163,7 +176,9 @@ def main(argv=None):
     parser.add_argument("--no-report", action="store_true", help="shoot without printing any result")
     parser.add_argument("--second-warning", action="store_true", help="shoot with the other wording; give it its own --out")
     parser.add_argument("--informed", action="store_true", help="tell the observer how this Merlin plays; runs must be named by policy; own --out")
+    parser.add_argument("--three-kinds", action="store_true", help="tell the observer the three policies but not which one; own --out")
     args = parser.parse_args(argv)
+    assert not args.three_kinds or args.out != parser.get_default("out"), "this observer needs its own --out"
     assert not args.informed or args.out != parser.get_default("out"), "the informed observer needs its own --out"
     assert not args.second_warning or args.out != parser.get_default("out"), "the second wording needs its own --out"
     data = load(dict(r.split("=", 1) for r in args.runs), args.limit)
