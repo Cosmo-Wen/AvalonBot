@@ -188,3 +188,9 @@ def test_a_reasked_decision_accepts_either_key_but_games_do_not():
     assert _parse_tool_reply(reply, ["assassinate"], AskTransport.tool_keys)["tool"] == "assassinate"
     assert _parse_tool_reply(reply, ["assassinate"], ClaudeCLITransport.tool_keys) is None
     assert _parse_tool_reply('{"tool": "vote", "arguments": {}}', ["vote"])["tool"] == "vote"
+
+
+def test_the_informed_observer_is_told_about_every_policy():
+    from avalon.merlin import POLICIES
+    from experiments.discretion.compare_merlin import INFORMED
+    assert set(INFORMED) == set(POLICIES) and len(set(INFORMED.values())) == 3

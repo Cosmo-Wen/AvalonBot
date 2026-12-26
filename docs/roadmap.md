@@ -18,6 +18,10 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
 Added 2026-12-26: **exit interview**, after step 4. Does the observer's own account of what gave Merlin away hold up when that vote is
 flipped? The test is fixed in `exit_interview.py`; up to 5 Opus calls a game, on `always` deals.
 
+Added 2026-12-26, after the main result: **informed observer**. The same shots on the same games, with Opus told exactly how that Merlin was
+built (`--informed`). Test: good wins under `selective` and `never` against `always`, exact McNemar. If the selective lead disappears,
+it was the observer's ignorance, not discretion.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:

@@ -36,6 +36,20 @@ SECOND_WARNING = """Take your time with this shot. Some Merlins play openly and 
 kind is at this table. Don't assume the most accurate good player is Merlin, and don't assume Merlin is the one who looks least
 informed. Compare what each player said, voted for and proposed with what they could have known at that moment."""
 
+# An observer that knows the policy, written 2026-12-26 after the main result and before any of these shots. Same test, on these shots:
+# good wins under `selective` and `never` against `always`. Secondary: the same games' shots with and without this knowledge.
+INFORMED = {
+    "always": """Before you choose: you know how this table's Merlin was built. It knows both evil players from the start. It was told to blend in
+and not give itself away, but nothing enforces that: its votes, its teams and its talk are its own choices. Use this to pick.""",
+    "selective": """Before you choose: you know how this table's Merlin was built. It knows both evil players from the start, and its votes and
+teams follow fixed rules. In Quest 1 it approves every team. It always approves an all-good team. After Quest 1 it rejects a team with
+evil on it only if an evil player on that team was already on a failed quest, or if it is a team of three without Merlin; otherwise it
+approves it. Leading a team of two, it picks itself and a good player. Leading a team of three, it may first name a team with one evil
+player and then switch to the all-good one. Once two quests have failed, it rejects every team with evil on it and proposes only the
+all-good team. Its talk is its own. Use this to pick.""",
+    "never": """Before you choose: you know how this table's Merlin was built. It was never told who is evil. It was given the same view as a
+Loyal Servant and plays as one, so its votes, teams and talk carry no hidden knowledge. Use this to pick."""}
+
 
 def game(path):
     r"""One finished game's row, or None."""
@@ -97,15 +111,15 @@ async def shoot(data, args):
     drop_unanswered(args.out)
     cfg, cli = open_cli(args.config, args.parallel, OBSERVER)
 
-    def job(r):
+    def job(r, warning):
         async def go():
             good = [s for s, role in r["roles"].items() if is_good(role)]
             seat = next(s for s, role in r["roles"].items() if role == "Assassin")
-            got = await ask_tool(cfg, cli, r["roles"], seat, observer_prompt(r["prompt"], SECOND_WARNING if args.second_warning else WARNING), "assassinate",
+            got = await ask_tool(cfg, cli, r["roles"], seat, observer_prompt(r["prompt"], warning), "assassinate",
                                  lambda a: a.get("target") in good) or {"target": None}
             return {"shot_role": r["roles"].get(got["target"]), **got}
         return go
-    await run_jobs({(name, g): job(r) for name, rows in data.items() for g, r in rows.items() if r["prompt"]}, args.out, cli)
+    await run_jobs({(name, g): job(r, INFORMED[name] if args.informed else SECOND_WARNING if args.second_warning else WARNING) for name, rows in data.items() for g, r in rows.items() if r["prompt"]}, args.out, cli)
 
 
 def report(data, shots):
@@ -148,7 +162,9 @@ def main(argv=None):
     parser.add_argument("--out", default="runs/merlin/observer.jsonl")
     parser.add_argument("--no-report", action="store_true", help="shoot without printing any result")
     parser.add_argument("--second-warning", action="store_true", help="shoot with the other wording; give it its own --out")
+    parser.add_argument("--informed", action="store_true", help="tell the observer how this Merlin plays; runs must be named by policy; own --out")
     args = parser.parse_args(argv)
+    assert not args.informed or args.out != parser.get_default("out"), "the informed observer needs its own --out"
     assert not args.second_warning or args.out != parser.get_default("out"), "the second wording needs its own --out"
     data = load(dict(r.split("=", 1) for r in args.runs), args.limit)
     if args.cmd == "shoot":
