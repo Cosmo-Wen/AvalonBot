@@ -1,5 +1,10 @@
 # AvalonBot run logs (archive)
 
+> **A record, not a working branch.** Since December 2026 the project asks how much an agent can help with a secret before an observer
+> works out what it knows: see the [north star](https://github.com/Cosmo-Wen/AvalonBot/blob/main/docs/north-star.md). The four-world Percival games here
+> (`runs/haiku-percival/p1`) are that study's `always` baseline. On `main`, results now live in `experiments/discretion/` and
+> `experiments/earlier/`; the paths below are the ones used when the logs were made. Nothing in the archives has changed.
+
 Raw JSONL game logs behind the results in `experiments/` on `main`. They are not regenerable:
 the sol batch was 8,674 calls on `gpt-6.1-sol` (Boson), which is no longer available.
 
