@@ -22,6 +22,10 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
 - **Primary:** good wins against the fixed observer (3 quests passed, and the observer's shot misses Merlin). Exact McNemar.
 - **Help:** good passes 3 quests. **Exposure:** the observer hits Merlin, among games that reach the shot.
 - Two comparisons (selective, never), so read a p-value between 0.025 and 0.05 as suggestive only.
+- **Amended 2026-12-26,** after seeing the selective pilot's result and before looking at any `never` result: the target is as many seeds as
+  the quota allows, up to 80, played in blocks of 10 with every policy finishing a block before the next starts (`play_blocks.py`).
+  Usage and time decide when to stop, never results. Wins are compared once, on every block all three policies finished.
+- `always` seeds 0-39 are the October games; 40 and up are new, which also shows whether the two dates agree.
 - The pilot games count towards the 40 only if nothing about the policy, the prompts or the observer changes after them.
 
 ## Big assumptions, and how we would notice they are wrong

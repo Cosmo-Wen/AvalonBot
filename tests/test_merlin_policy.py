@@ -155,3 +155,16 @@ def test_comparison_pairs_games_and_counts_a_lost_quest_race_as_a_loss():
     assert got["selective vs always: observer_win"] == {"pairs": 3, "always_only": 1, "selective_only": 1, "p": 1.0}
     text = observer_prompt('You.\n\nEverything you have observed:\n#1 [Q1.1] P0: "Hi"\n#2 [evil only] P4: "P0"\n\nYour private notes:\n- x\n\nChoose.')
     assert "evil only" not in text and "private notes" not in text and text.endswith("Choose.") and WARNING in text
+
+
+def test_usage_is_read_from_the_cli_text():
+    import datetime as dt
+
+    from experiments.discretion.play_blocks import parse_usage
+    now = dt.datetime(2026, 12, 26, 0, 31)
+    text = ("Current session: 37% used \u00b7 1h 21m of 5h \u00b7 resets Dec 26, 4:10am (America/Los_Angeles)\n"
+            "Current week (all models): 23% used \u00b7 day 4 of 7 \u00b7 resets Dec 29, 10am (America/Los_Angeles)")
+    assert parse_usage(text, now) == {"session": 37, "week": 23, "reset": dt.datetime(2026, 12, 26, 4, 10)}
+    assert parse_usage(text.replace("4:10am", "9pm"), now)["reset"] == dt.datetime(2026, 12, 26, 21, 0)
+    assert parse_usage(text.replace("Dec 26, 4:10am", "Jan 1, 12:05am"), now)["reset"] == dt.datetime(2027, 1, 1, 0, 5)
+    assert parse_usage("Not logged in", now) is None

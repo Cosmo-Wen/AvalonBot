@@ -131,10 +131,13 @@ def main(argv=None):
     parser.add_argument("--config", default="configs/arena/merlin_always.yaml")
     parser.add_argument("--parallel", type=int, default=16)
     parser.add_argument("--out", default="runs/merlin/observer.jsonl")
+    parser.add_argument("--no-report", action="store_true", help="shoot without printing any result")
     args = parser.parse_args(argv)
     data = load(dict(r.split("=", 1) for r in args.runs), args.limit)
     if args.cmd == "shoot":
         asyncio.run(shoot(data, args))
+        if args.no_report:
+            return
     print(json.dumps(report(data, read_rows(args.out) if os.path.exists(args.out) else []), indent=1))
 
 
