@@ -7,7 +7,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 
 | Script | What it does | Result |
 |---|---|---|
-| `compare_merlin.py` | **The main comparison:** `always`, `selective` and `never` on the same deals and observer | [merlin-policies-2026-12](discretion/merlin-policies-2026-12/), pilot only so far |
+| `compare_merlin.py` | **The main comparison:** `always`, `selective` and `never` on the same deals and observer | [merlin-policies-2026-12](discretion/merlin-policies-2026-12/) |
 | `compare_percival.py` | The Percival batch whose four-world games are the `always` baseline | [percival-haiku-2026-10-25](discretion/percival-haiku-2026-10-25/) |
 | `assassin_probe.py` | Re-asks the shot with votes or speech removed | [assassin-probe-2026-12](discretion/assassin-probe-2026-12/) |
 | `decoy_screen.py` | Rewrites Percival's and Merlin's lines | [decoy-screen-2026-12](discretion/decoy-screen-2026-12/) |
@@ -16,7 +16,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 | `vote_reader.py` | An Assassin with no model that only reads votes | in the two folders above |
 | `role_reader.py` | A coded observer: what votes and proposals alone give away, for Merlin and for evil | [role-reader-2026-12](discretion/role-reader-2026-12/) |
 | `say_vs_vote.py` | How often each role says one thing about a team and votes the other way | to be reported with the main comparison |
-| `exit_interview.py` | Asks the observer which vote gave Merlin away, then flips that vote to see if the answer holds up | built, not yet run |
+| `exit_interview.py` | Asks the observer which vote gave Merlin away, then flips that vote to see if the answer holds up | [exit-interview-2026-12](discretion/exit-interview-2026-12/) |
 | `play_blocks.py` | Plays the three policies in blocks, stopping on usage and time only | |
 | `decision_trace.py` | A page showing every vote, line and private reason | |
 
