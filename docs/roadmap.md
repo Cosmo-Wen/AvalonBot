@@ -35,6 +35,8 @@ studied this Merlin find it from votes 44, 60 or 85% of the time.
 2. the informed observer finds Merlin in at most half of the games that reach the shot (`selective`: 62 of 73).
 
 If it goes on, the main test is good wins against the **informed** observer, `mixed` against `selective`, exact McNemar.
+Added after the pilot, before any further game: the same test against `never`, which asks whether the secret is worth having at all. Two tests, so
+a p-value between 0.025 and 0.05 is suggestive only. Pilot games count, since nothing changes after them.
 
 ## The test, fixed in advance
 
@@ -82,6 +84,7 @@ If it goes on, the main test is good wins against the **informed** observer, `mi
 | 2026-12-26 | 1-3. Interim look at how the policies play, deals 0-39 | Wins against the observer not opened. Quests passed to three: 40, 38, 24 of 40 (always, selective, never). Merlin found from votes by a reader that never saw the policy: 27.0/40, 11.0/38, 3.2/24; by one that studied it: 78%, 87%, 33%. So the selective rules hide from a newcomer but not from someone who knows them. No single kind of vote explains it (redrawing evil-team votes: 87% to 62%; clean-team votes: to 79%). Exploratory; nothing about the run changes |
 | 2026-12-26 | 2-4. Main comparison, 80 deals | Wins against the warned observer 16, 39, 40 (always, selective, never). Told the rules, the observer takes the selective gain away: 15, 11, 35. [Results](../experiments/discretion/merlin-policies-2026-12/) |
 | 2026-12-26 | Exit interview | Flipping the vote Opus called most convincing moved its shot in 13 of 28 games, the least convincing in 11. [Results](../experiments/discretion/exit-interview-2026-12/) |
+| 2026-12-26 | Mixed Merlin, pilot | Passed: 3 quests in 9 of 10, informed observer 2 of 9. [Results](../experiments/discretion/mixed-merlin-2026-12/) |
 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
