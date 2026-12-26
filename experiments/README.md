@@ -15,6 +15,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 | `hide_votes.py` | Blends Merlin's votes, with and without a warning | [hide-votes-2026-12](discretion/hide-votes-2026-12/) |
 | `vote_reader.py` | An Assassin with no model that only reads votes | in the two folders above |
 | `role_reader.py` | A coded observer: what votes and proposals alone give away, for Merlin and for evil | [role-reader-2026-12](discretion/role-reader-2026-12/) |
+| `say_vs_vote.py` | How often each role says one thing about a team and votes the other way | to be reported with the main comparison |
 | `play_blocks.py` | Plays the three policies in blocks, stopping on usage and time only | |
 | `decision_trace.py` | A page showing every vote, line and private reason | |
 
