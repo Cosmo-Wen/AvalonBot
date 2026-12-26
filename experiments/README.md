@@ -7,7 +7,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 
 | Script | What it does | Result |
 |---|---|---|
-| `compare_merlin.py` | **The main comparison:** `always`, `selective` and `never` on the same deals and observer | in progress |
+| `compare_merlin.py` | **The main comparison:** `always`, `selective` and `never` on the same deals and observer | [merlin-policies-2026-12](discretion/merlin-policies-2026-12/), pilot only so far |
 | `compare_percival.py` | The Percival batch whose four-world games are the `always` baseline | [percival-haiku-2026-10-25](discretion/percival-haiku-2026-10-25/) |
 | `assassin_probe.py` | Re-asks the shot with votes or speech removed | [assassin-probe-2026-12](discretion/assassin-probe-2026-12/) |
 | `decoy_screen.py` | Rewrites Percival's and Merlin's lines | [decoy-screen-2026-12](discretion/decoy-screen-2026-12/) |

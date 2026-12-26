@@ -1,0 +1,52 @@
+{
+ "always": {
+  "games": 10,
+  "three_passed": 10,
+  "mean_quests_passed": 3.0,
+  "observer_hits": "8/10",
+  "haiku_hits": "5/10",
+  "vote_reader_hits": "6.7/10",
+  "wins_vs_observer": 2,
+  "wins_live": 5,
+  "merlin_led_all_good": "10/10",
+  "of_those_threes": "2/2",
+  "merlin_rejected_evil_teams": "19/20",
+  "percival_p_true_merlin": 0.97,
+  "calls": 488,
+  "errors": 0
+ },
+ "selective": {
+  "games": 10,
+  "three_passed": 9,
+  "mean_quests_passed": 2.9,
+  "observer_hits": "5/9",
+  "haiku_hits": "2/9",
+  "vote_reader_hits": "3.5/9",
+  "wins_vs_observer": 4,
+  "wins_live": 7,
+  "merlin_led_all_good": "10/11",
+  "of_those_threes": "4/5",
+  "merlin_rejected_evil_teams": "12/26",
+  "percival_p_true_merlin": 0.88,
+  "calls": 526,
+  "errors": 0
+ },
+ "selective vs always: observer_win": {
+  "pairs": 10,
+  "always_only": 2,
+  "selective_only": 4,
+  "p": 0.6875
+ },
+ "selective vs always: three_passed": {
+  "pairs": 10,
+  "always_only": 1,
+  "selective_only": 0,
+  "p": 1.0
+ },
+ "selective vs always: good_win": {
+  "pairs": 10,
+  "always_only": 2,
+  "selective_only": 4,
+  "p": 0.6875
+ }
+}

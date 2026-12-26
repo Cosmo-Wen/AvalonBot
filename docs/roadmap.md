@@ -28,6 +28,7 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
 
 1. **40 games are enough.** They are only if the effect is big. If `always` wins 25% against the observer, 40 pairs detect a jump to 60%
    about 85% of the time, to 50% about 55%, to 40% about 22%. A null result would mean "no large effect", not "no effect".
+   At the pilot's rates (20% against 40%), 40 pairs would detect it about 40% of the time, and 80 pairs about 73%.
 2. **Percival can carry the quests with less help.** Replaying the October games with selective votes, Percival ends up believing the
    wrong Merlin in 9 of 40 games instead of 2, and its best three is all good at 63 of 142 checks instead of 81. Letting Percival
    ignore quest 1 votes recovers part of that (72), so it does under this policy. The pilot's quest results test the rest.
@@ -45,3 +46,4 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
 | Date | Step | Outcome |
 |---|---|---|
 | 2026-12-25 | Direction set, repo reorganised, policies built | |
+| 2026-12-25 | 1. Selective pilot | Passed: 3 quests in 9 of 10, evil teams rejected 12 of 26. Wins against the observer 4 vs 2 of 10 (p = 0.69). [Results](../experiments/discretion/merlin-policies-2026-12/) |

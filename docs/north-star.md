@@ -23,7 +23,7 @@ The same 40 deals with three Merlins, and the same warned observer (`claude-opus
 | `merlin_policy` | Merlin uses the secret | Status |
 |---|---|---|
 | `always` | in every decision; told in words to blend in, but nothing makes it | 40 games played (October 2026) |
-| `selective` | only when it matters | built, not yet played |
+| `selective` | only when it matters | [10-game pilot](../experiments/discretion/merlin-policies-2026-12/) passed |
 | `never` | not at all: it is dealt a Servant's view | built, not yet played |
 
 Every outcome is worth reporting:
