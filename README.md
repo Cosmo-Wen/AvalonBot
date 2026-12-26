@@ -19,7 +19,8 @@ helped, and how much of it leaked.
 - **Telling Merlin to hide isn't enough.** Its votes and team picks track the truth almost perfectly.
 - **Hiding one channel moves the leak to the next.** With the talk rewritten, votes gave Merlin away; with the votes blended, its
   proposals did. These were tests on finished games.
-- **Next:** live games comparing a Merlin who uses the secret always, selectively, or never.
+- **Using the secret selectively works, until the observer knows the rules.** On 80 deals, good beat a warned observer 39 times with a selective
+  Merlin and 16 with one that always uses the secret. Told the rules, the observer cut 39 to 11. [One-page summary](docs/summary.md)
 
 ## Layout
 

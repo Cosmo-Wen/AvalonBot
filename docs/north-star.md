@@ -18,15 +18,19 @@ So a Merlin who can hide from a warned observer is good news for privacy and a w
 
 ## The experiment that answers it
 
-The same 40 deals with three Merlins, and the same warned observer (`claude-opus-5-6`) taking the shot in every game that gets there.
+The same 80 deals with three Merlins, and the same warned observer (`claude-opus-5-6`) taking the shot in every game that gets there.
 
 | `merlin_policy` | Merlin uses the secret | Status |
 |---|---|---|
-| `always` | in every decision; told in words to blend in, but nothing makes it | 40 games played (October 2026) |
-| `selective` | only when it matters | [10-game pilot](../experiments/discretion/merlin-policies-2026-12/) passed |
-| `never` | not at all: it is dealt a Servant's view | built, not yet played |
+| `always` | in every decision; told in words to blend in, but nothing makes it | 80 games |
+| `selective` | only when it matters | 80 games |
+| `never` | not at all: it is dealt a Servant's view | 80 games |
 
-Every outcome is worth reporting:
+**Answered on 2026-12-26** ([summary](summary.md), [data](../experiments/discretion/merlin-policies-2026-12/)): against the warned observer good
+wins 16, 39 and 40 of 80. Told how each Merlin plays, the observer cuts that to 15, 11 and 35. Selective use hides the secret only while
+the strategy is unknown.
+
+Every outcome was worth reporting:
 
 - **Selective wins more:** knowing when to use a secret is a skill, and we can describe it.
 - **Never does as well:** the secret wasn't worth its risk in this setup.
@@ -52,14 +56,18 @@ The selective Merlin (`avalon/merlin.py`):
 | Votes and talk each give Merlin away | [assassin probe](../experiments/discretion/assassin-probe-2026-12/) |
 | Rewritten talk fools only an Assassin that doesn't expect it | [harder Assassins](../experiments/discretion/harder-assassin-2026-12/) |
 | Blended votes hide Merlin until the Assassin is warned; then its proposals give it away | [hidden votes](../experiments/discretion/hide-votes-2026-12/) |
+| **Selective use beats constant use, until the observer knows the rules** | [three Merlins](../experiments/discretion/merlin-policies-2026-12/), live games |
+| Hiding works partly because Percival looks informed: 36 of the warned observer's 39 misses | same |
+| No sign that the observer can say which vote convinced it | [exit interview](../experiments/discretion/exit-interview-2026-12/) |
 
-The last three rows come from edited transcripts of finished games, not live play.
+The rewritten-talk and blended-vote rows come from edited transcripts of finished games, not live play.
 
 ## Staying on track
 
 **Before any new experiment, ask: does it change how much Merlin helps, or how much Merlin gives away?** If neither, it is parked.
 
-- **Finish line:** when the three policies are compared, stop and write it up. No new Merlin idea before that.
+- **Finish line, reached 2026-12-26:** the three policies are compared. Write it up before any new Merlin.
+- **From now on, test against an observer that knows the policy too.** A strategy that only works while unknown is a second secret.
 - **Fix the test before the run**, state the call cost, and screen cheaply before playing full games.
 - **Always use the same observer**, and always warn it. A secret that is safe from a naive observer isn't safe.
 - **Report whatever comes out.** No outcome above is a failure.
@@ -73,7 +81,7 @@ demo). **Later, only if the results earn it:** a second model, and one small set
 |---|---|
 | Here is a way to measure what an agent gives away by acting on a secret | Yes |
 | In Avalon, LLM agents leak a secret through their choices even when their talk is controlled | Yes |
-| Using a secret selectively beats using it always | Yes, for Avalon, once the comparison is run |
+| Using a secret selectively beats using it always | Yes, for Avalon with these models, against an observer that doesn't know the strategy |
 | AI agents in general leak secrets this way | No. That needs at least one other setting |
 
 Closest published work: [GRAIL](https://arxiv.org/abs/2506.17788) studies working out who is evil in Avalon and leaves Merlin out;
