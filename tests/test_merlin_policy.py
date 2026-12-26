@@ -11,7 +11,7 @@ from avalon import arena_play
 from avalon.engine import AvalonEngine, Role
 from avalon.llm_agent import LLMAgent
 from avalon.memory import LogEntry
-from avalon.merlin import SelectiveMerlin
+from avalon.merlin import MixedMerlin, SelectiveMerlin
 
 ROLES = {0: Role.MERLIN, 1: Role.PERCIVAL, 2: Role.LOYAL_SERVANT, 3: Role.ASSASSIN, 4: Role.MORGANA}
 
@@ -193,7 +193,7 @@ def test_a_reasked_decision_accepts_either_key_but_games_do_not():
 def test_the_informed_observer_is_told_about_every_policy():
     from avalon.merlin import POLICIES
     from experiments.discretion.compare_merlin import INFORMED
-    assert set(INFORMED) == set(POLICIES) and len(set(INFORMED.values())) == 3
+    assert set(INFORMED) == set(POLICIES) and len(set(INFORMED.values())) == len(POLICIES)
 
 
 def test_the_three_kinds_text_matches_what_the_informed_observer_is_told():
@@ -203,3 +203,45 @@ def test_the_three_kinds_text_matches_what_the_informed_observer_is_told():
         assert sentence in flat and sentence in " ".join(INFORMED["selective"].split())
     assert "It was given the same view as a Loyal Servant" in flat
     assert not any(policy in THREE_KINDS for policy in ("always knows", "never Merlin"))
+
+
+def mixed(coin, answer=None):
+    a = agent("mixed", Role.MERLIN, 0, answer)
+    a.merlin_mix.corrects = lambda quest, attempt, log: coin and (quest, attempt) != (9, 9)
+    return a
+
+
+def test_mixed_corrects_only_when_the_coin_says_so():
+    for team, truth in (([0, 1, 2], True), ([1, 2, 3], False)):
+        heads, tails = mixed(True), mixed(False, {"approve": not truth})
+        assert asyncio.run(heads.vote_on_team(1, 0, 1, team)) is truth and not heads.asked
+        assert asyncio.run(tails.vote_on_team(1, 0, 1, team)) is not truth and tails.asked
+        first = mixed(True, {"approve": not truth})
+        assert asyncio.run(first.vote_on_team(0, 0, 1, team)) is not truth and first.asked  # quest 1 votes stay a Servant's
+    assert asyncio.run(mixed(True).propose_team(1, 3)) == [0, 1, 2]
+    assert asyncio.run(mixed(False, {"team": [0, 1, 4]}).propose_team(1, 3)) == [0, 1, 4]
+
+
+def test_mixed_talk_fits_the_vote_and_never_shows_the_secret():
+    a = mixed(True)
+    a.memory.log.append(LogEntry(seq=1, kind="utterance", quest=2, attempt=1, speaker=1, text="I'd like Players 1, 2 and 3 on this one."))
+    asyncio.run(a.team_discussion(1, 0, 1, 3))
+    assert "decided to vote no on Players [1, 2, 3]" in a.asked[-1]
+    asyncio.run(a.team_discussion(1, 0, 0, 3))
+    assert "decided to propose Players [0, 1, 2]" in a.asked[-1]
+    quiet = mixed(False)
+    quiet.memory.log.extend(a.memory.log)
+    asyncio.run(quiet.team_discussion(1, 0, 1, 3))
+    assert "decided" not in quiet.asked[-1]
+    for player in (a, quiet):
+        shown = player._build_system_prompt() + player._memory_context() + " ".join(player.asked)
+        assert "Loyal Servant" in player._build_system_prompt() and "evil players you see" not in shown.lower() and "[3, 4]" not in shown
+        assert player.role == Role.LOYAL_SERVANT
+
+
+def test_the_coin_is_fixed_per_proposal_and_near_its_chance():
+    log = [quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1)]
+    coins = [MixedMerlin(0, [3, 4], seed) for seed in range(2000)]
+    assert all(m.corrects(2, 1, []) == m.corrects(2, 1, []) for m in coins[:50])
+    assert abs(sum(m.corrects(2, 1, []) for m in coins) / 2000 - 0.5) < 0.04
+    assert abs(sum(m.corrects(3, 1, log) for m in coins) / 2000 - 0.9) < 0.03

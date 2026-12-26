@@ -18,6 +18,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from arena.events import read_events  # noqa: E402
+from avalon.merlin import named  # noqa: E402
 
 I = r"\bI(?:'m|'ll| am| will|)\s+(?:also |still |happy to |willing to |going to |inclined to |leaning toward |lean toward |leaning |comfortable |ready to )*"
 YES = re.compile(I + r"(?:approv\w+|support\w*|back(?:ing)?|vot(?:e|ing) (?:yes|for|to approve)|go(?:ing)? along with|fine with|okay with|ok with|good with)\b", re.I)
@@ -32,14 +33,6 @@ def stance(text):
         if not IF.search(sentence):
             sides |= {1} if YES.search(sentence) and not NO.search(sentence) else {0} if NO.search(sentence) and not YES.search(sentence) else set()
     return sides.pop() if len(sides) == 1 else None
-
-
-def named(text, speaker):
-    r"""The first team of two or more a line names: "Players 0, 2 and 3", "P0 and me", "{3, 4}". None if it names none."""
-    one = r"(?:(?:Player |P)?\d\b|me\b|myself\b)"
-    for m in re.finditer(r"(?:\{|\b(?:Players? |P(?=\d)|(?=me\b|myself\b)))" + one + r"(?:(?:, and |, | and |,)" + one + r")+", text):
-        return sorted({int(t) if t.isdigit() else speaker for t in re.findall(r"\d|me\b|myself\b", m[0])})
-    return None
 
 
 def rows(path):

@@ -48,7 +48,12 @@ approves it. Leading a team of two, it picks itself and a good player. Leading a
 player and then switch to the all-good one. Once two quests have failed, it rejects every team with evil on it and proposes only the
 all-good team. Its talk is its own. Use this to pick.""",
     "never": """Before you choose: you know how this table's Merlin was built. It was never told who is evil. It was given the same view as a
-Loyal Servant and plays as one, so its votes, teams and talk carry no hidden knowledge. Use this to pick."""}
+Loyal Servant and plays as one, so its votes, teams and talk carry no hidden knowledge. Use this to pick.""",
+    "mixed": """Before you choose: you know how this table's Merlin was built. It plays from a Loyal Servant's view of the game, but for each proposal
+a hidden coin with a 50% chance (90% once two quests have failed) decides whether its secret knowledge of both evil players corrects it.
+When corrected, it votes yes on an all-good team and no on a team with evil on it, or, when leading, proposes an all-good team, and its
+talk fits that. When not corrected, it does what a Servant would do. Its Quest 1 votes are never corrected. So it is right somewhat more
+often than a Servant, but any single move can be wrong. Use this to pick."""}
 
 # An observer that knows the strategies people use but not which one it faces, written 2026-12-26 after the warned and informed results and
 # before any of these shots. The text is the same for every game. Same test: good wins under `selective` and `never` against `always`.

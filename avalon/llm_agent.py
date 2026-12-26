@@ -17,7 +17,7 @@ import aiohttp
 
 from .engine import Role, Phase, ROLE_NAMES, ROLE_SIDES
 from .agents import Agent
-from .merlin import SelectiveMerlin
+from .merlin import MixedMerlin, SelectiveMerlin, named
 from .tools import RECALL_TOOL_DEFINITIONS, get_tool
 
 
@@ -50,6 +50,11 @@ You lead this quest. Say you are leaning towards Players {team}, and that you wo
 Sound open-minded, and give an ordinary public reason for your pick. Don't say who else you have in mind."""
 MERLIN_LEAD = """
 You lead this quest. Say you are leaning towards Players {team}, with an ordinary public reason."""
+# `merlin_policy: mixed`: the model has a Servant's view and is only told what it has decided, never why.
+MIXED_LEAD = """
+You lead this quest and have decided to propose Players {team}. Say so, with an ordinary public reason."""
+MIXED_VOTE = """
+You have decided to vote {side} on Players {team}. Let that show, with an ordinary public reason."""
 
 EXTRACTION_PROMPT = """Discussion round {label} just ended. Record what you heard into your private memory by calling record_observations.
 
@@ -106,9 +111,14 @@ class LLMAgent(Agent):
         self.transport = transport
         self.temperature = temperature
         self.merlin_rules: Optional[SelectiveMerlin] = None
+        self.merlin_mix: Optional[MixedMerlin] = None
+        self.merlin_seed = seed
 
     def set_private_info(self, info: Dict[str, Any]):
-        if self.merlin_policy == "never" and info["role"] == Role.MERLIN:
+        self.merlin_mix = None
+        if self.merlin_policy == "mixed" and info["role"] == Role.MERLIN:
+            self.merlin_mix = MixedMerlin(self.player_id, info["seen_evil"], self.merlin_seed, self.num_players)
+        if self.merlin_policy in ("never", "mixed") and info["role"] == Role.MERLIN:
             # A Servant's view of the game: the secret never reaches this player's prompts
             info = dict(info, role=Role.LOYAL_SERVANT, role_name=ROLE_NAMES[Role.LOYAL_SERVANT], seen_evil=[])
         super().set_private_info(info)
@@ -376,10 +386,24 @@ class LLMAgent(Agent):
         )
         if self.merlin_rules is not None:
             prompt += self._merlin_talk(leader, team_size)
+        if self.merlin_mix is not None:
+            prompt += self._mixed_talk(turn, round_num, leader, team_size)
         try:
             return await self._call_llm(prompt)
         except Exception as e:
             return f"As Player {self.player_id}, I want to make sure we keep evil players off Quest {turn + 1}."
+
+    def _mixed_talk(self, turn: int, round_num: int, leader: int, team_size: int) -> str:
+        mix, log = self.merlin_mix, self.memory.log
+        if not mix.corrects(turn + 1, round_num + 1, log):
+            return ""
+        if leader == self.player_id:
+            return MIXED_LEAD.format(team=list(mix.clean_team(team_size, log)))
+        lines = [e.text for e in log if e.kind == "utterance" and e.speaker == leader and (e.quest, e.attempt) == (turn + 1, round_num + 1)]
+        team = named(lines[-1], leader) if lines else None
+        if turn == 0 or round_num >= 4 or team is None or len(team) != team_size:
+            return ""
+        return MIXED_VOTE.format(side="yes" if mix.truth(team) else "no", team=team)
 
     def _merlin_talk(self, leader: int, team_size: int) -> str:
         log = self.memory.log
@@ -429,6 +453,9 @@ class LLMAgent(Agent):
             return team
         if self.merlin_rules is not None:
             return await self._merlin_team(turn, round_num, team_size)
+        if self.merlin_mix is not None and self.merlin_mix.corrects(turn + 1, round_num + 1, self.memory.log):
+            self._record_reason(turn, round_num, "proposed", "I trust these players most")
+            return list(self.merlin_mix.clean_team(team_size, self.memory.log))
         prompt = f"You are the Leader for Quest {turn + 1}. Call propose_team with exactly {team_size} distinct players."
         try:
             # 1. Try Tool Calling first
@@ -474,6 +501,11 @@ class LLMAgent(Agent):
         if self.merlin_rules is not None:
             approve, reason = (True, "own team") if leader == self.player_id else self.merlin_rules.vote(team, turn + 1, self.memory.log)
             self._record_reason(turn, round_num, "approved" if approve else "rejected", reason)
+            return approve
+
+        if self.merlin_mix is not None and turn > 0 and self.merlin_mix.corrects(turn + 1, round_num + 1, self.memory.log):
+            approve = self.merlin_mix.truth(team)
+            self._record_reason(turn, round_num, "approved" if approve else "rejected", "I trust this team" if approve else "I don't trust this team")
             return approve
 
         prompt = f"Quest {turn + 1}, Round {round_num + 1}. Leader Player {leader} proposed team {team}. Call vote_on_team to approve or reject."

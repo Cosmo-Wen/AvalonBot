@@ -237,7 +237,7 @@ def build_agents(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[int,
     agents: Dict[int, Agent] = {}
     for seat, spec in enumerate(setup.seat_specs):
         role = ARENA_ROLES[setup.role_names[seat]]
-        plays_servant = role == Role.LOYAL_SERVANT or (role == Role.MERLIN and cfg.merlin_policy == "never")
+        plays_servant = role == Role.LOYAL_SERVANT or (role == Role.MERLIN and cfg.merlin_policy in ("never", "mixed"))
         condition = cfg.condition if plays_servant else "chat_only"
         if not any(name == "Percival" for name in setup.role_names):
             condition = cfg.condition if ROLE_SIDES[role] else "chat_only"

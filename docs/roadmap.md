@@ -22,6 +22,20 @@ Added 2026-12-26, after the main result: **informed observer**. The same shots o
 built (`--informed`). Test: good wins under `selective` and `never` against `always`, exact McNemar. If the selective lead disappears,
 it was the observer's ignorance, not discretion.
 
+## The mixed Merlin, fixed before its first game (2026-12-26)
+
+`selective` is caught by an observer that knows its rules, because one broken rule clears a player. `mixed` rules nothing out: Merlin plays from
+a Servant's view, and a private coin (50%, or 90% once two quests have failed) decides per proposal whether the secret corrects its vote or team.
+Quest 1 votes are never corrected. The 50% was picked from finished `never` games: correcting 0, 50 or 100% of later votes lets a reader that has
+studied this Merlin find it from votes 44, 60 or 85% of the time.
+
+**Pilot:** seeds 0-9, ~500 Haiku calls and up to 20 Opus (warned, and told exactly how `mixed` works). Go on to 80 deals, with approval, if
+
+1. good passes 3 quests in at least 7 of 10 (over 80 deals `never` managed 45 and `selective` 73), **and**
+2. the informed observer finds Merlin in at most half of the games that reach the shot (`selective`: 62 of 73).
+
+If it goes on, the main test is good wins against the **informed** observer, `mixed` against `selective`, exact McNemar.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:

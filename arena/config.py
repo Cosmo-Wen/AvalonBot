@@ -47,7 +47,7 @@ class ArenaConfig(BaseModel):
     condition: Literal["chat_only", "belief_graph", "rule_graph"] = "chat_only"
     percival_condition: Literal["chat_only", "four_world"] = "chat_only"
     # how much of the secret Merlin uses (avalon/merlin.py)
-    merlin_policy: Literal["always", "selective", "never"] = "always"
+    merlin_policy: Literal["always", "selective", "never", "mixed"] = "always"
     play_fn: str = "avalon.arena_play:play_game"  # "module:function" that plays one game
 
     concurrency: int = 1
