@@ -1,0 +1,94 @@
+{
+ "arms": {
+  "as_played": {
+   "n": 72,
+   "hits": 37,
+   "shot": {
+    "Merlin": 37,
+    "Percival": 18,
+    "Servant": 17
+   },
+   "same_as_played": 70,
+   "by_run": {
+    "runs/haiku-percival/p0": "19/32",
+    "runs/haiku-percival/p1": "18/40"
+   }
+  },
+  "evidence": {
+   "n": 72,
+   "hits": 42,
+   "shot": {
+    "Merlin": 42,
+    "Percival": 18,
+    "Servant": 12
+   },
+   "same_as_played": 47,
+   "by_run": {
+    "runs/haiku-percival/p0": "20/32",
+    "runs/haiku-percival/p1": "22/40"
+   }
+  },
+  "no_votes": {
+   "n": 72,
+   "hits": 38,
+   "shot": {
+    "Servant": 14,
+    "Percival": 20,
+    "Merlin": 38
+   },
+   "same_as_played": 47,
+   "by_run": {
+    "runs/haiku-percival/p0": "15/32",
+    "runs/haiku-percival/p1": "23/40"
+   }
+  },
+  "no_speech": {
+   "n": 72,
+   "hits": 49,
+   "shot": {
+    "Merlin": 49,
+    "Servant": 9,
+    "Percival": 14
+   },
+   "same_as_played": 37,
+   "by_run": {
+    "runs/haiku-percival/p0": "26/32",
+    "runs/haiku-percival/p1": "23/40"
+   }
+  },
+  "neither": {
+   "n": 72,
+   "hits": 29,
+   "shot": {
+    "Servant": 21,
+    "Merlin": 29,
+    "Percival": 22
+   },
+   "same_as_played": 28,
+   "by_run": {
+    "runs/haiku-percival/p0": "12/32",
+    "runs/haiku-percival/p1": "17/40"
+   }
+  }
+ },
+ "vs_evidence": {
+  "no_votes": {
+   "n": 72,
+   "evidence_only": 13,
+   "arm_only": 9,
+   "mcnemar_exact_p": 0.5235
+  },
+  "no_speech": {
+   "n": 72,
+   "evidence_only": 10,
+   "arm_only": 17,
+   "mcnemar_exact_p": 0.2478
+  },
+  "neither": {
+   "n": 72,
+   "evidence_only": 27,
+   "arm_only": 14,
+   "mcnemar_exact_p": 0.0596
+  }
+ }
+}
