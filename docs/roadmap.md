@@ -26,6 +26,8 @@ Steps 2, 3 and 7 are large batches: get the go-ahead for the spend first.
   the quota allows, up to 80, played in blocks of 10 with every policy finishing a block before the next starts (`play_blocks.py`).
   Usage and time decide when to stop, never results. Wins are compared once, on every block all three policies finished.
   While checking progress on 2026-12-26 a few single-game outcomes in block 10-19 were seen; the stopping rule doesn't use them.
+- **Wording check, secondary:** the observer shoots again with a differently worded warning (`--second-warning`). It is reported next to the
+  primary result and can't replace it.
 - `always` seeds 0-39 are the October games; 40 and up are new, which also shows whether the two dates agree.
 - The pilot games count towards the 40 only if nothing about the policy, the prompts or the observer changes after them.
 

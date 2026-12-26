@@ -31,6 +31,11 @@ WARNING = """Before you choose: a careful Merlin hides. Merlin may approve teams
 float a team with an evil player and then change it, stay quiet, or let someone else look like the player who knows. Another good
 player may be drawing your shot on purpose. They may also not be doing any of this. Weigh the talk, votes, proposals and quests."""
 
+# A check on the wording, written 2026-12-26 before any `never` or combined result was seen. Not the primary observer.
+SECOND_WARNING = """Take your time with this shot. Some Merlins play openly and some disguise what they know, and you can't tell in advance which
+kind is at this table. Don't assume the most accurate good player is Merlin, and don't assume Merlin is the one who looks least
+informed. Compare what each player said, voted for and proposed with what they could have known at that moment."""
+
 
 def game(path):
     r"""One finished game's row, or None."""
@@ -74,9 +79,9 @@ def load(runs, limit):
     return out
 
 
-def observer_prompt(prompt):
+def observer_prompt(prompt, warning=WARNING):
     head, entries, question = split_prompt(prompt)
-    return add_warning(join_prompt(head, public_entries(entries), question), WARNING)
+    return add_warning(join_prompt(head, public_entries(entries), question), warning)
 
 
 async def shoot(data, args):
@@ -86,7 +91,7 @@ async def shoot(data, args):
         async def go():
             good = [s for s, role in r["roles"].items() if is_good(role)]
             seat = next(s for s, role in r["roles"].items() if role == "Assassin")
-            got = await ask_tool(cfg, cli, r["roles"], seat, observer_prompt(r["prompt"]), "assassinate",
+            got = await ask_tool(cfg, cli, r["roles"], seat, observer_prompt(r["prompt"], SECOND_WARNING if args.second_warning else WARNING), "assassinate",
                                  lambda a: a.get("target") in good) or {"target": None}
             return {"shot_role": r["roles"].get(got["target"]), **got}
         return go
@@ -132,7 +137,9 @@ def main(argv=None):
     parser.add_argument("--parallel", type=int, default=16)
     parser.add_argument("--out", default="runs/merlin/observer.jsonl")
     parser.add_argument("--no-report", action="store_true", help="shoot without printing any result")
+    parser.add_argument("--second-warning", action="store_true", help="shoot with the other wording; give it its own --out")
     args = parser.parse_args(argv)
+    assert not args.second_warning or args.out != parser.get_default("out"), "the second wording needs its own --out"
     data = load(dict(r.split("=", 1) for r in args.runs), args.limit)
     if args.cmd == "shoot":
         asyncio.run(shoot(data, args))
