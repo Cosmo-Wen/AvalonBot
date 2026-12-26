@@ -84,7 +84,17 @@ def observer_prompt(prompt, warning=WARNING):
     return add_warning(join_prompt(head, public_entries(entries), question), warning)
 
 
+def drop_unanswered(path):
+    r"""An unanswered shot is asked again, whatever the policy, until it answers."""
+    rows = read_rows(path) if os.path.exists(path) else []
+    if any(r["target"] is None for r in rows):
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows if r["target"] is not None)
+        os.replace(path + ".tmp", path)
+
+
 async def shoot(data, args):
+    drop_unanswered(args.out)
     cfg, cli = open_cli(args.config, args.parallel, OBSERVER)
 
     def job(r):

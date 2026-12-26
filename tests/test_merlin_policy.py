@@ -168,3 +168,14 @@ def test_usage_is_read_from_the_cli_text():
     assert parse_usage(text.replace("4:10am", "9pm"), now)["reset"] == dt.datetime(2026, 12, 26, 21, 0)
     assert parse_usage(text.replace("Dec 26, 4:10am", "Jan 1, 12:05am"), now)["reset"] == dt.datetime(2027, 1, 1, 0, 5)
     assert parse_usage("Not logged in", now) is None
+
+
+def test_unanswered_shots_are_dropped_so_they_are_asked_again(tmp_path):
+    import json
+
+    from experiments.discretion.compare_merlin import drop_unanswered
+    path = tmp_path / "shots.jsonl"
+    path.write_text("".join(json.dumps({"key": ["a", i], "target": t}) + "\n" for i, t in enumerate((1, None, 0))))
+    drop_unanswered(str(path))
+    assert [json.loads(line)["key"][1] for line in path.read_text().splitlines()] == [0, 2]
+    drop_unanswered(str(tmp_path / "missing.jsonl"))
