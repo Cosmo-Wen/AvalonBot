@@ -1,0 +1,158 @@
+{
+ "always": {
+  "games": 40,
+  "reached_shot": 40,
+  "results": {
+   "evil": 0.638,
+   "evil_ci": [
+    0.49,
+    0.78
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.808,
+   "evil_ci": [
+    0.7,
+    0.9
+   ],
+   "merlin": 0.353,
+   "merlin_ci": [
+    0.32,
+    0.39
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.725,
+   "evil_ci": [
+    0.58,
+    0.85
+   ],
+   "merlin": 0.55,
+   "merlin_ci": [
+    0.4,
+    0.7
+   ]
+  },
+  "everything": {
+   "evil": 0.835,
+   "evil_ci": [
+    0.73,
+    0.94
+   ],
+   "merlin": 0.472,
+   "merlin_ci": [
+    0.39,
+    0.55
+   ]
+  }
+ },
+ "selective": {
+  "games": 40,
+  "reached_shot": 38,
+  "results": {
+   "evil": 0.738,
+   "evil_ci": [
+    0.6,
+    0.88
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.81,
+   "evil_ci": [
+    0.71,
+    0.9
+   ],
+   "merlin": 0.275,
+   "merlin_ci": [
+    0.23,
+    0.32
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.725,
+   "evil_ci": [
+    0.58,
+    0.85
+   ],
+   "merlin": 0.526,
+   "merlin_ci": [
+    0.38,
+    0.68
+   ]
+  },
+  "everything": {
+   "evil": 0.86,
+   "evil_ci": [
+    0.76,
+    0.95
+   ],
+   "merlin": 0.453,
+   "merlin_ci": [
+    0.36,
+    0.55
+   ]
+  }
+ },
+ "never": {
+  "games": 40,
+  "reached_shot": 24,
+  "results": {
+   "evil": 0.483,
+   "evil_ci": [
+    0.33,
+    0.64
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.874,
+   "evil_ci": [
+    0.77,
+    0.97
+   ],
+   "merlin": 0.248,
+   "merlin_ci": [
+    0.21,
+    0.28
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.55,
+   "evil_ci": [
+    0.4,
+    0.7
+   ],
+   "merlin": 0.188,
+   "merlin_ci": [
+    0.04,
+    0.35
+   ]
+  },
+  "everything": {
+   "evil": 0.903,
+   "evil_ci": [
+    0.82,
+    0.97
+   ],
+   "merlin": 0.231,
+   "merlin_ci": [
+    0.15,
+    0.31
+   ]
+  }
+ }
+}

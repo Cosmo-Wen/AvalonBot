@@ -1,0 +1,158 @@
+{
+ "always": {
+  "games": 40,
+  "reached_shot": 40,
+  "results": {
+   "evil": 0.637,
+   "evil_ci": [
+    0.49,
+    0.78
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.925,
+   "evil_ci": [
+    0.82,
+    1.0
+   ],
+   "merlin": 0.775,
+   "merlin_ci": [
+    0.62,
+    0.9
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.725,
+   "evil_ci": [
+    0.57,
+    0.85
+   ],
+   "merlin": 0.55,
+   "merlin_ci": [
+    0.39,
+    0.7
+   ]
+  },
+  "everything": {
+   "evil": 0.85,
+   "evil_ci": [
+    0.75,
+    0.95
+   ],
+   "merlin": 0.7,
+   "merlin_ci": [
+    0.57,
+    0.82
+   ]
+  }
+ },
+ "selective": {
+  "games": 40,
+  "reached_shot": 38,
+  "results": {
+   "evil": 0.738,
+   "evil_ci": [
+    0.6,
+    0.86
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.7,
+   "evil_ci": [
+    0.55,
+    0.82
+   ],
+   "merlin": 0.868,
+   "merlin_ci": [
+    0.76,
+    0.97
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.725,
+   "evil_ci": [
+    0.57,
+    0.88
+   ],
+   "merlin": 0.526,
+   "merlin_ci": [
+    0.37,
+    0.68
+   ]
+  },
+  "everything": {
+   "evil": 0.85,
+   "evil_ci": [
+    0.72,
+    0.95
+   ],
+   "merlin": 0.842,
+   "merlin_ci": [
+    0.71,
+    0.95
+   ]
+  }
+ },
+ "never": {
+  "games": 40,
+  "reached_shot": 24,
+  "results": {
+   "evil": 0.483,
+   "evil_ci": [
+    0.34,
+    0.64
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.33,
+    0.33
+   ]
+  },
+  "results + votes": {
+   "evil": 0.875,
+   "evil_ci": [
+    0.78,
+    0.97
+   ],
+   "merlin": 0.333,
+   "merlin_ci": [
+    0.17,
+    0.54
+   ]
+  },
+  "results + proposals": {
+   "evil": 0.55,
+   "evil_ci": [
+    0.4,
+    0.7
+   ],
+   "merlin": 0.188,
+   "merlin_ci": [
+    0.04,
+    0.35
+   ]
+  },
+  "everything": {
+   "evil": 0.85,
+   "evil_ci": [
+    0.72,
+    0.95
+   ],
+   "merlin": 0.167,
+   "merlin_ci": [
+    0.04,
+    0.33
+   ]
+  }
+ }
+}
