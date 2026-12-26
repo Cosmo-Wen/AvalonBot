@@ -28,8 +28,9 @@ The same 80 deals with three Merlins, and the same warned observer (`claude-opus
 
 **Answered on 2026-12-26** ([summary](summary.md), [data](../experiments/discretion/merlin-policies-2026-12/)): against the warned observer good
 wins 16, 39 and 40 of 80. Told how each Merlin plays, the observer cuts that to 15, 11 and 35; told
-the three strategies but not which, to 18, 15 and 32. Selective use hides the secret only while
-the strategy is unknown.
+the three strategies but not which, to 18, 15 and 32. A fourth, `mixed`, lets a hidden coin decide when the secret is used: it wins 52 against the
+warned observer and [40 against one that knows how it works](../experiments/discretion/mixed-merlin-2026-12/). Fixed rules hide the secret only while the
+strategy is unknown.
 
 Every outcome was worth reporting:
 
@@ -59,6 +60,7 @@ The selective Merlin (`avalon/merlin.py`):
 | Blended votes hide Merlin until the Assassin is warned; then its proposals give it away | [hidden votes](../experiments/discretion/hide-votes-2026-12/) |
 | **Selective use beats constant use, until the observer knows the rules** | [three Merlins](../experiments/discretion/merlin-policies-2026-12/), live games |
 | Hiding works partly because Percival looks informed: 36 of the warned observer's 39 misses | same |
+| A strategy with chance in it stays largely hidden even when known: 40 wins against 11 for fixed rules | [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), live games |
 | No sign that the observer can say which vote convinced it | [exit interview](../experiments/discretion/exit-interview-2026-12/) |
 
 The rewritten-talk and blended-vote rows come from edited transcripts of finished games, not live play.

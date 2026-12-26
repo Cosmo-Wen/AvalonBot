@@ -13,6 +13,9 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
 - **The gain needs the rules to be unknown.** Told Merlin's exact rules, the observer cut it to 11 wins. Told only that those rules were one of
   three possibilities, it still cut it to 15.
 
+- **A Merlin with some chance in it holds up even then.** Playing like a Servant and letting a hidden coin decide when the secret corrects a move,
+  it won 40 games against an observer that knew exactly how it worked, against 11 for the fixed rules.
+
 ## Two different secrets
 
 There are two things an observer might not know, and they are easy to mix up:
@@ -24,28 +27,30 @@ At a normal table both are unknown. A player who votes no in round one might be 
 can't read a vote as evidence without some idea of how Merlin would have voted, and strangers don't have that. So the results depend on
 what the observer knows about the second secret:
 
-| What the observer knows | Closest real situation | Good wins: always | selective | never |
-|---|---|---|---|---|
-| Merlin may be hiding, but not how | **A normal game with strangers** | 16 | **39** | 40 |
-| Three possible strategies, one of them these exact rules, but not which | A group that has seen this strategy before | 18 | **15** | 32 |
-| Exactly how this Merlin plays | Someone who has studied you, or read your code | 15 | **11** | 35 |
+| What the observer knows | Closest real situation | Good wins: always | selective | never | mixed |
+|---|---|---|---|---|---|
+| Merlin may be hiding, but not how | **A normal game with strangers** | 16 | **39** | 40 | **52** |
+| Three possible strategies, one of them these exact rules, but not which | A group that has seen this strategy before | 18 | **15** | 32 | not tested |
+| Exactly how this Merlin plays | Someone who has studied you, or read your code | 15 | **11** | 35 | **40** |
 
 The first row is the main result. In the second, the observer doesn't need to know which Merlin it faces: having these rules on a short list was
 enough to find the selective Merlin in 58 of 73 games, up from 34. The list was short and exact, though. A real group would have a vaguer idea
 of many more strategies, so this row is closer to the worst case than to a friendly game. The last row is a deliberate worst case, borrowed from security, where you assume the method will become known.
 It is unusual for a card game but ordinary for software: an AI agent's behaviour can be studied over thousands of runs.
 
-![Good wins, observer warned](../experiments/discretion/merlin-policies-2026-12/outcomes.svg)
-![Good wins, observer told the rules](../experiments/discretion/merlin-policies-2026-12/outcomes_informed.svg)
+![Good wins, observer warned](../experiments/discretion/mixed-merlin-2026-12/outcomes_warned.svg)
+![Good wins, observer told the rules](../experiments/discretion/mixed-merlin-2026-12/outcomes_informed.svg)
 
 ## What we did
 
-Five Claude Haiku agents play each game: Merlin, Percival, a Servant, the Assassin and Morgana. The same 80 deals are played three times:
+Five Claude Haiku agents play each game: Merlin, Percival, a Servant, the Assassin and Morgana. The same 80 deals are played with each Merlin:
 
 - **Always:** Merlin knows who is evil, and is told in words to blend in.
 - **Selective:** fixed rules decide Merlin's votes and teams. It approves everything in round one, and later objects only with a reason anyone
   could give, until one more failed quest would lose the game. This is how an experienced human player described playing Merlin.
 - **Never:** Merlin is given an ordinary Servant's view.
+- **Mixed:** Merlin plays from a Servant's view, but for each proposal a hidden coin (50%, or 90% once two quests have failed) decides whether the
+  secret corrects its vote or team. We added it after seeing the fixed rules fail.
 
 Claude Opus then reads the finished game and names Merlin. Good wins if it passed three quests and Opus is wrong. The test was fixed before
 the first selective game. After a 10-game pilot (4 wins against 2) we raised the target from 40 deals to 80, then counted wins only at the end.
@@ -58,6 +63,17 @@ the other way. The selective Merlin kept most of that: 31 deals to 3 against nev
 The catch is in the wins. Against the warned observer, **selective and never tie, 39 to 40**, by opposite routes: one gets through the quests and is
 sometimes caught, the other is almost never caught and often fails the quests. So in this setup the secret was an advantage on the quests,
 and selective use stopped it from being a disadvantage overall. We can't say it made good win more than having no secret at all.
+
+## Hiding when the strategy is known
+
+The fixed rules failed because every rule is also a test: a player who breaks one can't be Merlin. The mixed Merlin has no such rule. Any move can be a
+Servant's, so the observer is left with a player who is right a little too often.
+
+On the same deals, good beat the fully informed observer 40 times with it and 11 times with the fixed rules (32 deals to 3, p < 0.000001), while passing the
+quests almost as often (71 games against 73). It isn't invisible: that observer still found it in 31 of 71 games.
+
+**Was the secret worth having at all?** Against that observer we can't say: 40 wins, against 35 for a Merlin that never uses it (19 deals to 14,
+p = 0.49). We fixed both tests before playing the last 70 deals.
 
 ## What gave Merlin away
 
@@ -81,7 +97,8 @@ and selective use stopped it from being a disadvantage overall. We can't say it 
 
 1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
-2. **Can a strategy survive being known?** A Merlin that votes at a Servant's rate, with some chance in it, against an observer that knows this.
+2. **How much of the secret should it use?** We tried one setting of the coin. Somewhere between never and always there may be a best one, and it
+   would show how much a secret is worth at each level of risk.
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).

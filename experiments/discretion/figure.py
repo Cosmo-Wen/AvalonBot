@@ -6,7 +6,7 @@ import json
 import sys
 from html import escape
 
-NAMES = {"always": ("Always", "uses the secret"), "selective": ("Selective", "only when it matters"), "never": ("Never", "plays without it")}
+NAMES = {"always": ("Always", "uses the secret"), "selective": ("Selective", "only when it matters"), "never": ("Never", "plays without it"), "mixed": ("Mixed", "a hidden coin decides")}
 PARTS = [("Good wins", "#257de0", "#ffffff"), ("Observer finds Merlin", "#8f8f8f", "#0b0b0b"), ("Quests lost", "#d9d9d9", "#191919")]
 WIDTH, LEFT, RIGHT, TOP, ROW, BAR = 760, 178, 24, 104, 58, 30
 

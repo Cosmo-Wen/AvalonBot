@@ -85,8 +85,9 @@ a p-value between 0.025 and 0.05 is suggestive only. Pilot games count, since no
 | 2026-12-26 | 2-4. Main comparison, 80 deals | Wins against the warned observer 16, 39, 40 (always, selective, never). Told the rules, the observer takes the selective gain away: 15, 11, 35. [Results](../experiments/discretion/merlin-policies-2026-12/) |
 | 2026-12-26 | Exit interview | Flipping the vote Opus called most convincing moved its shot in 13 of 28 games, the least convincing in 11. [Results](../experiments/discretion/exit-interview-2026-12/) |
 | 2026-12-26 | Mixed Merlin, pilot | Passed: 3 quests in 9 of 10, informed observer 2 of 9. [Results](../experiments/discretion/mixed-merlin-2026-12/) |
+| 2026-12-26 | Mixed Merlin, 80 deals | Wins against the informed observer 40, against 11 for selective (p < 0.000001) and 35 for never (p = 0.49). [Results](../experiments/discretion/mixed-merlin-2026-12/) |
 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next, needs approval:** `mixed` on seeds 10-79, about 4,100 Haiku and up to 140 Opus calls.
+**Next:** the write-up. Then, not started: other settings of the coin, to see how much a secret is worth at each level of risk.

@@ -1,8 +1,31 @@
-# The mixed Merlin: a 10-game pilot (December 2026)
+# The mixed Merlin on 80 deals (December 2026)
 
-Merlin plays from a Servant's view, and a private coin decides when the secret corrects its next vote or team (`avalon/merlin.py`). Rules, pass marks
-and the informed text were fixed at `ca87eec`, before the first game. Seeds 0-9; the other three are the same deals from
-[the main comparison](../merlin-policies-2026-12/). 592 Haiku calls, 18 Opus, no model errors.
+Merlin plays from a Servant's view, and a private coin decides when the secret corrects its next vote or team: 50%, or 90% once two quests have
+failed; quest 1 votes never (`avalon/merlin.py`). Rules and the informed text were fixed at `ca87eec`, before the first game. The two tests were
+fixed before the 70 games that followed the pilot. The other three Merlins are the same deals from [the main comparison](../merlin-policies-2026-12/).
+4,955 Haiku calls and 142 Opus, no model errors.
+
+| Out of 80 | always | selective | never | **mixed** |
+|---|---|---|---|---|
+| Good passes 3 quests | 80 | 73 | 45 | **71** |
+| Observer told how this Merlin plays, finds Merlin | 65/80 | 62/73 | 10/45 | **31/71** |
+| **Good wins, that observer (pre-set)** | 15 | 11 | 35 | **40** |
+| Warned observer finds Merlin | 64/80 | 34/73 | 5/45 | **19/71** |
+| Good wins, warned observer | 16 | 39 | 40 | **52** |
+| Good wins live, Haiku Assassin | 37 | 56 | 34 | 53 |
+
+![Good wins, observer told how each Merlin plays](outcomes_informed.svg)
+
+- **Pre-set test 1, mixed against selective: 32 deals to 3, p < 0.000001.** A secret can stay largely hidden from an observer that knows the strategy.
+- **Pre-set test 2, mixed against never: 19 deals to 14, p = 0.49.** Not shown that the secret is worth having against this observer.
+- Not pre-set: against the warned observer `mixed` leads `selective` 25 to 12 (p = 0.047) and `never` 27 to 15 (p = 0.09); live it leads `never`
+  30 to 11 (p = 0.004).
+- It still leaks: the informed observer finds it in 44% of games. Knowing the strategy raises its hits from 19 to 31 of 71.
+- When it misses, it nearly always names Percival (34 of 40).
+
+## The pilot, seeds 0-9
+
+Pass marks: good passes 3 quests in at least 7 of 10, and the informed observer finds Merlin in at most half the games.
 
 | Seeds 0-9 | always | selective | never | **mixed** |
 |---|---|---|---|---|
@@ -13,9 +36,4 @@ and the informed text were fixed at `ca87eec`, before the first game. Seeds 0-9;
 | Good wins, warned observer | 2 | 4 | 6 | **8** |
 | Good wins live, Haiku Assassin | 5 | 7 | 6 | 6 |
 
-**Both marks are passed. Ten games can't rank the policies:** `mixed` is one win ahead of `never` against the informed observer.
-
-- The coin was obeyed in every vote it covered.
-- When either observer missed, it named Percival 10 times and the Servant 5. Its reasons cite the same things as before (a lone "no", an all-good team), but
-  now other players do them too.
-- Luck helped: several teams with evil on them passed because evil chose not to fail the quest.
+One dial setting was tried (50%). Others may do better or worse.
