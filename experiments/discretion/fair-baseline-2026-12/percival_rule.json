@@ -1,0 +1,18 @@
+{
+ "blind": {
+  "games": 80,
+  "games_with_a_different_decision": 25,
+  "teams": 74,
+  "teams_differ": 12,
+  "teams_match_counts": 62,
+  "teams_match_ignores": 74,
+  "teams_wrong_if_counts": 30,
+  "teams_wrong_if_ignores": 35,
+  "votes": 353,
+  "votes_differ": 25,
+  "votes_match_counts": 328,
+  "votes_match_ignores": 353,
+  "votes_wrong_if_counts": 69,
+  "votes_wrong_if_ignores": 78
+ }
+}

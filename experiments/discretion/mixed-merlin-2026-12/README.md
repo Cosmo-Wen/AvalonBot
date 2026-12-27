@@ -5,8 +5,8 @@ failed; quest 1 votes never (`avalon/merlin.py`). Rules and the informed text we
 fixed before the 70 games that followed the pilot. The other three Merlins are the same deals from [the main comparison](../merlin-policies-2026-12/).
 4,955 Haiku calls and 142 Opus, no model errors.
 
-> **Correction, 2026-12-27:** `never` also had a slightly different Percival, whose table counts quest 1 votes; the mixed Merlins' ignores them. Replays show no bias
-> either way, but `never` may also have been unlucky. Read comparisons with `never` as provisional ([details](../last-chance-2026-12/)).
+> **Checked, 2026-12-27:** `never` also had a slightly different Percival, whose table counts quest 1 votes; the mixed Merlins' ignores them. A [fair baseline](../fair-baseline-2026-12/)
+> with the same Percival passes three quests in 51 games and wins 33, against 45 and 35 for `never`. No conclusion here changes.
 
 | Out of 80 | always | selective | never | **mixed** |
 |---|---|---|---|---|

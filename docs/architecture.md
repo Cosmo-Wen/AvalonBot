@@ -67,6 +67,7 @@ Before writing AvalonBot, we audited the `Avalon-LLM` repository (it publishes n
 - **Percival** (`avalon/percival.py`, `percival_condition: four_world`): code weighs the four possible role assignments and picks
   Percival's teams and votes. Under `selective` and `mixed` it ignores quest 1 votes, since Merlin's say nothing by
   design; under `never` and `always` it counts them. So those pairs differ in Percival too.
+  For a Merlin with no secret next to the `mixed` ones, use `configs/arena/merlin_blind.yaml` (`mixed` with both chances at 0).
 - **Config hashes** leave out settings added later when they have their default, so earlier runs keep their hashes.
 
 ---

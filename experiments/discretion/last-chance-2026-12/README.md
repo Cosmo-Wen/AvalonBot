@@ -4,6 +4,10 @@ This Merlin plays blind until two quests have failed, then the secret corrects i
 mixed Merlins. Setup, tests and expected results were fixed at `f934648`, before the first game. 4,910 Haiku calls and 66 Opus, no model errors. The
 observer is Opus, told exactly how each Merlin plays. The other columns are from [the coin settings](../coin-settings-2026-12/).
 
+> **Update, 2026-12-27:** the [fair baseline](../fair-baseline-2026-12/) has been played. It passes three quests in 51 games and wins 33. So `never` wasn't unlucky; this
+> run was lucky before its secret came into play. The help is still there (66 against 51, p = 0.011) but smaller, about 11 games. Wins still show nothing (p = 0.64).
+> The rest of this page is as written before that run.
+
 | Out of 80 | never | **last chance** | 25% | 50% | 75% |
 |---|---|---|---|---|---|
 | Good passes 3 quests | 45 | **66** | 71 | 71 | 71 |

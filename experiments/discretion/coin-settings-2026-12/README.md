@@ -5,8 +5,8 @@ The mixed Merlin plays from a Servant's view, and a hidden coin decides when the
 before the first game. 9,553 Haiku calls and 142 Opus, no model errors, no missing shots. The observer is Opus, told exactly how each Merlin plays,
 including its percentage. `never` is from [the main comparison](../merlin-policies-2026-12/), 50% from [the mixed Merlin](../mixed-merlin-2026-12/).
 
-> **Correction, 2026-12-27:** `never` also had a slightly different Percival, whose table counts quest 1 votes; the mixed Merlins' ignores them. Replays show no bias
-> either way, but `never` may also have been unlucky. Read comparisons with `never` as provisional ([details](../last-chance-2026-12/)).
+> **Checked, 2026-12-27:** `never` also had a slightly different Percival, whose table counts quest 1 votes; the mixed Merlins' ignores them. A [fair baseline](../fair-baseline-2026-12/)
+> with the same Percival passes three quests in 51 games and wins 33, against 45 and 35 for `never`. No conclusion here changes.
 
 | Out of 80 | never | 25% | 50% | 75% |
 |---|---|---|---|---|

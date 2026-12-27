@@ -27,19 +27,20 @@ finished game's public record and names Merlin. "Good wins" means good passed th
 3. **Percival took the shot.** When the warned Opus missed the selective Merlin, it named Percival 36 times out of 39.
 4. **Never using the secret also held up,** but it costs 35 of 80 games on quests.
 5. **A strategy with chance in it survives being known.** Mixed plays like a Servant and lets a hidden coin decide when the secret corrects a move: 40
-   wins against 11 for the fixed rules (p < 0.000001). Its lead over never, 40 to 35, is not significant (p = 0.49).
+   wins against 11 for the fixed rules (p < 0.000001). Its lead over a Merlin with no secret, 40 to 33, is not significant (p = 0.37).
 6. **It leans on the table around it.** With a Servant and a Minion in place of Percival and Morgana, the mixed Merlin won 21 instead of 40 against the
    observer that knows how it plays, and never won 27. Good passed three quests less often (56 games, not 71), and Merlin was found more often (63%, not
    44%; p = 0.049, only suggestive).
 7. **More use wasn't more help.** With the coin at 25%, 50% and 75%, good passed three quests in 71 games each time, but the same observer found Merlin in 38%, 44% and
-   68% of them. Wins: 44, 40, 23, against 35 for never. Neither 25% (p = 0.21) nor 75% (p = 0.058) differs clearly from never.
-8. **Saving the secret for the last chance** got good through the quests in 66 games against 45 for never (p = 0.0008), but won only 37 against 35. About half the extra
-   games came before the secret was used, so never may be an unlucky baseline. It also had a slightly different Percival. A fair rerun is the next step.
+   68% of them. Wins: 44, 40, 23, against 33 with no secret. None of them differs clearly from that (25% p = 0.12, 75% p = 0.13, before correcting for four tests).
+8. **Saving the secret for the last chance** got good through the quests in 66 games against 51 with no secret (p = 0.011), but won only 37 against 33 (p = 0.64). Part of
+   that help was luck before the secret was used; about 11 extra games is a steadier estimate.
+   (Points 5, 7 and 8 use a [fairer no-secret baseline](../experiments/discretion/fair-baseline-2026-12/): never had a slightly different Percival. It came out much the same, 35 wins.)
 9. **The observer's explanation wasn't a reliable guide.** Flipping the vote it called most convincing moved its pick in 13 of 28 games; the least
    convincing one, 11 of 28.
 
 **Limits.** One game, one player model, one observer model, two hand-written strategies. The informed observer (point 2)
 and the breakdown in point 3 came after the main result. The explanation test is small.
 
-**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/),
+**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/),
 [exit interview](../experiments/discretion/exit-interview-2026-12/).

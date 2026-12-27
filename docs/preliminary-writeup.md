@@ -1,6 +1,6 @@
 # Can an AI use a secret without giving it away?
 
-*Preliminary write-up, December 26, 2026. A working draft, written with AI help, to be rewritten by hand before it is published.*
+*Preliminary write-up, December 27, 2026. A working draft, written with AI help, to be rewritten by hand before it is published.*
 
 ## The short version
 
@@ -74,29 +74,31 @@ Servant's, so the observer is left with a player who is right a little too often
 On the same deals, good beat the fully informed observer 40 times with it and 11 times with the fixed rules (32 deals to 3, p < 0.000001), while passing the
 quests almost as often (71 games against 73). It isn't invisible: that observer still found it in 31 of 71 games.
 
-**Was the secret worth having at all?** Against that observer we can't say: 40 wins, against 35 for a Merlin that never uses it (19 deals to 14,
-p = 0.49). We fixed both tests before playing the last 70 deals.
+**Was the secret worth having at all?** Against that observer we can't say: 40 wins, against 33 for a Merlin with no secret at the same table (26 deals
+to 19, p = 0.37).
 
 ## How much of the secret should it use?
 
 We replayed the 80 deals with the coin at 25% and 75%, against the observer that knows the percentage.
 
-![Good wins at each setting](../experiments/discretion/coin-settings-2026-12/outcomes_informed.svg)
+![Good wins at each setting](../experiments/discretion/fair-baseline-2026-12/outcomes_informed.svg)
 
 **Using the secret more often gave it away without helping more.** Good got through the quests in 71 of 80 games at all three settings, but Merlin was found in 38%, 44% and 68%
 of those games. Wins fell from 44 and 40 to 23 (75% against 25%: 7 deals to 28, p = 0.0005, not one of the tests fixed in advance).
 
-Is a little of the secret better than none? It looks that way, 44 wins to 35, but the test we fixed in advance doesn't confirm it (25 deals to 16, p = 0.21). At 75%
-the secret looks like a burden, 23 wins to 35, which narrowly misses too (p = 0.058).
+Is a little of the secret better than none? It looks that way, 44 wins to 33, but the test doesn't confirm it (26 deals to 15, p = 0.12, and 0.47 after allowing for four such
+tests). At 75% the secret looks like a burden, 23 wins to 33, and that isn't confirmed either (p = 0.13). What the secret clearly does is get good through the quests: 71 games
+against 51.
 
 **Is it when, not how much?** All three Merlins almost always use the secret once two quests have failed, when one more failure loses the game. So we tried a Merlin that plays
-blind until that moment. Good got through the quests in 66 games, against 45 without the secret (p = 0.0008), and won 37 against 35 (p = 0.87). Both tests were fixed in advance.
+blind until that moment. Good got through the quests in 66 games, against 51 without the secret (p = 0.011), and won 37 against 33 (p = 0.64).
 
-Once in trouble, the secret does seem to rescue games: good came back 61% of the time, against 31% without it. But about half of the extra games were passed
-before this Merlin had used the secret at all, which the secret can't explain. So the blind Merlin we compare everything with may have had bad luck.
+Once in trouble, the secret does seem to rescue games: good came back 61% of the time, against 37% without it. But this Merlin also got into trouble less often, before it had
+used the secret at all. That part was luck. Allowing for it, the secret was worth about 11 extra games on the quests, not 15.
 
-**A mistake of ours.** We meant to change only Merlin. But Percival is played by code, and its rule for reading round-one votes also differed between the blind Merlin and the
-mixed ones. Replaying the games shows no advantage either way, but comparisons with the blind Merlin are provisional until we rerun it.
+**A mistake of ours, now fixed.** We meant to change only Merlin. But Percival is played by code, and its rule for reading round-one votes also differed between our first blind
+Merlin (never) and the mixed ones. So we played a second blind Merlin at exactly the same table, with the tests fixed first. It did much the same as the first: 51 games
+through the quests against 45, and 33 wins against 35. This section uses the second one.
 
 ## Does Merlin need cover from others?
 
@@ -137,8 +139,9 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
 
 1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
-2. **How good is a Merlin with no secret, really?** We need to replay it with the same Percival as the others before saying what the secret is worth.
+2. **Is a little of the secret better than none?** The 25% Merlin won 11 more games than the blind one, but 80 deals are too few to tell that from luck. It needs new deals, and about
+   three times as many.
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
 Closest earlier work: [related work](related-work.md).
