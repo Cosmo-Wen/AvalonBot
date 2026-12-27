@@ -8,7 +8,7 @@ some chance in it holds up much better.
 **Which observer is the normal one?** The warned one: at a real table nobody knows how Merlin is playing. The observer that is told the rules is a
 worst case. The [preliminary write-up](preliminary-writeup.md) is built around that difference.
 
-**Setup.** 320 five-player Avalon games between Claude Haiku agents: 80 deals, each played with four Merlins. Claude Opus then reads each
+**Setup.** 320 five-player Avalon games between Claude Haiku agents: 80 deals, each played with four Merlins (point 6 adds 160 more). Claude Opus then reads each
 finished game's public record and names Merlin. "Good wins" means good passed three quests and Opus named someone else.
 
 ![How games end under each Merlin, observer warned](../experiments/discretion/mixed-merlin-2026-12/outcomes_warned.svg)
@@ -28,10 +28,14 @@ finished game's public record and names Merlin. "Good wins" means good passed th
 4. **Never using the secret also held up,** but it costs 35 of 80 games on quests.
 5. **A strategy with chance in it survives being known.** Mixed plays like a Servant and lets a hidden coin decide when the secret corrects a move: 40
    wins against 11 for the fixed rules (p < 0.000001). Its lead over never, 40 to 35, is not significant (p = 0.49).
-6. **The observer's explanation wasn't a reliable guide.** Flipping the vote it called most convincing moved its pick in 13 of 28 games; the least
+6. **It leans on the table around it.** With a Servant and a Minion in place of Percival and Morgana, the mixed Merlin won 21 instead of 40 against the
+   observer that knows how it plays, and never won 27. Good passed three quests less often (56 games, not 71), and Merlin was found more often (63%, not
+   44%; p = 0.049, only suggestive).
+7. **The observer's explanation wasn't a reliable guide.** Flipping the vote it called most convincing moved its pick in 13 of 28 games; the least
    convincing one, 11 of 28.
 
 **Limits.** One game, one player model, one observer model, two hand-written strategies. The informed observer (point 2)
 and the breakdown in point 3 came after the main result. The explanation test is small.
 
-**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/).
+**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/),
+[exit interview](../experiments/discretion/exit-interview-2026-12/).

@@ -15,6 +15,7 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
 
 - **A Merlin with some chance in it holds up even then.** Playing like a Servant and letting a hidden coin decide when the secret corrects a move,
   it won 40 games against an observer that knew exactly how it worked, against 11 for the fixed rules.
+- **But it leaned on the players around it.** Without Percival and Morgana at the table, those 40 wins fell to 21, no better than never using the secret (27).
 
 ## Two different secrets
 
@@ -75,6 +76,23 @@ quests almost as often (71 games against 73). It isn't invisible: that observer 
 **Was the secret worth having at all?** Against that observer we can't say: 40 wins, against 35 for a Merlin that never uses it (19 deals to 14,
 p = 0.49). We fixed both tests before playing the last 70 deals.
 
+## Does Merlin need cover from others?
+
+When the informed observer missed the mixed Merlin, it nearly always named Percival, the good player who knows Merlin is one of two people (34 of 40
+misses). So we replayed the 80 deals with a plain Servant in Percival's seat and a plain Minion in Morgana's.
+
+| Out of 80, observer knows how Merlin plays | Mixed, with Percival | Mixed, without | Never, with | Never, without |
+|---|---|---|---|---|
+| Good passes three quests | 71 | 56 | 45 | 39 |
+| Observer finds Merlin | 31 of 71 | 35 of 56 | 10 of 45 | 12 of 39 |
+| Good wins | 40 | **21** | 35 | **27** |
+
+Merlin seems to need the cover. It was found in 63% of games instead of 44%, though that is borderline (p = 0.049, one of two tests fixed in advance). Good also
+got through the quests less often, so Percival was helping as well as hiding. At this table the secret still helped on the quests, but we saw no sign that
+it was worth having overall: 21 wins against 27 without it (13 deals to 19, p = 0.38).
+
+We can't say how much of the rise is the secret leaking. With no Percival to suspect, any Merlin is easier to guess, even one with no secret.
+
 ## What gave Merlin away
 
 - **Votes.** A simple program reading only votes and quest results finds the always Merlin about three times in four.
@@ -99,8 +117,6 @@ p = 0.49). We fixed both tests before playing the last 70 deals.
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
 2. **How much of the secret should it use?** We tried one setting of the coin. Somewhere between never and always there may be a best one, and it
    would show how much a secret is worth at each level of risk.
-3. **Does Merlin need a decoy?** When the informed observer missed the mixed Merlin, it named Percival 34 times out of 40. We have piloted a table
-   without Percival (10 deals, too few to say anything yet).
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).

@@ -61,6 +61,7 @@ The selective Merlin (`avalon/merlin.py`):
 | **Selective use beats constant use, until the observer knows the rules** | [three Merlins](../experiments/discretion/merlin-policies-2026-12/), live games |
 | Hiding works partly because Percival looks informed: 36 of the warned observer's 39 misses | same |
 | A strategy with chance in it stays largely hidden even when known: 40 wins against 11 for fixed rules | [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), live games |
+| The hiding depends on the table: without Percival and Morgana, the mixed Merlin wins 21 instead of 40, no better than never (27) | [no Percival](../experiments/discretion/no-percival-2026-12/), live games |
 | No sign that the observer can say which vote convinced it | [exit interview](../experiments/discretion/exit-interview-2026-12/) |
 
 The rewritten-talk and blended-vote rows come from edited transcripts of finished games, not live play.
