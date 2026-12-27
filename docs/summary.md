@@ -8,7 +8,7 @@ some chance in it holds up much better.
 **Which observer is the normal one?** The warned one: at a real table nobody knows how Merlin is playing. The observer that is told the rules is a
 worst case. The [preliminary write-up](preliminary-writeup.md) is built around that difference.
 
-**Setup.** 320 five-player Avalon games between Claude Haiku agents: 80 deals, each played with four Merlins (point 6 adds 160 more). Claude Opus then reads each
+**Setup.** 320 five-player Avalon games between Claude Haiku agents: 80 deals, each played with four Merlins (points 6 and 7 add 160 more each). Claude Opus then reads each
 finished game's public record and names Merlin. "Good wins" means good passed three quests and Opus named someone else.
 
 ![How games end under each Merlin, observer warned](../experiments/discretion/mixed-merlin-2026-12/outcomes_warned.svg)
@@ -31,11 +31,13 @@ finished game's public record and names Merlin. "Good wins" means good passed th
 6. **It leans on the table around it.** With a Servant and a Minion in place of Percival and Morgana, the mixed Merlin won 21 instead of 40 against the
    observer that knows how it plays, and never won 27. Good passed three quests less often (56 games, not 71), and Merlin was found more often (63%, not
    44%; p = 0.049, only suggestive).
-7. **The observer's explanation wasn't a reliable guide.** Flipping the vote it called most convincing moved its pick in 13 of 28 games; the least
+7. **More use wasn't more help.** With the coin at 25%, 50% and 75%, good passed three quests in 71 games each time, but the same observer found Merlin in 38%, 44% and
+   68% of them. Wins: 44, 40, 23, against 35 for never. Neither 25% (p = 0.21) nor 75% (p = 0.058) differs clearly from never.
+8. **The observer's explanation wasn't a reliable guide.** Flipping the vote it called most convincing moved its pick in 13 of 28 games; the least
    convincing one, 11 of 28.
 
 **Limits.** One game, one player model, one observer model, two hand-written strategies. The informed observer (point 2)
 and the breakdown in point 3 came after the main result. The explanation test is small.
 
-**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/),
+**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/),
 [exit interview](../experiments/discretion/exit-interview-2026-12/).

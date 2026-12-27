@@ -112,8 +112,9 @@ seeing them would flatter it, so a peak is a guess to check on new deals. About 
 | 2026-12-26 | Mixed Merlin, 80 deals | Wins against the informed observer 40, against 11 for selective (p < 0.000001) and 35 for never (p = 0.49). [Results](../experiments/discretion/mixed-merlin-2026-12/) |
 | 2026-12-26 | Without Percival, pilot | Passed: 3 quests in 8 of 10 `mixed` games, informed observer 4 of 8 (`never`: 7 of 10, 3 of 7). [Results](../experiments/discretion/no-percival-2026-12/) |
 | 2026-12-26 | Without Percival, 80 deals | Informed observer finds `mixed` in 35 of 56 games, against 31 of 71 with Percival (p = 0.049, suggestive). Wins 21, against 27 for `never` (p = 0.38). [Results](../experiments/discretion/no-percival-2026-12/) |
+| 2026-12-26 | Coin at 25% and 75%, 80 deals | Quests passed to three in 71 games at 25, 50 and 75%. Wins against the informed observer 44, 40, 23 (`never` 35; 25% p = 0.21, 75% p = 0.058). [Results](../experiments/discretion/coin-settings-2026-12/) |
 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next:** other settings of the coin, to see how much a secret is worth at each level of risk. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
+**Next, not approved yet:** a Merlin that uses the secret only after two failed quests (a 0% coin with the same 90%), to test whether timing matters more than amount. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).

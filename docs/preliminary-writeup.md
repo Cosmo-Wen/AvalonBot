@@ -15,7 +15,8 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
 
 - **A Merlin with some chance in it holds up even then.** Playing like a Servant and letting a hidden coin decide when the secret corrects a move,
   it won 40 games against an observer that knew exactly how it worked, against 11 for the fixed rules.
-- **But it leaned on the players around it.** Without Percival and Morgana at the table, those 40 wins fell to 21, no better than never using the secret (27).
+- **Using the secret more often didn't help more.** Correcting 75% of moves instead of 25% got good through the quests exactly as often, and cut its wins from 44 to 23.
+- **It also leaned on the players around it.** Without Percival and Morgana at the table, the 50% version's 40 wins fell to 21, no better than never using the secret (27).
 
 ## Two different secrets
 
@@ -76,6 +77,21 @@ quests almost as often (71 games against 73). It isn't invisible: that observer 
 **Was the secret worth having at all?** Against that observer we can't say: 40 wins, against 35 for a Merlin that never uses it (19 deals to 14,
 p = 0.49). We fixed both tests before playing the last 70 deals.
 
+## How much of the secret should it use?
+
+We replayed the 80 deals with the coin at 25% and 75%, against the observer that knows the percentage.
+
+![Good wins at each setting](../experiments/discretion/coin-settings-2026-12/outcomes_informed.svg)
+
+**Using the secret more often gave it away without helping more.** Good got through the quests in 71 of 80 games at all three settings, but Merlin was found in 38%, 44% and 68%
+of those games. Wins fell from 44 and 40 to 23 (75% against 25%: 7 deals to 28, p = 0.0005, not one of the tests fixed in advance).
+
+Is a little of the secret better than none? It looks that way, 44 wins to 35, but the test we fixed in advance doesn't confirm it (25 deals to 16, p = 0.21). At 75%
+the secret looks like a burden, 23 wins to 35, which narrowly misses too (p = 0.058).
+
+One reason may be timing. All three Merlins almost always use the secret once two quests have failed, when one more failure loses the game. From that point good
+came back in 65 to 76% of games, against 31% without the secret. A Merlin that waits for that moment and otherwise plays blind would test this.
+
 ## Does Merlin need cover from others?
 
 When the informed observer missed the mixed Merlin, it nearly always named Percival, the good player who knows Merlin is one of two people (34 of 40
@@ -115,9 +131,8 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
 
 1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
-2. **How much of the secret should it use?** We tried one setting of the coin. Somewhere between never and always there may be a best one, and it
-   would show how much a secret is worth at each level of risk.
+2. **Is it when, not how much?** A Merlin that uses the secret only when one more failed quest would lose the game would tell the two apart.
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
 Closest earlier work: [related work](related-work.md).
