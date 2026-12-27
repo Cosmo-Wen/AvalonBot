@@ -18,6 +18,7 @@ the sol batch was 8,674 calls on `gpt-6.1-sol` (Boson), which is no longer avail
 | `runs-merlin-mixed.tar.xz` | `runs/merlin/mixed/`: Haiku `mixed` Merlin on the same 80 seeds (2026-12-26), its observer shots, and the three-strategies observer; results in `experiments/discretion/mixed-merlin-2026-12/` |
 | `runs-no-percival.tar.xz` | `runs/no-percival/`: Haiku `mixed` and `never` Merlins on the same 80 seeds with a Servant and a Minion in place of Percival and Morgana (2026-12-26), and the informed observer's shots; results in `experiments/discretion/no-percival-2026-12/` |
 | `runs-merlin-coins.tar.xz` | `runs/merlin/mixed25/` and `mixed75/`: the Haiku `mixed` Merlin with a 25% and a 75% coin on the same 80 seeds (2026-12-26), and the informed observer's shots; results in `experiments/discretion/coin-settings-2026-12/` |
+| `runs-merlin-blind.tar.xz` | `runs/merlin/blind/`: the Haiku mixed Merlin with both chances at 0, so no secret, on the same 80 seeds (2026-12-27), and the informed observer's shots; results in `experiments/discretion/fair-baseline-2026-12/` |
 | `runs-merlin-last-chance.tar.xz` | `runs/merlin/last_chance/`: the Haiku Merlin that uses the secret only after two failed quests, on the same 80 seeds (2026-12-26 to 27), and the informed observer's shots; results in `experiments/discretion/last-chance-2026-12/` |
 | `runs-smoke-throughput.tar.xz` | Smoke tests and the Boson throughput measurements |
 
