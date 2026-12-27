@@ -5,6 +5,9 @@ The mixed Merlin plays from a Servant's view, and a hidden coin decides when the
 before the first game. 9,553 Haiku calls and 142 Opus, no model errors, no missing shots. The observer is Opus, told exactly how each Merlin plays,
 including its percentage. `never` is from [the main comparison](../merlin-policies-2026-12/), 50% from [the mixed Merlin](../mixed-merlin-2026-12/).
 
+> **Correction, 2026-12-27:** `never` also had a slightly different Percival, whose table counts quest 1 votes; the mixed Merlins' ignores them. Replays show no bias
+> either way, but `never` may also have been unlucky. Read comparisons with `never` as provisional ([details](../last-chance-2026-12/)).
+
 | Out of 80 | never | 25% | 50% | 75% |
 |---|---|---|---|---|
 | Good passes 3 quests | 45 | **71** | **71** | **71** |
@@ -31,4 +34,4 @@ All three settings share one rule: 90% once two quests have failed, when one mor
 | Of those, good still passed 3 | 16 (31%) | 24 (73%) | 28 (76%) | 17 (65%) |
 
 So part of the help is getting into trouble less often, and part is the rescue once in trouble. The rescue looks the same at every setting, as it should.
-This suggests that when the secret is used matters more than how often, but nothing here tests that: no Merlin used the secret only at the last chance.
+This suggests that when the secret is used matters more than how often, but nothing here tests that. The [last-chance Merlin](../last-chance-2026-12/) does.

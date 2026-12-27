@@ -3,6 +3,9 @@
 240 Haiku games, no model errors, 80 matching deals. The observer is Opus, shooting from the finished game's public log.
 The test and the stopping rule were fixed before the wins were opened ([roadmap](../../../docs/roadmap.md)). Seeds 0-39 of `always` are the October games.
 
+> **Note, 2026-12-27:** Percival's table ignores quest 1 votes under `selective` and counts them under `always` and `never`, so `selective` differs from both in two seats.
+> For `always` this was planned (see the roadmap's assumptions); for `never` we hadn't said so. Replays show no bias either way ([details](../last-chance-2026-12/)).
+
 | | `always` | `selective` | `never` |
 |---|---|---|---|
 | Good passes 3 quests | 80 | 73 | 45 |

@@ -89,8 +89,14 @@ of those games. Wins fell from 44 and 40 to 23 (75% against 25%: 7 deals to 28, 
 Is a little of the secret better than none? It looks that way, 44 wins to 35, but the test we fixed in advance doesn't confirm it (25 deals to 16, p = 0.21). At 75%
 the secret looks like a burden, 23 wins to 35, which narrowly misses too (p = 0.058).
 
-One reason may be timing. All three Merlins almost always use the secret once two quests have failed, when one more failure loses the game. From that point good
-came back in 65 to 76% of games, against 31% without the secret. A Merlin that waits for that moment and otherwise plays blind would test this.
+**Is it when, not how much?** All three Merlins almost always use the secret once two quests have failed, when one more failure loses the game. So we tried a Merlin that plays
+blind until that moment. Good got through the quests in 66 games, against 45 without the secret (p = 0.0008), and won 37 against 35 (p = 0.87). Both tests were fixed in advance.
+
+Once in trouble, the secret does seem to rescue games: good came back 61% of the time, against 31% without it. But about half of the extra games were passed
+before this Merlin had used the secret at all, which the secret can't explain. So the blind Merlin we compare everything with may have had bad luck.
+
+**A mistake of ours.** We meant to change only Merlin. But Percival is played by code, and its rule for reading round-one votes also differed between the blind Merlin and the
+mixed ones. Replaying the games shows no advantage either way, but comparisons with the blind Merlin are provisional until we rerun it.
 
 ## Does Merlin need cover from others?
 
@@ -131,8 +137,8 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
 
 1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
-2. **Is it when, not how much?** A Merlin that uses the secret only when one more failed quest would lose the game would tell the two apart.
+2. **How good is a Merlin with no secret, really?** We need to replay it with the same Percival as the others before saying what the secret is worth.
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
 Closest earlier work: [related work](related-work.md).
