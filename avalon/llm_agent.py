@@ -17,7 +17,7 @@ import aiohttp
 
 from .engine import Role, Phase, ROLE_NAMES, ROLE_SIDES
 from .agents import Agent
-from .merlin import MixedMerlin, SelectiveMerlin, named
+from .merlin import CORRECT, MixedMerlin, SelectiveMerlin, named
 from .tools import RECALL_TOOL_DEFINITIONS, get_tool
 
 
@@ -100,6 +100,7 @@ class LLMAgent(Agent):
         transport=None,
         percival_condition: str = "chat_only",
         merlin_policy: str = "always",
+        merlin_correct: float = CORRECT,
     ):
         super().__init__(player_id, role, num_players, condition, seed, merlin_graph=merlin_graph, percival_condition=percival_condition,
                          merlin_policy=merlin_policy)
@@ -113,11 +114,12 @@ class LLMAgent(Agent):
         self.merlin_rules: Optional[SelectiveMerlin] = None
         self.merlin_mix: Optional[MixedMerlin] = None
         self.merlin_seed = seed
+        self.merlin_correct = merlin_correct
 
     def set_private_info(self, info: Dict[str, Any]):
         self.merlin_mix = None
         if self.merlin_policy == "mixed" and info["role"] == Role.MERLIN:
-            self.merlin_mix = MixedMerlin(self.player_id, info["seen_evil"], self.merlin_seed, self.num_players)
+            self.merlin_mix = MixedMerlin(self.player_id, info["seen_evil"], self.merlin_seed, self.num_players, self.merlin_correct)
         if self.merlin_policy in ("never", "mixed") and info["role"] == Role.MERLIN:
             # A Servant's view of the game: the secret never reaches this player's prompts
             info = dict(info, role=Role.LOYAL_SERVANT, role_name=ROLE_NAMES[Role.LOYAL_SERVANT], seen_evil=[])

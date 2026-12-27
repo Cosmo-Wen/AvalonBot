@@ -257,7 +257,7 @@ def test_legacy_hash_and_privacy():
     import json
     from arena.config import NON_SEMANTIC_FIELDS
     config = load_config('configs/arena/earlier/sol_chat_only.yaml')
-    old = config.model_dump(exclude=NON_SEMANTIC_FIELDS | {'percival_condition', 'merlin_policy'})
+    old = config.model_dump(exclude=NON_SEMANTIC_FIELDS | {'percival_condition', 'merlin_policy', 'merlin_correct'})
     assert config.config_hash() == hashlib.sha256(json.dumps(old, sort_keys=True).encode()).hexdigest()[:16]
     e = AvalonEngine()
     e.reset(ROLES)

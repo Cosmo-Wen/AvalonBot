@@ -49,6 +49,19 @@ can be measured: go on to 80 deals, with approval, if good passes 3 quests in at
 **Tests, if it goes on,** all against the informed observer: (1) how often it finds `mixed` without Percival against with Percival (31 of 71), Fisher's
 exact test on games that reach the shot; (2) good wins, `mixed` against `never` without Percival, exact McNemar.
 
+## Other coin settings, fixed before their first game (2026-12-26)
+
+How much of a secret should an agent use when the observer knows its strategy? The mixed Merlin again, on the same 80 deals with Percival, with a coin of
+25% and of 75% (`configs/arena/merlin_mixed25.yaml`, `merlin_mixed75.yaml`). The 90% after two failed quests and everything else stay the same. On a given
+deal, a higher setting starts from the same coin draws, so it adds corrections and removes none. About 10,000 Haiku calls and up to 160 Opus.
+
+**Tests,** against the informed observer, which is told the actual percentage: good wins under (1) 25% and (2) 75%, each against `never` (35 of 80),
+exact McNemar. Two tests, so a p-value between 0.025 and 0.05 is suggestive only. They ask whether the secret is worth having at that setting.
+
+**Reported without a test:** quests passed, how often Merlin is found, and wins at 0% (`never`), 25%, 50% and 75%. Picking the best of four settings after
+seeing them would flatter it, so a peak is a guess to check on new deals. About a third of deals differ between two Merlins, so only a gap of roughly
+14 wins would pass the 0.025 mark. Results are opened once, after all games and shots.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:

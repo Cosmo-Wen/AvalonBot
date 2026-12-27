@@ -4,7 +4,7 @@ import os
 from typing import List, Literal, Optional
 
 import yaml
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 NUM_PLAYERS = 5
 # model used when a seat doesn't name one
@@ -48,6 +48,7 @@ class ArenaConfig(BaseModel):
     percival_condition: Literal["chat_only", "four_world"] = "chat_only"
     # how much of the secret Merlin uses (avalon/merlin.py)
     merlin_policy: Literal["always", "selective", "never", "mixed"] = "always"
+    merlin_correct: float = Field(0.5, ge=0, le=1)  # mixed only: the chance that the secret corrects a move
     play_fn: str = "avalon.arena_play:play_game"  # "module:function" that plays one game
 
     concurrency: int = 1
@@ -103,6 +104,8 @@ class ArenaConfig(BaseModel):
         names = [s.name for s in self.seats]
         if len(set(names)) != len(names):
             raise ValueError(f"seat names must be unique: {names}")
+        if self.merlin_correct != 0.5 and self.merlin_policy != "mixed":
+            raise ValueError("merlin_correct only applies to merlin_policy: mixed")
         return self
 
     def config_hash(self) -> str:
@@ -111,6 +114,8 @@ class ArenaConfig(BaseModel):
             semantic.pop("percival_condition", None)  # preserve hashes of historical A/B/C runs
         if self.merlin_policy == "always":
             semantic.pop("merlin_policy")  # added later; keeps earlier runs' hashes
+        if self.merlin_correct == 0.5:
+            semantic.pop("merlin_correct")  # added later too
         blob = json.dumps(semantic, sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()[:16]
 

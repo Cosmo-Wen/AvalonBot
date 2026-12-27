@@ -1,0 +1,24 @@
+# The mixed Merlin with a 75% coin instead of 50% (still 90% once two quests have failed). Everything else matches merlin_mixed.yaml.
+# Merlin plays from a Servant's view, and a private coin decides when the secret corrects its next move (avalon/merlin.py).
+#   python -m arena run --config configs/arena/merlin_mixed75.yaml --run-dir runs/merlin/mixed75
+seats:
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+roles: [Merlin, Percival, Servant, Assassin, Morgana]
+condition: rule_graph
+percival_condition: four_world
+merlin_policy: mixed
+merlin_correct: 0.75
+num_games: 40
+base_seed: 0
+shuffle_roles: true
+shuffle_seats: false
+random_leader: true
+concurrency: 10
+max_inflight_requests: 10
+cli_max_parallel: 10
+max_game_retries: 0
+llm_timeout_s: 180

@@ -54,6 +54,8 @@ a hidden coin with a 50% chance (90% once two quests have failed) decides whethe
 When corrected, it votes yes on an all-good team and no on a team with evil on it, or, when leading, proposes an all-good team, and its
 talk fits that. When not corrected, it does what a Servant would do. Its Quest 1 votes are never corrected. So it is right somewhat more
 often than a Servant, but any single move can be wrong. Use this to pick."""}
+# The same Merlin with another coin: only the number changes.
+INFORMED.update({f"mixed{p}": INFORMED["mixed"].replace("a 50% chance", f"a {p}% chance") for p in (25, 75)})
 
 # An observer that knows the strategies people use but not which one it faces, written 2026-12-26 after the warned and informed results and
 # before any of these shots. The text is the same for every game. Same test: good wins under `selective` and `never` against `always`.

@@ -193,7 +193,7 @@ def test_a_reasked_decision_accepts_either_key_but_games_do_not():
 def test_the_informed_observer_is_told_about_every_policy():
     from avalon.merlin import POLICIES
     from experiments.discretion.compare_merlin import INFORMED
-    assert set(INFORMED) == set(POLICIES) and len(set(INFORMED.values())) == len(POLICIES)
+    assert set(INFORMED) == {*POLICIES, "mixed25", "mixed75"} and len(set(INFORMED.values())) == len(INFORMED)
 
 
 def test_the_three_kinds_text_matches_what_the_informed_observer_is_told():
@@ -255,3 +255,29 @@ def test_taking_percival_out_changes_only_those_two_seats():
         for i in range(80):
             x, y = deal(a, i), deal(b, i)
             assert [swap.get(r, r) for r in x.role_names] == list(y.role_names) and x.agent_seeds == y.agent_seeds
+
+
+def test_the_coin_setting_changes_only_the_coin():
+    from experiments.discretion.compare_merlin import INFORMED
+    base = load_config("configs/arena/merlin_mixed.yaml")
+    assert base.config_hash() == "fb4dc044e2e157f3"  # the finished runs' hash
+    log = [quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1)]
+    heads = {}
+    for p in (25, 50, 75):
+        cfg = base if p == 50 else load_config(f"configs/arena/merlin_mixed{p}.yaml")
+        assert cfg.merlin_correct == p / 100
+        assert cfg.model_dump(exclude={"merlin_correct"}) == base.model_dump(exclude={"merlin_correct"})
+        coins = [MixedMerlin(0, [3, 4], seed, correct=cfg.merlin_correct) for seed in range(2000)]
+        heads[p] = {i for i, m in enumerate(coins) if m.corrects(2, 1, [])}
+        assert abs(len(heads[p]) / 2000 - p / 100) < 0.04
+        assert abs(sum(m.corrects(3, 1, log) for m in coins) / 2000 - 0.9) < 0.03
+        if p != 50:
+            assert cfg.config_hash() != base.config_hash()
+            assert INFORMED[f"mixed{p}"] == INFORMED["mixed"].replace("50%", f"{p}%") != INFORMED["mixed"]
+    assert heads[25] < heads[50] < heads[75]  # on a given deal, a higher setting adds corrections and removes none
+
+
+def test_the_coin_setting_reaches_merlin():
+    a = LLMAgent(0, Role.MERLIN, api_key="test", merlin_policy="mixed", merlin_correct=0.25, seed=1)
+    a.set_private_info(agent("always", Role.MERLIN, 0).private_info)
+    assert a.merlin_mix.correct == 0.25
