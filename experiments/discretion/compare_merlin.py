@@ -62,6 +62,8 @@ have failed nothing it does carries any hidden knowledge. Once two quests have f
 decides whether its secret knowledge of both evil players corrects it. When corrected, it votes yes on an all-good team and no on a team with
 evil on it, or, when leading, proposes an all-good team, and its talk fits that. When not corrected, it does what a Servant would do. So only
 its moves after the second failed quest can give it away, and any single move can be wrong. Use this to pick."""
+# Both chances at 0: no secret, like `never`, so the observer is told the same.
+INFORMED["blind"] = INFORMED["never"]
 
 # An observer that knows the strategies people use but not which one it faces, written 2026-12-26 after the warned and informed results and
 # before any of these shots. The text is the same for every game. Same test: good wins under `selective` and `never` against `always`.

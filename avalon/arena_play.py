@@ -255,7 +255,7 @@ def build_agents(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[int,
                 raise NotLoggedIn("no OpenAI API key: set OPENAI_API_KEY (for example in a local .env file)")
             agents[seat] = LoggedLLMAgent(player_id=seat, role=role, condition=condition, model=spec.model,
                                           seed=seed, log=log, transport=transport, percival_condition=cfg.percival_condition,
-                                          merlin_policy=cfg.merlin_policy, merlin_correct=cfg.merlin_correct, max_inflight=cfg.max_inflight_requests,
+                                          merlin_policy=cfg.merlin_policy, merlin_correct=cfg.merlin_correct, merlin_correct_last=cfg.merlin_correct_last, max_inflight=cfg.max_inflight_requests,
                                           max_retries=cfg.llm_max_retries, backoff_base_s=cfg.backoff_base_s,
                                           backoff_max_s=cfg.backoff_max_s, request_timeout_s=cfg.llm_timeout_s)
         elif spec.provider == "claude_cli":
@@ -263,7 +263,7 @@ def build_agents(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[int,
                                           api_key="claude-cli",  # LLMAgent plays mock lines without a key
                                           cli=ClaudeCLIBackend(spec.model, cfg, effort=spec.effort),
                                           seed=seed, log=log, percival_condition=cfg.percival_condition,
-                                          merlin_policy=cfg.merlin_policy, merlin_correct=cfg.merlin_correct,
+                                          merlin_policy=cfg.merlin_policy, merlin_correct=cfg.merlin_correct, merlin_correct_last=cfg.merlin_correct_last,
                                           max_inflight=cfg.max_inflight_requests,
                                           max_retries=cfg.llm_max_retries, backoff_base_s=cfg.backoff_base_s,
                                           backoff_max_s=cfg.backoff_max_s, request_timeout_s=cfg.llm_timeout_s)
@@ -327,7 +327,7 @@ async def play_game(setup: GameSetup, cfg: ArenaConfig, log: EventLog) -> Dict[s
         condition=cfg.condition,
         percival_condition=cfg.percival_condition,
         merlin_policy=cfg.merlin_policy,
-        **({"merlin_correct": cfg.merlin_correct} if cfg.merlin_policy == "mixed" else {}),
+        **({"merlin_correct": cfg.merlin_correct, "merlin_correct_last": cfg.merlin_correct_last} if cfg.merlin_policy == "mixed" else {}),
         quest_leader=setup.quest_leader,
         seats=[
             {"seat": i, "participant": setup.seat_participants[i], "name": spec.name, "agent": spec.agent,

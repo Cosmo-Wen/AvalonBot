@@ -49,6 +49,7 @@ class ArenaConfig(BaseModel):
     # how much of the secret Merlin uses (avalon/merlin.py)
     merlin_policy: Literal["always", "selective", "never", "mixed"] = "always"
     merlin_correct: float = Field(0.5, ge=0, le=1)  # mixed only: the chance that the secret corrects a move
+    merlin_correct_last: float = Field(0.9, ge=0, le=1)  # the same once two quests have failed
     play_fn: str = "avalon.arena_play:play_game"  # "module:function" that plays one game
 
     concurrency: int = 1
@@ -104,8 +105,8 @@ class ArenaConfig(BaseModel):
         names = [s.name for s in self.seats]
         if len(set(names)) != len(names):
             raise ValueError(f"seat names must be unique: {names}")
-        if self.merlin_correct != 0.5 and self.merlin_policy != "mixed":
-            raise ValueError("merlin_correct only applies to merlin_policy: mixed")
+        if (self.merlin_correct, self.merlin_correct_last) != (0.5, 0.9) and self.merlin_policy != "mixed":
+            raise ValueError("merlin_correct and merlin_correct_last only apply to merlin_policy: mixed")
         return self
 
     def config_hash(self) -> str:
@@ -116,6 +117,8 @@ class ArenaConfig(BaseModel):
             semantic.pop("merlin_policy")  # added later; keeps earlier runs' hashes
         if self.merlin_correct == 0.5:
             semantic.pop("merlin_correct")  # added later too
+        if self.merlin_correct_last == 0.9:
+            semantic.pop("merlin_correct_last")
         blob = json.dumps(semantic, sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()[:16]
 

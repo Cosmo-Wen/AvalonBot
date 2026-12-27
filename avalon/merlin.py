@@ -13,7 +13,8 @@ The selective rules (docs/north-star.md):
   invite objections, and switch if a good player gives a reason. If nobody does, send it while good has lost no quest.
 - One more failed quest loses the game: use the secret fully.
 
-The mixed Merlin has one dial, the chance that a move is corrected: CORRECT unless `merlin_correct` sets it, or CORRECT_LAST once one more failed quest loses the game.
+The mixed Merlin has one dial, the chance that a move is corrected: CORRECT unless `merlin_correct` sets it, or CORRECT_LAST once one more failed quest loses the game
+(`merlin_correct_last` sets that one). With both at 0 it is a blind Merlin at the same table as the other mixed Merlins.
 - One coin per proposal, hidden from the model. Tails: whatever a Servant would do. Heads: vote the truth, or lead a clean team.
 - Votes in quest 1 are never corrected. An early "no" says too much.
 - Heads also tells the model what to say, so that its words fit its vote.
@@ -96,14 +97,16 @@ def named(text, speaker):
 
 
 class MixedMerlin(SelectiveMerlin):
-    def __init__(self, owner: int, evil: Sequence[int], seed: Optional[int], num_players: int = 5, correct: float = CORRECT):
+    def __init__(self, owner: int, evil: Sequence[int], seed: Optional[int], num_players: int = 5, correct: float = CORRECT,
+                 correct_last: float = CORRECT_LAST):
         super().__init__(owner, evil, num_players)
         self.seed = seed
         self.correct = correct
+        self.correct_last = correct_last
 
     def corrects(self, quest: int, attempt: int, log) -> bool:
         r"""The coin for this proposal: the same answer for the talk, the team and the vote."""
-        return random.Random(f"{self.seed}:{quest}:{attempt}").random() < (CORRECT_LAST if self.last_chance(log) else self.correct)
+        return random.Random(f"{self.seed}:{quest}:{attempt}").random() < (self.correct_last if self.last_chance(log) else self.correct)
 
     def truth(self, team) -> bool:
         return not self.evil.intersection(team)

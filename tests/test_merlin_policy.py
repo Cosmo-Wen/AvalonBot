@@ -45,8 +45,8 @@ def test_plans_float_one_evil_player_on_threes_only():
     assert m.plan(3, [quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1)]).floated is None
 
 
-def agent(policy, role, seat, answer=None):
-    a = LLMAgent(seat, role, api_key="test", condition="chat_only", percival_condition="four_world", merlin_policy=policy)
+def agent(policy, role, seat, answer=None, **extra):
+    a = LLMAgent(seat, role, api_key="test", condition="chat_only", percival_condition="four_world", merlin_policy=policy, **extra)
     engine = AvalonEngine()
     engine.reset(ROLES)
     a.set_private_info(engine.get_private_info(seat))
@@ -193,7 +193,7 @@ def test_a_reasked_decision_accepts_either_key_but_games_do_not():
 def test_the_informed_observer_is_told_about_every_policy():
     from avalon.merlin import POLICIES
     from experiments.discretion.compare_merlin import INFORMED
-    assert set(INFORMED) == {*POLICIES, "mixed25", "mixed75", "last_chance"} and len(set(INFORMED.values())) == len(INFORMED)
+    assert set(INFORMED) == {*POLICIES, "mixed25", "mixed75", "last_chance", "blind"} and len(set(INFORMED.values())) == len(INFORMED) - 1  # blind is told what never is
 
 
 def test_the_three_kinds_text_matches_what_the_informed_observer_is_told():
@@ -293,3 +293,31 @@ def test_the_last_chance_merlin_plays_blind_until_two_quests_have_failed():
     assert not any(m.corrects(q, a, log) for m in coins for q, log in ((1, []), (2, []), (2, one), (3, one)) for a in (1, 2, 5))
     assert abs(sum(m.corrects(3, 1, two) for m in coins) / 2000 - 0.9) < 0.03
     assert "until two quests have failed nothing" in " ".join(INFORMED["last_chance"].split())
+
+
+def test_the_blind_merlin_shares_the_mixed_table_and_never_uses_the_secret():
+    base, cfg = load_config("configs/arena/merlin_mixed.yaml"), load_config("configs/arena/merlin_blind.yaml")
+    off = {"merlin_correct", "merlin_correct_last"}
+    assert cfg.model_dump(exclude=off) == base.model_dump(exclude=off) and (cfg.merlin_correct, cfg.merlin_correct_last) == (0, 0)
+    logs = [], [quest(1, (0, 3), 1)], [quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1)]
+    coins = [MixedMerlin(0, [3, 4], seed, correct=cfg.merlin_correct, correct_last=cfg.merlin_correct_last) for seed in range(500)]
+    assert not any(m.corrects(q, a, log) for m in coins for log in logs for q in range(1, 6) for a in range(1, 6))
+
+
+def test_the_blind_merlin_sees_exactly_what_never_sees():
+    private = agent("always", Role.MERLIN, 0).private_info
+    log = [quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1),
+           LogEntry(seq=9, kind="utterance", quest=3, attempt=1, speaker=1, text="I'd like Players 1 and 3 on this one.")]
+    shown = []
+    for policy, extra in (("never", {}), ("mixed", {"merlin_correct": 0.0, "merlin_correct_last": 0.0})):
+        a = agent(policy, Role.MERLIN, 0, {"approve": True}, **extra)
+        a.memory.log.extend(log)
+        assert asyncio.run(a.vote_on_team(2, 0, 1, [1, 3])) is True  # an evil team, one loss from defeat, and still not corrected
+        asyncio.run(a.team_discussion(2, 0, 1, 2))
+        shown.append((a._build_system_prompt(), a._memory_context(), a.asked))
+    assert shown[0] == shown[1] and len(shown[0][2]) == 2
+
+
+def test_percival_ignores_quest_1_votes_with_the_blind_merlin_as_with_the_mixed_ones():
+    counts = {p: agent(p, Role.PERCIVAL, 1).memory.percival.quest1_votes for p in ("always", "never", "selective", "mixed")}
+    assert counts == {"always": True, "never": True, "selective": False, "mixed": False}

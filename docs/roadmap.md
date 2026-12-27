@@ -78,6 +78,27 @@ likely miss: it needs a gap of about 14.
 **Reported without a test:** quests passed, Merlin found and wins next to 25%, 50% and 75%, and how often good recovers after two failed quests. The idea came from these same
 deals, so a good result here supports it but doesn't settle it. Results are opened once, after all games and shots.
 
+## A fair blind baseline, fixed before its first game (2026-12-27)
+
+`never` had a slightly different Percival from the mixed Merlins, and may have been unlucky as well. This run gives them all a fair baseline: the mixed Merlin with
+both chances at 0 (`configs/arena/merlin_blind.yaml`), so it never uses the secret and shares the mixed Merlins' Percival. Same 80 deals. About 5,300 Haiku calls and up to
+80 Opus. The observer is told exactly what it was told about `never`.
+
+**From now on** the blind Merlin replaces `never` as the baseline for every mixed Merlin, whichever way this comes out, and both are reported. `never` stays the baseline for `always`.
+
+**Tests,** exact McNemar against the blind Merlin on the same deals:
+
+1. **Is the secret worth having?** Good wins against the informed observer, for 25% (44), 50% (40), 75% (23) and last chance (37). Four tests, Holm-corrected at 0.05.
+2. **Does using it only at the last chance help?** Good passes 3 quests, last chance (66) against blind, at 0.05.
+
+The mixed Merlins' results are already known, so only the baseline is new here, and picking the best of the four from these deals would flatter it.
+
+**What to expect.** Until two quests have failed, this Merlin and the last-chance one play alike. Pooling that one with `never` gives 73 of 160 games passed without reaching two
+failures, and good came back without the secret in 16 of 51. That predicts about 50 games passed (`never`: 45) and, found as often as `never` or as a blind guess, 33 to 39 wins.
+Then test 2 should pass, no wins test except perhaps 75% should come close, and the secret would still show no clear gain in wins.
+
+**Reported without a test:** blind against `never`, games that reach two failures, and good's recovery from there. Results are opened once, after all games and shots.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
@@ -134,4 +155,4 @@ deals, so a good result here supports it but doesn't settle it. Results are open
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next, not approved yet:** a fresh blind Merlin with the same Percival as the mixed Merlins, as a fair baseline for all of them. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
+**Running 2026-12-27:** the fair blind baseline (above). The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
