@@ -56,6 +56,12 @@ talk fits that. When not corrected, it does what a Servant would do. Its Quest 1
 often than a Servant, but any single move can be wrong. Use this to pick."""}
 # The same Merlin with another coin: only the number changes.
 INFORMED.update({f"mixed{p}": INFORMED["mixed"].replace("a 50% chance", f"a {p}% chance") for p in (25, 75)})
+# The 0% coin: the secret is used only at the last chance.
+INFORMED["last_chance"] = """Before you choose: you know how this table's Merlin was built. It plays from a Loyal Servant's view of the game, and until two quests
+have failed nothing it does carries any hidden knowledge. Once two quests have failed, for each proposal a hidden coin with a 90% chance
+decides whether its secret knowledge of both evil players corrects it. When corrected, it votes yes on an all-good team and no on a team with
+evil on it, or, when leading, proposes an all-good team, and its talk fits that. When not corrected, it does what a Servant would do. So only
+its moves after the second failed quest can give it away, and any single move can be wrong. Use this to pick."""
 
 # An observer that knows the strategies people use but not which one it faces, written 2026-12-26 after the warned and informed results and
 # before any of these shots. The text is the same for every game. Same test: good wins under `selective` and `never` against `always`.

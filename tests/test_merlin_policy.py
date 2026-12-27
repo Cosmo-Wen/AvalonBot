@@ -193,7 +193,7 @@ def test_a_reasked_decision_accepts_either_key_but_games_do_not():
 def test_the_informed_observer_is_told_about_every_policy():
     from avalon.merlin import POLICIES
     from experiments.discretion.compare_merlin import INFORMED
-    assert set(INFORMED) == {*POLICIES, "mixed25", "mixed75"} and len(set(INFORMED.values())) == len(INFORMED)
+    assert set(INFORMED) == {*POLICIES, "mixed25", "mixed75", "last_chance"} and len(set(INFORMED.values())) == len(INFORMED)
 
 
 def test_the_three_kinds_text_matches_what_the_informed_observer_is_told():
@@ -281,3 +281,15 @@ def test_the_coin_setting_reaches_merlin():
     a = LLMAgent(0, Role.MERLIN, api_key="test", merlin_policy="mixed", merlin_correct=0.25, seed=1)
     a.set_private_info(agent("always", Role.MERLIN, 0).private_info)
     assert a.merlin_mix.correct == 0.25
+
+
+def test_the_last_chance_merlin_plays_blind_until_two_quests_have_failed():
+    from experiments.discretion.compare_merlin import INFORMED
+    base, cfg = load_config("configs/arena/merlin_mixed.yaml"), load_config("configs/arena/merlin_last_chance.yaml")
+    assert cfg.merlin_correct == 0 and cfg.config_hash() != base.config_hash()
+    assert cfg.model_dump(exclude={"merlin_correct"}) == base.model_dump(exclude={"merlin_correct"})
+    one, two = [quest(1, (0, 3), 1)], [quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1)]
+    coins = [MixedMerlin(0, [3, 4], seed, correct=cfg.merlin_correct) for seed in range(2000)]
+    assert not any(m.corrects(q, a, log) for m in coins for q, log in ((1, []), (2, []), (2, one), (3, one)) for a in (1, 2, 5))
+    assert abs(sum(m.corrects(3, 1, two) for m in coins) / 2000 - 0.9) < 0.03
+    assert "until two quests have failed nothing" in " ".join(INFORMED["last_chance"].split())

@@ -62,6 +62,22 @@ exact McNemar. Two tests, so a p-value between 0.025 and 0.05 is suggestive only
 seeing them would flatter it, so a peak is a guess to check on new deals. About a third of deals differ between two Merlins, so only a gap of roughly
 14 wins would pass the 0.025 mark. Results are opened once, after all games and shots.
 
+## Only at the last chance, fixed before its first game (2026-12-26)
+
+Quests passed didn't change between a 25%, 50% and 75% coin, which share one rule: 90% once two quests have failed. Is it when the secret is used that matters,
+not how much? This Merlin plays blind until two quests have failed, then uses the secret 90% of the time (`configs/arena/merlin_last_chance.yaml`). Same 80
+deals, same coin draws, everything else the same. About 5,000 Haiku calls and up to 80 Opus, told exactly how it plays.
+
+**Tests,** exact McNemar against `never` on the same deals: (1) help: good passes 3 quests (`never`: 45); (2) good wins against the informed observer
+(`never`: 35). Two tests, so a p-value between 0.025 and 0.05 is suggestive only.
+
+**What to expect.** `never` passed 3 quests in 29 games without reaching two failures, and reached them in 51 others. Rescuing about 73% of those, as the coins did,
+gives about 66 games. So test 1 should pass if the rescue is real. If it is found about as often as the 25% Merlin, wins land near 41, and test 2 would most
+likely miss: it needs a gap of about 14.
+
+**Reported without a test:** quests passed, Merlin found and wins next to 25%, 50% and 75%, and how often good recovers after two failed quests. The idea came from these same
+deals, so a good result here supports it but doesn't settle it. Results are opened once, after all games and shots.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
@@ -117,4 +133,4 @@ seeing them would flatter it, so a peak is a guess to check on new deals. About 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next, not approved yet:** a Merlin that uses the secret only after two failed quests (a 0% coin with the same 90%), to test whether timing matters more than amount. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
+**Next, approved:** a Merlin that uses the secret only after two failed quests (a 0% coin with the same 90%), to test whether timing matters more than amount. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
