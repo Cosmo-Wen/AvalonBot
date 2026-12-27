@@ -120,3 +120,4 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
 
 Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
+Closest earlier work: [related work](related-work.md).
