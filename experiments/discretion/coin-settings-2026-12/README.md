@@ -7,6 +7,7 @@ including its percentage. `never` is from [the main comparison](../merlin-polici
 
 > **Checked, 2026-12-27:** `never` also had a slightly different Percival, whose table counts quest 1 votes; the mixed Merlins' ignores them. A [fair baseline](../fair-baseline-2026-12/)
 > with the same Percival passes three quests in 51 games and wins 33, against 45 and 35 for `never`. No conclusion here changes.
+> **Update, 2026-12-31:** on [240 new deals](../new-deals-2026-12/) the 25% Merlin beats a Merlin with no secret, 124 wins to 87 (p = 0.0013).
 
 | Out of 80 | never | 25% | 50% | 75% |
 |---|---|---|---|---|

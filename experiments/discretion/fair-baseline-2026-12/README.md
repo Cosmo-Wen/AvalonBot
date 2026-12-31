@@ -4,6 +4,8 @@
 Percival plays by the same rule for all of them. Same 80 deals. Setup, tests and predictions were fixed at `2d8cfa5`, before the first game. 5,340 Haiku calls and 51 Opus, no model
 errors, no missing shots. The observer is Opus, told how each Merlin plays; for `blind` it gets the same text as for `never`.
 
+> **Update, 2026-12-31:** on [240 new deals](../new-deals-2026-12/) the 25% Merlin beats this one, 124 wins to 87 (p = 0.0013). The rest of this page is as written before that run.
+
 | Out of 80 | never | **blind** | last chance | 25% | 50% | 75% |
 |---|---|---|---|---|---|---|
 | Good passes 3 quests | 45 | **51** | 66 | 71 | 71 | 71 |

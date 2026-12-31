@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 234" width="760" height="234" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>How games end under each Merlin, 240 shared deals</title>
+<rect width="760" height="234" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" font-weight="600" text-anchor="start">How games end under each Merlin</text>
+<text x="24.0" y="53.0" font-size="13" fill="#666666" font-weight="400" text-anchor="start">The same 240 deals for each. The observer is Opus, told how each Merlin plays.</text>
+<rect x="24" y="70" width="11" height="11" rx="2" fill="#257de0"/>
+<text x="41.0" y="80.0" font-size="12.5" fill="#666666" font-weight="400" text-anchor="start">Good wins</text>
+<rect x="129.8" y="70" width="11" height="11" rx="2" fill="#8f8f8f"/>
+<text x="146.8" y="80.0" font-size="12.5" fill="#666666" font-weight="400" text-anchor="start">Observer finds Merlin</text>
+<rect x="322.0" y="70" width="11" height="11" rx="2" fill="#d9d9d9"/>
+<text x="339.0" y="80.0" font-size="12.5" fill="#666666" font-weight="400" text-anchor="start">Quests lost</text>
+<text x="24.0" y="118.0" font-size="14" fill="#191919" font-weight="600" text-anchor="start">Blind</text>
+<text x="24.0" y="135.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">no secret, fair baseline</text>
+<rect x="178.0" y="104" width="200.3" height="30" rx="3" fill="#257de0"><title>Good wins: 87 of 240</title></rect>
+<text x="278.1" y="124.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">87</text>
+<rect x="380.3" y="104" width="170.1" height="30" rx="3" fill="#8f8f8f"><title>Observer finds Merlin: 74 of 240</title></rect>
+<text x="465.3" y="124.0" font-size="13" fill="#0b0b0b" font-weight="600" text-anchor="middle">74</text>
+<rect x="552.3" y="104" width="181.7" height="30" rx="3" fill="#d9d9d9"><title>Quests lost: 79 of 240</title></rect>
+<text x="643.2" y="124.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">79</text>
+<text x="24.0" y="176.0" font-size="14" fill="#191919" font-weight="600" text-anchor="start">Mixed, 25%</text>
+<text x="24.0" y="193.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">a rarer coin</text>
+<rect x="178.0" y="162" width="286.3" height="30" rx="3" fill="#257de0"><title>Good wins: 124 of 240</title></rect>
+<text x="321.1" y="182.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">124</text>
+<rect x="466.3" y="162" width="186.3" height="30" rx="3" fill="#8f8f8f"><title>Observer finds Merlin: 81 of 240</title></rect>
+<text x="559.5" y="182.0" font-size="13" fill="#0b0b0b" font-weight="600" text-anchor="middle">81</text>
+<rect x="654.6" y="162" width="79.4" height="30" rx="3" fill="#d9d9d9"><title>Quests lost: 35 of 240</title></rect>
+<text x="694.3" y="182.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">35</text>
+</svg>
