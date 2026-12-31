@@ -95,8 +95,11 @@ against 51.
 The gap is 15 points, with a 95% interval from 6 to 24. Good got through the quests more often, 205 games against 161, and Merlin wasn't found more often, 40% against 46%.
 
 That 46% is odd, because a Merlin with no secret has nothing to give away. The observer's reasons suggest why, though they aren't always a reliable guide. Told that Merlin knew nothing, it looked at whom Percival was protecting. Against the
-25% Merlin it hardly ever tried that; it hunted for the player who was right too often, and mostly found Percival. So a cleverer observer might catch the 25% Merlin more often. It would have to
-find it in 58% of games, not 40%, to wipe out the gain.
+25% Merlin it hardly ever tried that; it hunted for the player who was right too often, and mostly found Percival. Had it missed a trick?
+
+**We asked it again about the same games, now telling it to watch Percival,** in the same words for both Merlins. We expected it to catch the 25% Merlin more often. It didn't: 37% of games, against
+40% before. Good won 130 games with the 25% Merlin and 94 with the blind one (p = 0.0009, again one test fixed in advance). The observer did look for Percival, but often picked the wrong
+player: told not to shoot Percival, it still did in 95 of 205 games.
 
 **Is it when, not how much?** All three Merlins almost always use the secret once two quests have failed, when one more failure loses the game. So we tried a Merlin that plays
 blind until that moment. Good got through the quests in 66 games, against 51 without the secret (p = 0.011), and won 37 against 33 (p = 0.64).
@@ -147,8 +150,7 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
 
 1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
-2. **Does the gain survive an observer that also watches Percival?** We can ask it about the same finished games.
-3. **Does it survive a table without Percival?** The 50% Merlin's didn't seem to, on 80 deals.
+2. **Does the gain survive a table without Percival?** The 50% Merlin's didn't seem to, on 80 deals.
 
 Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).

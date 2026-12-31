@@ -26,9 +26,26 @@ Merlin, 3 of 205 do. There it looked for the player who was right too often, and
 
 Its picks fit that: it named Percival in 39 of 161 shots at the blind Merlin and 108 of 205 at the 25% one. Still, its explanations [aren't always a reliable guide](../exit-interview-2026-12/), so this needs a test.
 
-If it is right, Percival gives Merlin away as well as covering for it, and the observer used that clue on only one of the two. The 25% Merlin might be found more often by an observer told to use it. To
-bring its wins down to the blind Merlin's 87, that observer would have to find it in 58% of games instead of 40%. The Haiku Assassin, which is told nothing about how Merlin
-plays, shows the same lead in wins (p = 0.004) and finds the two about equally often (50 of 205, 37 of 161).
+If it was right, the observer had used a clue on only one of the two Merlins, and the 25% one might be found more often by an observer told to use it. To bring its wins down to the blind
+Merlin's 87, that observer would have to find it in 58% of games instead of 40%. So we tested it.
+
+## The same games, with an observer told to watch Percival
+
+Opus was asked again about the same 366 finished games. It was told how each Merlin plays, as before, plus the same hint for both: work out who Percival is, don't shoot that player, and use whom
+Percival backs. Hint, test and predictions were fixed at `5103c52`, before the first shot. 366 Opus calls, none missing, results opened once.
+
+| Out of 240 | blind | **25%** | Gap (95% interval) |
+|---|---|---|---|
+| **Good wins, observer with the hint (the test)** | 94 (39%) | **130 (54%)** | **+15 points (+7 to +23)** |
+| Observer with the hint finds Merlin | 67/161 (42%) | 75/205 (37%) | |
+| Without the hint, from above | 74/161 (46%) | 81/205 (40%) | |
+
+- **The test passes: 74 deals to 38, p = 0.0009.** The gain doesn't come from the observer overlooking Percival.
+- **The hint didn't help, which we got wrong.** We expected it to find the 25% Merlin in 45 to 55% of games. It found it in 37%: 17 games gained, 23 lost (p = 0.43). For the blind Merlin, 15 gained, 22 lost (p = 0.32).
+- **It did try.** 193 of its 205 reasons for the 25% Merlin now mention Percival, up from 3. It just couldn't tell which player Percival was: told not to shoot Percival, it still shot Percival 95 times.
+- **Each Merlin against whichever observer finds it more often:** the one without the hint for both, so 124 wins to 87 stands.
+
+This is a harder check on the same games, not a new sample. It rules out one better observer, not every possible one.
 
 ## What it doesn't show
 

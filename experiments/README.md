@@ -20,7 +20,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 | `compare_merlin.py --informed` | The mixed Merlin: a Servant's play, corrected on a coin flip | [mixed-merlin-2026-12](discretion/mixed-merlin-2026-12/) |
 | `compare_merlin.py --informed`, `percival_rule.py` | The Merlin that uses the secret only after two failed quests, and a check on Percival | [last-chance-2026-12](discretion/last-chance-2026-12/) |
 | `compare_merlin.py --informed`, `percival_rule.py` | A Merlin with no secret and the mixed Merlins' Percival, the baseline for all of them | [fair-baseline-2026-12](discretion/fair-baseline-2026-12/) |
-| `compare_merlin.py --informed` | The 25% Merlin against one with no secret, on 240 new deals | [new-deals-2026-12](discretion/new-deals-2026-12/) |
+| `compare_merlin.py --informed`, `--percival-hint` | The 25% Merlin against one with no secret, on 240 new deals, and an observer told to watch Percival | [new-deals-2026-12](discretion/new-deals-2026-12/) |
 | `compare_merlin.py --informed` | The mixed Merlin with a coin of 25% and 75% | [coin-settings-2026-12](discretion/coin-settings-2026-12/) |
 | `compare_merlin.py --informed` | The mixed and never Merlins at a table without Percival or Morgana | [no-percival-2026-12](discretion/no-percival-2026-12/) |
 | `play_blocks.py` | Plays the three policies in blocks, stopping on usage and time only | |

@@ -33,8 +33,8 @@ finished game's public record and names Merlin. "Good wins" means good passed th
    44%; p = 0.049, only suggestive).
 7. **More use wasn't more help.** With the coin at 25%, 50% and 75%, good passed three quests in 71 games each time, but the same observer found Merlin in 38%, 44% and
    68% of them. Wins: 44, 40, 23, against 33 with no secret. None of them differs clearly from that (25% p = 0.12, 75% p = 0.13, before correcting for four tests).
-   **On 240 new deals, 25% did beat no secret:** 124 wins against 87 (p = 0.0013), by getting through more quests (205 against 161) without being found more often. One caution: the
-   observer seems to have used Percival's behaviour as a clue against the Merlin with no secret, and hardly ever against the 25% one.
+   **On 240 new deals, 25% did beat no secret:** 124 wins against 87 (p = 0.0013), by getting through more quests (205 against 161) without being found more often. It held
+   when the observer was also told to watch Percival for clues: 130 against 94 (p = 0.0009).
 8. **Saving the secret for the last chance** got good through the quests in 66 games against 51 with no secret (p = 0.011), but won only 37 against 33 (p = 0.64). Part of
    that help was luck before the secret was used; about 11 extra games is a steadier estimate.
    (Points 5, 7 and 8 use a [fairer no-secret baseline](../experiments/discretion/fair-baseline-2026-12/): never had a slightly different Percival. It came out much the same, 35 wins.)

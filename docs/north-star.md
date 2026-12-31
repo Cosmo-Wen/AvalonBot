@@ -64,7 +64,7 @@ The selective Merlin (`avalon/merlin.py`):
 | Using the secret more often didn't help more, only leaked more: 71 games through the quests at 25, 50 and 75%, but 44, 40 and 23 wins | [coin settings](../experiments/discretion/coin-settings-2026-12/), live games |
 | Saving the secret for the last chance passes more quests than having none (66 against 51) but shows no clear gain in wins (37 against 33) | [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), live games |
 | **A little of the secret beats none, even when the observer knows how Merlin plays:** 124 wins against 87 on 240 new deals (p = 0.0013) | [new deals](../experiments/discretion/new-deals-2026-12/), live games |
-| Percival may give Merlin away too: a Merlin with no secret was found 46% of the time, apparently by asking whom Percival protects. Not tested yet | same |
+| That gain holds against an observer told to use Percival's behaviour as a clue: 130 against 94 (p = 0.0009). The hint didn't help it | same |
 | The hiding depends on the table: without Percival and Morgana, the mixed Merlin wins 21 instead of 40, no better than never (27) | [no Percival](../experiments/discretion/no-percival-2026-12/), live games |
 | No sign that the observer can say which vote convinced it | [exit interview](../experiments/discretion/exit-interview-2026-12/) |
 
