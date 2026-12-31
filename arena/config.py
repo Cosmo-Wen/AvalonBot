@@ -47,7 +47,7 @@ class ArenaConfig(BaseModel):
     condition: Literal["chat_only", "belief_graph", "rule_graph"] = "chat_only"
     percival_condition: Literal["chat_only", "four_world"] = "chat_only"
     # how much of the secret Merlin uses (avalon/merlin.py)
-    merlin_policy: Literal["always", "selective", "never", "mixed"] = "always"
+    merlin_policy: Literal["always", "selective", "never", "mixed", "advised"] = "always"
     merlin_correct: float = Field(0.5, ge=0, le=1)  # mixed only: the chance that the secret corrects a move
     merlin_correct_last: float = Field(0.9, ge=0, le=1)  # the same once two quests have failed
     play_fn: str = "avalon.arena_play:play_game"  # "module:function" that plays one game

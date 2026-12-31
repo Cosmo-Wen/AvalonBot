@@ -55,6 +55,13 @@ MIXED_LEAD = """
 You lead this quest and have decided to propose Players {team}. Say so, with an ordinary public reason."""
 MIXED_VOTE = """
 You have decided to vote {side} on Players {team}. Let that show, with an ordinary public reason."""
+# `merlin_policy: advised`: the model knows the secret and decides everything; this is only advice.
+MERLIN_ADVICE = """
+How to use your secret, learned from many games:
+- Most of the time, play as a Loyal Servant who knows nothing would. Go by the quest results, votes and talk alone, even when you know better. That means approving some teams with an evil player on them, and sometimes proposing one.
+- Let your secret change what you do only about one time in four, and never in your Quest 1 votes. Choose those moments unpredictably, not by a rule a watcher could learn.
+- Once two quests have failed, one more loses the game. From then on, use your secret about nine times in ten.
+- Make your words fit your votes and teams, and give a reason any player could give."""
 
 EXTRACTION_PROMPT = """Discussion round {label} just ended. Record what you heard into your private memory by calling record_observations.
 
@@ -152,6 +159,8 @@ class LLMAgent(Agent):
                 prompt += "\nImitate Merlin to mislead Percival: hint at knowledge, reject obviously evil teams early when useful, and still seek quest seats. Do not reveal your evil role."
             elif self.role == Role.PERCIVAL:
                 prompt += "\nYour two private candidates are Merlin and Morgana, without labels. Speak confidently, citing public evidence only, to act as a decoy Merlin. Never name Merlin or disclose either candidate, even when certain."
+        if self.merlin_policy == "advised" and self.role == Role.MERLIN:
+            prompt += MERLIN_ADVICE
         return prompt
 
     def _memory_context(self) -> str:

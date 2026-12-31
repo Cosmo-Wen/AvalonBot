@@ -1,0 +1,23 @@
+# Merlin knows the secret, gets the 25% coin's strategy as advice in words, and makes every choice itself (MERLIN_ADVICE in avalon/llm_agent.py).
+# Percival plays as in the mixed configs, so merlin_blind.yaml and merlin_mixed25.yaml differ from this only in Merlin.
+#   python -m arena run --config configs/arena/merlin_advised.yaml --run-dir runs/merlin/advised
+seats:
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+roles: [Merlin, Percival, Servant, Assassin, Morgana]
+condition: rule_graph
+percival_condition: four_world
+merlin_policy: advised
+num_games: 40
+base_seed: 0
+shuffle_roles: true
+shuffle_seats: false
+random_leader: true
+concurrency: 10
+max_inflight_requests: 10
+cli_max_parallel: 10
+max_game_retries: 0
+llm_timeout_s: 180

@@ -123,7 +123,7 @@ class PlayerMemory:
         )
         from .percival import PercivalBelief
         self.percival = (PercivalBelief(owner, self.private.merlin_candidates, num_players,
-                                        quest1_votes=merlin_policy not in ("selective", "mixed"))
+                                        quest1_votes=merlin_policy not in ("selective", "mixed", "advised"))
                          if self.private.role == Role.PERCIVAL and percival_condition == "four_world" else None)
         self.log: List[LogEntry] = []
         self._by_seq: Dict[int, LogEntry] = {}

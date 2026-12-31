@@ -130,6 +130,18 @@ would miss the 0.05 mark, so the test could well fail even if a smaller gain is 
 **Also reported:** each Merlin's wins against whichever of the two observers finds it more often. This hint was written after seeing the first answers, so it is a harder check on the
 result, not a new sample of games. Results are opened once, after all shots.
 
+## Can the agent do it by its own judgment? Fixed before its first game (2026-12-31)
+
+The coin that beat having no secret is code, not the agent's judgment. Here Haiku knows the secret, gets the 25% coin's strategy as advice in words, and makes every choice itself
+(`merlin_policy: advised`, `configs/arena/merlin_advised.yaml`). Deals 0-79. About 5,000 Haiku calls and up to 80 Opus, told the advice and that nothing enforces it.
+
+**Tests,** good wins against the informed observer, exact McNemar on the same deals: (1) against `always` (15): does the advice help? (2) against `blind` (33): does it make the secret worth having? Two
+tests, so a p-value between 0.025 and 0.05 is suggestive only. `always` also has a Percival that counts quest 1 votes; `blind` has the same Percival as this one.
+
+**What to expect.** Haiku will probably use the secret more than advised: about 25 wins, better than `always` but no better than `blind`.
+
+**Reported without a test:** wins next to the 25% coin (44), quests passed, Merlin found, and how often it rejects evil teams and votes no in quest 1. Results are opened once, after all games and shots.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:

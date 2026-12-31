@@ -4,6 +4,7 @@ r"""How much of the secret Merlin uses (`merlin_policy` in the arena config).
     selective   the rules below decide votes and teams; the model does the talking.
     never       Merlin is dealt a Servant's view of the game, so nothing it does can carry the secret.
     mixed       Merlin is dealt a Servant's view, and a private coin decides when the secret corrects its next move.
+    advised     like always, plus the mixed Merlin's strategy as advice in words (`MERLIN_ADVICE` in llm_agent.py). Nothing enforces it.
 
 The selective rules (docs/north-star.md):
 - Quest 1: approve every team, as people do. A "no" there needs a reason, and nobody has one yet.
@@ -25,7 +26,7 @@ import re
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
 
-POLICIES = ("always", "selective", "never", "mixed")
+POLICIES = ("always", "selective", "never", "mixed", "advised")
 CORRECT = 0.5
 CORRECT_LAST = 0.9
 

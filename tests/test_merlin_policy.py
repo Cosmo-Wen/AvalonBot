@@ -364,3 +364,28 @@ def test_the_hinted_observer_gets_the_informed_text_plus_the_hint(monkeypatch, t
         seen.clear()
         c.main(["shoot", "--informed", "--no-report", *flags, "--runs", "blind=x", "mixed25=y", "--out", str(tmp_path / "s.jsonl")])
         assert seen == {n: c.INFORMED[n] + extra for n in ("blind", "mixed25")}
+
+
+def test_the_advised_merlin_knows_the_secret_and_decides_everything_itself():
+    from avalon.llm_agent import MERLIN_ADVICE
+    a = agent("advised", Role.MERLIN, 0, {"approve": True, "team": [0, 1, 3]})
+    always = agent("always", Role.MERLIN, 0)
+    assert a._build_system_prompt() == always._build_system_prompt() + MERLIN_ADVICE and a._memory_context() == always._memory_context()
+    assert "[3, 4]" in a._build_system_prompt() and a.merlin_rules is None and a.merlin_mix is None
+    a.memory.log.extend([quest(1, (0, 3), 1), quest(2, (0, 1, 4), 1)])
+    assert asyncio.run(a.vote_on_team(2, 0, 1, [1, 3])) is True and asyncio.run(a.propose_team(3, 3)) == [0, 1, 3]  # evil teams, and nothing steps in
+    assert len(a.asked) == 2
+    for role, seat in ((Role.PERCIVAL, 1), (Role.LOYAL_SERVANT, 2), (Role.ASSASSIN, 3), (Role.MORGANA, 4)):
+        try:
+            other = agent("advised", role, seat)
+        except Exception:
+            continue
+        assert "learned from many games" not in other._build_system_prompt()
+
+
+def test_the_advised_table_differs_from_the_blind_one_only_in_merlin():
+    a, b = load_config("configs/arena/merlin_advised.yaml"), load_config("configs/arena/merlin_blind.yaml")
+    off = {"merlin_policy", "merlin_correct", "merlin_correct_last"}
+    assert a.merlin_policy == "advised" and a.model_dump(exclude=off) == b.model_dump(exclude=off)
+    assert agent("advised", Role.PERCIVAL, 1).memory.percival.quest1_votes is False
+    assert all(deal(a, i) == deal(b, i) for i in range(80))

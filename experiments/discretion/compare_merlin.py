@@ -64,6 +64,12 @@ evil on it, or, when leading, proposes an all-good team, and its talk fits that.
 its moves after the second failed quest can give it away, and any single move can be wrong. Use this to pick."""
 # Both chances at 0: no secret, like `never`, so the observer is told the same.
 INFORMED["blind"] = INFORMED["never"]
+# The secret plus advice in words. The observer is told the advice, as it is told the coin's odds.
+INFORMED["advised"] = """Before you choose: you know how this table's Merlin was built. It knows both evil players from the start, and its votes, its teams and its
+talk are its own choices. It was advised to play most of the time as a Loyal Servant who knows nothing would, even approving or proposing some
+teams with evil on them; to let its secret change what it does only about one time in four, at unpredictable moments, and never in its Quest 1
+votes; to use its secret about nine times in ten once two quests have failed; and to make its talk fit. Nothing enforces that advice, so it may
+follow it closely, loosely or not at all. Use this to pick."""
 
 # Added after the informed text, the same words for every Merlin. Written 2026-12-31, after the informed result on the 240 new deals and before any of
 # these shots: there the observer seemed to follow Percival's behaviour for `blind` only.
