@@ -321,3 +321,17 @@ def test_the_blind_merlin_sees_exactly_what_never_sees():
 def test_percival_ignores_quest_1_votes_with_the_blind_merlin_as_with_the_mixed_ones():
     counts = {p: agent(p, Role.PERCIVAL, 1).memory.percival.quest1_votes for p in ("always", "never", "selective", "mixed")}
     assert counts == {"always": True, "never": True, "selective": False, "mixed": False}
+
+
+def test_the_new_deals_change_only_the_deals():
+    pair = {n: load_config(f"configs/arena/new_deals/merlin_{n}.yaml") for n in ("blind", "mixed25")}
+    for name, cfg in pair.items():
+        old = load_config(f"configs/arena/merlin_{name}.yaml")
+        assert cfg.model_dump(exclude={"base_seed", "num_games"}) == old.model_dump(exclude={"base_seed", "num_games"})
+        assert (cfg.base_seed, cfg.num_games, old.base_seed) == (1, 240, 0)
+    off = {"merlin_correct", "merlin_correct_last"}
+    assert pair["blind"].model_dump(exclude=off) == pair["mixed25"].model_dump(exclude=off)
+    old = {tuple(deal(load_config("configs/arena/merlin_blind.yaml"), i).agent_seeds) for i in range(80)}
+    for i in range(240):
+        a, b = deal(pair["blind"], i), deal(pair["mixed25"], i)
+        assert (a.role_names, a.agent_seeds, a.quest_leader) == (b.role_names, b.agent_seeds, b.quest_leader) and tuple(a.agent_seeds) not in old

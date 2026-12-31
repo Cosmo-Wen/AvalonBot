@@ -99,6 +99,21 @@ Then test 2 should pass, no wins test except perhaps 75% should come close, and 
 
 **Reported without a test:** blind against `never`, games that reach two failures, and good's recovery from there. Results are opened once, after all games and shots.
 
+## Is a little of the secret better than none? Fixed before its first game (2026-12-30)
+
+The 25% Merlin won 44 of 80 against 33 for the blind one (p = 0.12), but it was the best of four settings on those deals. This run tests that one pair on 240 deals no run
+has used (`base_seed: 1`, `configs/arena/new_deals/`). About 31,000 Haiku calls and up to 480 Opus, told exactly how each Merlin plays.
+
+**The test:** good wins against the informed observer, 25% against blind, exact two-sided McNemar at 0.05, on all 240 new deals. The first 80 deals don't count towards it.
+
+**What to expect.** The same direction but a smaller gap, about 5 to 10 points (12 to 24 wins), since 25% was picked for doing best. If the true gap is 14 points the test finds it 86% of the time, at
+10 points 56%, at 7 points 31%. So a miss won't show the secret is worthless. The gap is reported with a 95% interval either way.
+
+**Reported, second to the test:** good passes 3 quests (expected to favour 25% clearly) and how often Merlin is found. An estimate pooled with the first 80 deals will be marked as flattered by the choice.
+
+**No early looks.** Both Merlins play in blocks of 20 deals side by side. Only finished games and errors are shown until every game and shot is done. If the quota stops the run, it resumes later and
+nothing is opened in between.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
@@ -156,4 +171,4 @@ Then test 2 should pass, no wins test except perhaps 75% should come close, and 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next, not approved yet:** is a little of the secret better than none? The 25% Merlin against the blind one on new deals, about 240 to have a good chance of seeing a gap as large as this one. About 31,000 Haiku calls and up to 480 Opus, so after the weekly reset. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
+**Running from 2026-12-30:** the 25% Merlin against the blind one on 240 new deals (above). The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
