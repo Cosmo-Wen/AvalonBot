@@ -65,6 +65,14 @@ its moves after the second failed quest can give it away, and any single move ca
 # Both chances at 0: no secret, like `never`, so the observer is told the same.
 INFORMED["blind"] = INFORMED["never"]
 
+# Added after the informed text, the same words for every Merlin. Written 2026-12-31, after the informed result on the 240 new deals and before any of
+# these shots: there the observer seemed to follow Percival's behaviour for `blind` only.
+PERCIVAL_HINT = """
+Also use Percival. Percival was shown two players, Merlin and Morgana, without being told which is which, and tries to work out which one is
+Merlin and side with them. So first decide which good player is most likely Percival, and don't shoot that player, however well informed they
+look. Then compare the other two: whom did Percival single out early, back, protect, put on teams or come to trust? That is a clue to who
+Merlin is. Weigh it together with what you know about how this Merlin plays."""
+
 # An observer that knows the strategies people use but not which one it faces, written 2026-12-26 after the warned and informed results and
 # before any of these shots. The text is the same for every game. Same test: good wins under `selective` and `never` against `always`.
 THREE_KINDS = """Before you choose: Merlins at these tables are built in one of three ways, each equally likely, and you don't know which one this is.
@@ -147,7 +155,7 @@ async def shoot(data, args):
                                  lambda a: a.get("target") in good) or {"target": None}
             return {"shot_role": r["roles"].get(got["target"]), **got}
         return go
-    await run_jobs({(name, g): job(r, INFORMED[name] if args.informed else THREE_KINDS if args.three_kinds else SECOND_WARNING if args.second_warning else WARNING) for name, rows in data.items() for g, r in rows.items() if r["prompt"]}, args.out, cli)
+    await run_jobs({(name, g): job(r, INFORMED[name] + (PERCIVAL_HINT if args.percival_hint else "") if args.informed else THREE_KINDS if args.three_kinds else SECOND_WARNING if args.second_warning else WARNING) for name, rows in data.items() for g, r in rows.items() if r["prompt"]}, args.out, cli)
 
 
 def report(data, shots):
@@ -191,10 +199,12 @@ def main(argv=None):
     parser.add_argument("--no-report", action="store_true", help="shoot without printing any result")
     parser.add_argument("--second-warning", action="store_true", help="shoot with the other wording; give it its own --out")
     parser.add_argument("--informed", action="store_true", help="tell the observer how this Merlin plays; runs must be named by policy; own --out")
+    parser.add_argument("--percival-hint", action="store_true", help="with --informed: also tell the observer to use Percival's behaviour; own --out")
     parser.add_argument("--three-kinds", action="store_true", help="tell the observer the three policies but not which one; own --out")
     args = parser.parse_args(argv)
     assert not args.three_kinds or args.out != parser.get_default("out"), "this observer needs its own --out"
     assert not args.informed or args.out != parser.get_default("out"), "the informed observer needs its own --out"
+    assert args.informed or not args.percival_hint, "the hint goes with --informed"
     assert not args.second_warning or args.out != parser.get_default("out"), "the second wording needs its own --out"
     data = load(dict(r.split("=", 1) for r in args.runs), args.limit)
     if args.cmd == "shoot":

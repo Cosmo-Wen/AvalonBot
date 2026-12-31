@@ -335,3 +335,32 @@ def test_the_new_deals_change_only_the_deals():
     for i in range(240):
         a, b = deal(pair["blind"], i), deal(pair["mixed25"], i)
         assert (a.role_names, a.agent_seeds, a.quest_leader) == (b.role_names, b.agent_seeds, b.quest_leader) and tuple(a.agent_seeds) not in old
+
+
+def test_the_percival_hint_is_the_same_for_both_merlins_and_names_no_seat():
+    from experiments.discretion.compare_merlin import INFORMED, PERCIVAL_HINT, main
+    assert not any(ch.isdigit() for ch in PERCIVAL_HINT) and "blind" not in PERCIVAL_HINT and "25%" not in PERCIVAL_HINT
+    assert all(PERCIVAL_HINT not in text for text in INFORMED.values())
+    with pytest.raises(AssertionError, match="goes with --informed"):
+        main(["shoot", "--percival-hint", "--runs", "blind=nowhere", "--out", "nowhere.jsonl"])
+
+
+def test_the_hinted_observer_gets_the_informed_text_plus_the_hint(monkeypatch, tmp_path):
+    from experiments.discretion import compare_merlin as c
+    seen = {}
+    monkeypatch.setattr(c, "load", lambda runs, limit: {n: {0: {"prompt": n, "roles": {0: "Merlin", 1: "Percival", 2: "Servant", 3: "Assassin", 4: "Morgana"}}} for n in runs})
+    monkeypatch.setattr(c, "open_cli", lambda *a: (None, None))
+    monkeypatch.setattr(c, "observer_prompt", lambda prompt, warning: seen.setdefault(prompt, warning))
+
+    async def answer(*a):
+        return {"target": 0, "reason": "x"}
+
+    async def run_jobs(jobs, out, cli):
+        for go in jobs.values():
+            await go()
+    monkeypatch.setattr(c, "ask_tool", answer)
+    monkeypatch.setattr(c, "run_jobs", run_jobs)
+    for flags, extra in (([], ""), (["--percival-hint"], c.PERCIVAL_HINT)):
+        seen.clear()
+        c.main(["shoot", "--informed", "--no-report", *flags, "--runs", "blind=x", "mixed25=y", "--out", str(tmp_path / "s.jsonl")])
+        assert seen == {n: c.INFORMED[n] + extra for n in ("blind", "mixed25")}

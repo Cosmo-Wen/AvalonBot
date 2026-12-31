@@ -114,6 +114,22 @@ has used (`base_seed: 1`, `configs/arena/new_deals/`). About 31,000 Haiku calls 
 **No early looks.** Both Merlins play in blocks of 20 deals side by side. Only finished games and errors are shown until every game and shot is done. If the quota stops the run, it resumes later and
 nothing is opened in between.
 
+## The same games, with an observer that also watches Percival, fixed before its first shot (2026-12-31)
+
+On the 240 new deals the 25% Merlin won 124 games and the blind one 87. But the observer seems to have found the blind Merlin by watching Percival, and hardly tried that on the 25% one.
+Here it is asked again about the same 366 finished games. It is told how each Merlin plays, as before, plus the same hint for both: work out who Percival is, don't shoot that player, and use whom
+Percival backs (`PERCIVAL_HINT` in `compare_merlin.py`). No new games, 366 Opus calls.
+
+**The test:** good wins against this observer, 25% against blind, exact two-sided McNemar at 0.05, all 240 deals.
+
+**Second:** does the hint help it find the 25% Merlin? Paired over that Merlin's 205 games. The blind Merlin's 161 games show how much the answer moves when little new is said.
+
+**What to expect.** The blind Merlin found about as often as before (46%, 87 wins), the 25% one more often than its 40%, perhaps 45 to 55%, so 92 to 113 wins. The gain disappears at 58%. A gap under about 23 wins
+would miss the 0.05 mark, so the test could well fail even if a smaller gain is real.
+
+**Also reported:** each Merlin's wins against whichever of the two observers finds it more often. This hint was written after seeing the first answers, so it is a harder check on the
+result, not a new sample of games. Results are opened once, after all shots.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
@@ -172,4 +188,4 @@ nothing is opened in between.
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next, not approved yet:** ask the observer again about these same 366 games, this time telling it for both Merlins that Percival's behaviour can point to Merlin. No new games, about 366 Opus calls. Then: does the gain survive without Percival? The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
+**Running 2026-12-31:** the observer that also watches Percival (above). Then: does the gain survive without Percival? The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
