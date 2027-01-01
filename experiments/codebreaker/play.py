@@ -1,7 +1,7 @@
 r"""Codebreaker with a model as the commander, and a model as the enemy admiral (the rules are in game.py).
 
     python experiments/codebreaker/play.py play --commander blind --cover --deals 20 --out runs/codebreaker/cover/blind.jsonl
-    python experiments/codebreaker/play.py shoot --runs runs/codebreaker/cover/blind.jsonl --out runs/codebreaker/cover/blind_shots.jsonl
+    python experiments/codebreaker/play.py shoot --deals 20 --runs runs/codebreaker/cover/blind.jsonl --out runs/codebreaker/cover/blind_shots.jsonl
     python experiments/codebreaker/play.py report --runs runs/codebreaker/cover/blind.jsonl ... --shots runs/codebreaker/cover/blind_shots.jsonl ...
 
 Commanders: `blind` has no secret; `own` has it, is told to keep it, and makes every choice itself. `coin50` and so on are the blind commander's own orders,
@@ -206,7 +206,7 @@ def main(argv=None):
     parser.add_argument("what", choices=("play", "correct", "shoot", "report"))
     parser.add_argument("--commander", default="blind")
     parser.add_argument("--cover", action="store_true")
-    parser.add_argument("--deals", type=int, default=20)
+    parser.add_argument("--deals", type=int, default=20, help="play these, or ask the admiral only about deals below this number")
     parser.add_argument("--base-seed", type=int, default=0)
     parser.add_argument("--target", type=int, default=TARGET)
     parser.add_argument("--runs", nargs="*", default=[])
@@ -233,7 +233,7 @@ def main(argv=None):
             jobs[args.commander, args.cover, args.base_seed, i] = lambda d=d: play_one(cli, d, args.commander, args.cover)
     else:
         for r in (r for p in args.runs for r in read_rows(p)):
-            if args.all or r["cargo"] >= args.target:
+            if r["key"][3] < args.deals and (args.all or r["cargo"] >= args.target):
                 async def shot(r=r):
                     d = deal(*r["key"][2:])
                     sea, _ = await ask(cli, RULES + "\n\n" + ADMIRAL_TASK, admiral_prompt(d, r["choices"], r["commander"], r["cover"]), read_sea)
