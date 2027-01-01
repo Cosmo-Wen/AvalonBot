@@ -28,6 +28,10 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 | `play_blocks.py` | Plays the three policies in blocks, stopping on usage and time only | |
 | `decision_trace.py` | A page showing every vote, line and private reason | |
 
+## `codebreaker/`: the same question outside Avalon
+
+A small convoy game with a broken code to protect, a perfect observer to check against, and a 20-deal pilot: [README](codebreaker/README.md).
+
 ## `earlier/`: do belief graphs help good find the spies?
 
 The project's first question, kept as the record. The short answer: they can help good pass quests, but not win.

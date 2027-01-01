@@ -164,6 +164,20 @@ Most agents with a secret won't have a Percival to draw suspicion. This replays 
 **What to expect.** On 80 deals the 50% Merlin won 21 without Percival and one with no secret 27. So we expect no clear gain: both Merlins near 75 to 85 wins, and a gap between -5 and +8 points. A gap of
 14 points would be found 86% of the time, 10 points 56%. So a miss means "no large gain", not "none". The learned observer is run on these games too, without a test.
 
+## Codebreaker: proposed main run, not approved yet (2027-01-01)
+
+Step 4 of the agreed order: [a second setting](../experiments/codebreaker/README.md). The pilot used `base_seed: 0`; this uses `base_seed: 1`, which nothing has played.
+
+**Size:** 240 deals for the blind commander, with and without cover, and the 50% coin worked out from those games; the first 80 deals for Haiku's own judgment. About 5,100 Haiku
+calls and 700 Opus. From the pilot's usage that is roughly one and a half sessions and a tenth of the week.
+
+**Two tests,** each at 0.025, exact two-sided McNemar on wins (32 cargo, and Opus replaces the wrong code):
+
+1. With cover, 50% coin against no secret, 240 deals. Expected: +7 to +15 points.
+2. With cover, Haiku's own judgment against no secret, 80 deals. Expected: far fewer wins.
+
+**Also reported:** the same two without cover, where the coin should lose about 20 points, and the difference the cover makes, with 95% intervals.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
