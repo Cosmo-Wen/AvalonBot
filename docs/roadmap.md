@@ -142,6 +142,28 @@ tests, so a p-value between 0.025 and 0.05 is suggestive only. `always` also has
 
 **Reported without a test:** wins next to the 25% coin (44), quests passed, Merlin found, and how often it rejects evil teams and votes no in quest 1. Results are opened once, after all games and shots.
 
+## An observer that has studied this Merlin, fixed before it read the new deals (2026-12-31)
+
+Opus is told how a Merlin plays but has never seen it play. `learned_observer.py` is the reverse: it reads no talk, and learns from other finished games of the same Merlin how each role votes and
+proposes. It was built and checked on the first 80 deals only. No model calls.
+
+**The test:** good wins on the 240 new deals, 25% against blind, two-sided sign-flip test at 0.05 on the per-deal difference.
+
+**What to expect.** On the first 80 deals it found the 25% Merlin in 61% of games and the blind one in 51%, which left 28 wins to 25. So the 15-point gain against Opus should mostly vanish here, to somewhere
+between 0 and 5 points. If so, the claim becomes: a little of the secret pays against an observer that knows the strategy, but not against one that has studied the player.
+
+## No cover: the new deals without Percival, fixed before the first game (2026-12-31)
+
+Most agents with a secret won't have a Percival to draw suspicion. This replays the 240 new deals with a Servant in Percival's seat and a Minion in Morgana's
+(`configs/arena/new_deals/no_percival_*.yaml`), for the 25% and blind Merlins. About 31,000 Haiku calls and roughly 300 Opus, told how each Merlin plays.
+
+**The test:** good wins against the informed observer, 25% against blind, exact two-sided McNemar at 0.05, all 240 deals.
+
+**Second:** does the gain depend on cover? The 25% Merlin's lead with Percival (15 points) minus its lead without, on the same deals, with a 95% interval.
+
+**What to expect.** On 80 deals the 50% Merlin won 21 without Percival and one with no secret 27. So we expect no clear gain: both Merlins near 75 to 85 wins, and a gap between -5 and +8 points. A gap of
+14 points would be found 86% of the time, 10 points 56%. So a miss means "no large gain", not "none". The learned observer is run on these games too, without a test.
+
 ## The test, fixed in advance
 
 `experiments/discretion/compare_merlin.py`, each policy against `always` on the same seeds:
@@ -201,4 +223,6 @@ tests, so a p-value between 0.025 and 0.05 is suggestive only. `always` also has
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Next, not approved yet:** does the gain survive without Percival? The 25% Merlin against the blind one on the same 240 new deals, with a Servant and a Minion in place of Percival and Morgana. About 31,000 Haiku calls and roughly 300 Opus. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).
+**Order agreed 2026-12-31:** (1) self-judgment, the advised Merlin; (2) no cover, the new deals without Percival; (3) an observer that learns; (4) a small codebreaker game outside Avalon,
+where acting on the code risks showing it is broken, with and without a cover story; (5) a second player model, preferably from another company. No more Merlin variants in Avalon unless a result
+forces one. Steps 4 and 5 need their own go-ahead. Also open: the 25% coin against an observer that doesn't know the strategy, and evil players that adapt during the game. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).

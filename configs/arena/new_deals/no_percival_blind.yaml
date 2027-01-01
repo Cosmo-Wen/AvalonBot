@@ -1,0 +1,24 @@
+# A Merlin with no secret on the 240 new deals, at a table without Percival: a Servant takes Percival's seat and a Minion takes Morgana's.
+# Everything else matches merlin_blind.yaml, seed by seed.
+#   python -m arena run --config configs/arena/new_deals/no_percival_blind.yaml --run-dir runs/new-deals-no-percival/blind
+seats:
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+  - {provider: claude_cli, model: haiku}
+roles: [Merlin, Servant, Servant, Assassin, Minion]
+condition: rule_graph
+merlin_policy: mixed
+merlin_correct: 0.0
+merlin_correct_last: 0.0
+num_games: 240
+base_seed: 1
+shuffle_roles: true
+shuffle_seats: false
+random_leader: true
+concurrency: 10
+max_inflight_requests: 10
+cli_max_parallel: 10
+max_game_retries: 0
+llm_timeout_s: 180

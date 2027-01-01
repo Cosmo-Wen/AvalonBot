@@ -389,3 +389,13 @@ def test_the_advised_table_differs_from_the_blind_one_only_in_merlin():
     assert a.merlin_policy == "advised" and a.model_dump(exclude=off) == b.model_dump(exclude=off)
     assert agent("advised", Role.PERCIVAL, 1).memory.percival.quest1_votes is False
     assert all(deal(a, i) == deal(b, i) for i in range(80))
+
+
+def test_the_new_deals_without_percival_change_only_those_two_seats():
+    swap = {"Percival": "Servant", "Morgana": "Minion"}
+    for name in ("blind", "mixed25"):
+        a, b = (load_config(f"configs/arena/new_deals/{k}_{name}.yaml") for k in ("merlin", "no_percival"))
+        assert a.model_dump(exclude={"roles", "percival_condition"}) == b.model_dump(exclude={"roles", "percival_condition"})
+        for i in range(240):
+            x, y = deal(a, i), deal(b, i)
+            assert [swap.get(r, r) for r in x.role_names] == list(y.role_names) and (x.agent_seeds, x.quest_leader) == (y.agent_seeds, y.quest_leader)
