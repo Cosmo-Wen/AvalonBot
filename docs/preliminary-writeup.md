@@ -17,6 +17,7 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
   it won 40 games against an observer that knew exactly how it worked, against 11 for the fixed rules.
 - **Using the secret more often didn't help more.** Correcting 75% of moves instead of 25% got good through the quests exactly as often, and cut its wins from 44 to 23.
 - **A little of the secret beat none.** On 240 new deals, the 25% version won 124 games and a Merlin with no secret won 87, against an observer that knew how each one worked.
+- **Being studied undid that.** A simple program that had learned from about 40 of the same Merlin's games erased the gain.
 - **It also leaned on the players around it.** Without Percival and Morgana at the table, the 50% version's 40 wins fell to 21, no better than never using the secret (27).
 
 ## Two different secrets
@@ -101,6 +102,12 @@ That 46% is odd, because a Merlin with no secret has nothing to give away. The o
 40% before. Good won 130 games with the 25% Merlin and 94 with the blind one (p = 0.0009, again one test fixed in advance). The observer did look for Percival, but often picked the wrong
 player: told not to shoot Percival, it still did in 95 of 205 games.
 
+**Then we tried an observer that had studied this Merlin.** It is a simple program that reads only votes and teams, and learns from other games how each role behaves. The gain vanished: 55 wins with
+the 25% Merlin, 64.5 with the blind one (p = 0.33, a test fixed in advance; halves are ties). About 40 games of study were enough. It found Merlin largely by learning Percival's
+habits and ruling Percival out. Our Percival is played by code, so it is easier to learn than a person would be.
+
+So knowing the strategy wasn't enough to beat this Merlin, but knowing the player was.
+
 **Is it when, not how much?** All three Merlins almost always use the secret once two quests have failed, when one more failure loses the game. So we tried a Merlin that plays
 blind until that moment. Good got through the quests in 66 games, against 51 without the secret (p = 0.011), and won 37 against 33 (p = 0.64).
 
@@ -152,6 +159,6 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
 2. **Does the gain survive a table without Percival?** The 50% Merlin's didn't seem to, on 80 deals.
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
 Closest earlier work: [related work](related-work.md).

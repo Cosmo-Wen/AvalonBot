@@ -1,0 +1,24 @@
+{
+ "blind": {
+  "games": 240,
+  "passed": 161,
+  "found": 96.5,
+  "found_rate": 0.599,
+  "good_wins": 64.5
+ },
+ "mixed25": {
+  "games": 240,
+  "passed": 205,
+  "found": 150.0,
+  "found_rate": 0.732,
+  "good_wins": 55.0
+ },
+ "mixed25 - blind": {
+  "points": -4.0,
+  "ci": [
+   -11.5,
+   3.5
+  ],
+  "p": 0.3297
+ }
+}

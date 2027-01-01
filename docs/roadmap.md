@@ -219,6 +219,7 @@ Most agents with a secret won't have a Percival to draw suspicion. This replays 
 | 2026-12-27 | Fair blind baseline, 80 deals | Quests passed to three in 51 games, 33 wins, as predicted. No mixed Merlin clearly beats it on wins (best: 25%, 44, p = 0.12, 0.47 corrected). Last chance passes more quests (66, p = 0.011), but it was lucky early on. [Results](../experiments/discretion/fair-baseline-2026-12/) |
 | 2026-12-31 | 25% against blind, 240 new deals | **Passed:** 124 wins against 87 (p = 0.0013), quests passed to three in 205 against 161. But the observer seems to have used Percival as a clue only against the blind Merlin. [Results](../experiments/discretion/new-deals-2026-12/) |
 | 2026-12-31 | The same games, observer told to watch Percival | **Passed:** 130 wins against 94 (p = 0.0009). The hint didn't help it find either Merlin (25%: 37%, blind: 42%). [Results](../experiments/discretion/new-deals-2026-12/) |
+| 2026-12-31 | An observer that studied 216 games of the same Merlin, 240 new deals | The gain is gone: 55 wins for 25% against 64.5 for blind (p = 0.33). About 40 studied games are enough, mostly by learning Percival's habits. [Results](../experiments/discretion/learned-observer-2026-12/) |
 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.

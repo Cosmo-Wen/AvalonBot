@@ -1,6 +1,6 @@
 import random
 
-from experiments.discretion.learned_observer import compare, hit, fit, study, terms, worlds
+from experiments.discretion.learned_observer import compare, hit, fit, study, terms, without, worlds
 
 ROLES = {0: "Merlin", 1: "Percival", 2: "Servant", 3: "Assassin", 4: "Morgana"}
 
@@ -50,3 +50,10 @@ def test_the_comparison_counts_wins_per_deal():
     b = {i: (True, 0.0 if i < 20 else 1.0) for i in range(40)}
     got = compare(a, b, random.Random(0), 2000)
     assert got["points"] == 50.0 and got["p"] < .01 and compare(a, a, random.Random(0), 200)["p"] == 1.0
+
+
+def test_taking_a_clue_away():
+    g = game(0, ROLES, True, random.Random(0))
+    g["acts"].append(("team", (1, 0, frozenset({0, 1}), False), None))
+    assert [a[0] for a in without(g, "no votes")["acts"]] == ["team"] and "team" not in [a[0] for a in without(g, "no teams")["acts"]]
+    assert len(worlds(without(g, "Percival as a Servant")["roles"])) == 3

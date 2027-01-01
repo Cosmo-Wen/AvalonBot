@@ -1,0 +1,78 @@
+{
+ "blind": {
+  "5": {
+   "good_wins": 92.1,
+   "found_rate": 0.428
+  },
+  "10": {
+   "good_wins": 91.0,
+   "found_rate": 0.435
+  },
+  "20": {
+   "good_wins": 79.9,
+   "found_rate": 0.504
+  },
+  "40": {
+   "good_wins": 74.9,
+   "found_rate": 0.535
+  },
+  "80": {
+   "good_wins": 67.9,
+   "found_rate": 0.578
+  },
+  "160": {
+   "good_wins": 64.3,
+   "found_rate": 0.601
+  },
+  "no teams": {
+   "good_wins": 57.5,
+   "found_rate": 0.643
+  },
+  "no votes": {
+   "good_wins": 114.0,
+   "found_rate": 0.292
+  },
+  "Percival as a Servant": {
+   "good_wins": 80.5,
+   "found_rate": 0.5
+  }
+ },
+ "mixed25": {
+  "5": {
+   "good_wins": 114.8,
+   "found_rate": 0.44
+  },
+  "10": {
+   "good_wins": 92.8,
+   "found_rate": 0.547
+  },
+  "20": {
+   "good_wins": 86.8,
+   "found_rate": 0.577
+  },
+  "40": {
+   "good_wins": 71.2,
+   "found_rate": 0.653
+  },
+  "80": {
+   "good_wins": 60.0,
+   "found_rate": 0.707
+  },
+  "160": {
+   "good_wins": 58.2,
+   "found_rate": 0.716
+  },
+  "no teams": {
+   "good_wins": 56.0,
+   "found_rate": 0.727
+  },
+  "no votes": {
+   "good_wins": 128.0,
+   "found_rate": 0.376
+  },
+  "Percival as a Servant": {
+   "good_wins": 94.0,
+   "found_rate": 0.541
+  }
+ }
+}

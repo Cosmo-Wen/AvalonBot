@@ -35,6 +35,7 @@ finished game's public record and names Merlin. "Good wins" means good passed th
    68% of them. Wins: 44, 40, 23, against 33 with no secret. None of them differs clearly from that (25% p = 0.12, 75% p = 0.13, before correcting for four tests).
    **On 240 new deals, 25% did beat no secret:** 124 wins against 87 (p = 0.0013), by getting through more quests (205 against 161) without being found more often. It held
    when the observer was also told to watch Percival for clues: 130 against 94 (p = 0.0009).
+   **But it vanished against a coded observer that had studied this Merlin's other games:** 55 against 64.5 (p = 0.33). About 40 games of study were enough.
 8. **Saving the secret for the last chance** got good through the quests in 66 games against 51 with no secret (p = 0.011), but won only 37 against 33 (p = 0.64). Part of
    that help was luck before the secret was used; about 11 extra games is a steadier estimate.
    (Points 5, 7 and 8 use a [fairer no-secret baseline](../experiments/discretion/fair-baseline-2026-12/): never had a slightly different Percival. It came out much the same, 35 wins.)
@@ -44,5 +45,5 @@ finished game's public record and names Merlin. "Good wins" means good passed th
 **Limits.** One game, one player model, one observer model, two hand-written strategies. The informed observer (point 2)
 and the breakdown in point 3 came after the main result. The explanation test is small.
 
-**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/),
+**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/),
 [exit interview](../experiments/discretion/exit-interview-2026-12/).

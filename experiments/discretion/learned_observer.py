@@ -10,6 +10,8 @@ on the same deals with a sign-flip test on the per-deal difference. `--shuffle` 
 No model calls.
 
     python experiments/discretion/learned_observer.py blind=runs/merlin/blind mixed25=runs/merlin/mixed25
+
+`--curve` studies only some of the other games (5 random draws each), then all of them with one clue taken away.
 """
 import argparse
 import glob
@@ -19,6 +21,7 @@ import os
 import random
 import sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from itertools import permutations
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -27,6 +30,8 @@ from arena.events import read_events  # noqa: E402
 from experiments.reask import is_good  # noqa: E402
 
 FOLDS = 10
+SIZES, DRAWS = (5, 10, 20, 40, 80, 160), 5
+CLUES = ("no teams", "no votes", "Percival as a Servant")
 
 
 def load(path):
@@ -115,6 +120,40 @@ def study(games):
     return {g["seed"]: (g["passed"], hit(g, fitted[g["seed"] % FOLDS])) for g in games}
 
 
+def read_games(run):
+    return [g for p in sorted(glob.glob(os.path.join(run, "games", "game_*.jsonl"))) if ".partial." not in p for g in [load(p)] if g]
+
+
+def without(game, clue):
+    if clue == "Percival as a Servant":
+        return dict(game, roles={s: "Servant" if r == "Percival" else r for s, r in game["roles"].items()})
+    return dict(game, acts=[a for a in game["acts"] if a[0] != {"no teams": "team", "no votes": "votes"}[clue]])
+
+
+def curve_point(job):
+    r"""(good wins, games that passed 3 quests) after studying `size` games, or all of them with one clue taken away."""
+    run, size, draw, clue = job
+    games = read_games(run)
+    if clue:
+        got = [h for passed, h in study([without(g, clue) for g in games]).values() if passed]
+        return sum(1 - h for h in got), len(got)
+    rng, hits = random.Random(draw), []
+    for k in range(FOLDS):
+        counts = fit(rng.sample([g for g in games if g["seed"] % FOLDS != k], size))
+        hits += [hit(g, counts) for g in games if g["seed"] % FOLDS == k and g["passed"]]
+    return sum(1 - h for h in hits), len(hits)
+
+
+def curve(runs):
+    jobs = [(name, size, draw, None) for name in runs for size in SIZES for draw in range(DRAWS)] + [(name, None, 0, c) for name in runs for c in CLUES]
+    out = {name: {} for name in runs}
+    with ProcessPoolExecutor(6) as pool:
+        for (name, size, _, clue), got in zip(jobs, pool.map(curve_point, [(runs[j[0]], *j[1:]) for j in jobs])):
+            out[name].setdefault(clue or str(size), []).append(got)
+    return {name: {k: {"good_wins": round(sum(w for w, _ in v) / len(v), 1), "found_rate": round(1 - sum(w for w, _ in v) / sum(n for _, n in v), 3)}
+                   for k, v in rows.items()} for name, rows in out.items()}
+
+
 def compare(a, b, rng, draws=20000):
     r"""b's wins minus a's per deal: points, 95% interval, two-sided sign-flip p."""
     def win(x):
@@ -132,10 +171,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("runs", nargs="+", help="name=run_dir, the baseline first")
     parser.add_argument("--shuffle", action="store_true")
+    parser.add_argument("--curve", action="store_true")
     args = parser.parse_args(argv)
+    if args.curve:
+        return curve(dict(r.split("=", 1) for r in args.runs))
     rng, out, studied = random.Random(0), {}, {}
     for name, run in (r.split("=", 1) for r in args.runs):
-        games = [g for p in sorted(glob.glob(os.path.join(run, "games", "game_*.jsonl"))) if ".partial." not in p for g in [load(p)] if g]
+        games = read_games(run)
         games = [shuffled(g, rng) for g in games] if args.shuffle else games
         studied[name] = s = study(games)
         reached = [h for passed, h in s.values() if passed]

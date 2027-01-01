@@ -4,6 +4,8 @@ The 25% Merlin had the most wins of four settings on the first 80 deals, without
 (`base_seed: 1`). Setup, the one test and the predictions were fixed at `fd48733`, before the first game. 30,352 Haiku calls and 366 Opus, no model errors, no missing shots, results opened
 once. The observer is Opus, told exactly how each Merlin plays.
 
+> **Later result:** the gain disappears against a [coded observer that has studied this Merlin](../learned-observer-2026-12/).
+
 | Out of 240 | blind | **25%** | Gap (95% interval) |
 |---|---|---|---|
 | **Good wins, informed observer (the test)** | 87 (36%) | **124 (52%)** | **+15 points (+6 to +24)** |
