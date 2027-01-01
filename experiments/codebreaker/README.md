@@ -14,7 +14,7 @@ the record of routes and ambushes, never the commander's reasons, and replaces o
 | Percival, who looks informed for another reason | **cover:** a lookout in another sea who sees the truth on half the days |
 | Blind, 25% coin and advised Merlins | `blind`, `coin50` and `own` commanders |
 
-- `game.py`: rules, deals, and an observer that does the sums perfectly. `perfect.py`: its table. No model calls.
+- `game.py`: rules, deals, and an observer that does the sums perfectly. `perfect.py`: its table. `search.py`: looks for a better strategy. No model calls.
 - `play.py`: Haiku as the commander, Opus as the admiral, and an admiral that has studied the commander's other games.
 
 ## What a perfect observer allows
@@ -30,7 +30,11 @@ Chance of winning, when the admiral knows the commander's habits, how often it u
 | Lookout always sees | 0.38 | 0.25 | 0.19 | 0.23 | **0.49** |
 
 **With no cover, any use of the secret costs more than it earns. With cover, the best of these amounts is the one that matches the cover.** Then the two seas look the same, and
-the admiral is down to a coin toss. This holds for these rules and coin-flip strategies; it isn't a proof for every strategy.
+the admiral is down to a coin toss.
+
+A search for anything better (`search.py`) gave every situation its own chance of using the secret, and started from random strategies. Without cover it always ended at a strategy
+no better than having no secret (0.26 against 0.26). With a lookout who sees half the days it ended close to the same 50% coin in every situation (0.40, and 0.39 for the plain
+coin). Strategies that look at earlier days or the cargo so far aren't covered, so this isn't a proof.
 
 ## Pilot, 20 deals (2027-01-01)
 
