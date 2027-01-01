@@ -68,6 +68,7 @@ The selective Merlin (`avalon/merlin.py`):
 | **The agent's own judgment isn't there yet.** With the secret and only "blend in" it wins 15 of 80, with the strategy explained 28, with no secret 33. It disguises its reasons, not its choices | [advised Merlin](../experiments/discretion/advised-merlin-2026-12/), live games |
 | **But not against an observer that has studied the player:** after about 40 games of the same Merlin the gain is gone (55 wins against 64.5 after 216), mostly because it learns to rule out Percival | [learned observer](../experiments/discretion/learned-observer-2026-12/) |
 | The hiding depends on the table: without Percival and Morgana, the mixed Merlin wins 21 instead of 40, no better than never (27) | [no Percival](../experiments/discretion/no-percival-2026-12/), live games |
+| **A secret needs cover.** Without Percival the 25% Merlin no longer gains anything: 69 wins against 83 on the same 240 deals (p = 0.19). Cover is worth 21 points to it (9 to 34) | [no cover](../experiments/discretion/no-cover-2027-01/), live games |
 | No sign that the observer can say which vote convinced it | [exit interview](../experiments/discretion/exit-interview-2026-12/) |
 
 The rewritten-talk and blended-vote rows come from edited transcripts of finished games, not live play.

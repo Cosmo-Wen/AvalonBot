@@ -51,6 +51,6 @@ This is a harder check on the same games, not a new sample. It rules out one bet
 
 ## What it doesn't show
 
-- It holds at a table with Percival and Morgana. [Without them](../no-percival-2026-12/), the 50% Merlin won no more than one with no secret.
+- It holds only at a table with Percival and Morgana. [Without them](../no-cover-2027-01/), on the same deals, the gain is gone: 69 wins against 83.
 - It doesn't show that 25% is the best setting. 50% wasn't replayed, and the two couldn't be told apart before.
 - "25%" also means 90% once two quests have failed, so this isn't a test of rare use alone.

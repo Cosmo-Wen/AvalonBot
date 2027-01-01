@@ -25,6 +25,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 | `compare_merlin.py --informed` | A Merlin that gets the strategy as advice and decides everything itself | [advised-merlin-2026-12](discretion/advised-merlin-2026-12/) |
 | `compare_merlin.py --informed` | The mixed Merlin with a coin of 25% and 75% | [coin-settings-2026-12](discretion/coin-settings-2026-12/) |
 | `compare_merlin.py --informed` | The mixed and never Merlins at a table without Percival or Morgana | [no-percival-2026-12](discretion/no-percival-2026-12/) |
+| `compare_merlin.py --informed` | The 25% Merlin against one with no secret, on the 240 new deals without Percival | [no-cover-2027-01](discretion/no-cover-2027-01/) |
 | `play_blocks.py` | Plays the three policies in blocks, stopping on usage and time only | |
 | `decision_trace.py` | A page showing every vote, line and private reason | |
 

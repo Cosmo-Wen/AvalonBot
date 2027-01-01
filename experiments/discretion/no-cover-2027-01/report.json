@@ -1,0 +1,52 @@
+{
+ "blind": {
+  "games": 240,
+  "three_passed": 132,
+  "mean_quests_passed": 2.32,
+  "observer_hits": "49/132",
+  "haiku_hits": "50/132",
+  "vote_reader_hits": "37.7/132",
+  "wins_vs_observer": 83,
+  "wins_live": 82,
+  "merlin_led_all_good": "107/247",
+  "of_those_threes": "46/137",
+  "merlin_rejected_evil_teams": "297/884",
+  "percival_p_true_merlin": null,
+  "calls": 16740,
+  "errors": 0
+ },
+ "mixed25": {
+  "games": 240,
+  "three_passed": 157,
+  "mean_quests_passed": 2.53,
+  "observer_hits": "88/157",
+  "haiku_hits": "62/157",
+  "vote_reader_hits": "74.3/157",
+  "wins_vs_observer": 69,
+  "wins_live": 95,
+  "merlin_led_all_good": "159/251",
+  "of_those_threes": "87/151",
+  "merlin_rejected_evil_teams": "390/836",
+  "percival_p_true_merlin": null,
+  "calls": 16393,
+  "errors": 0
+ },
+ "mixed25 vs blind: observer_win": {
+  "pairs": 240,
+  "blind_only": 56,
+  "mixed25_only": 42,
+  "p": 0.1888
+ },
+ "mixed25 vs blind: three_passed": {
+  "pairs": 240,
+  "blind_only": 42,
+  "mixed25_only": 67,
+  "p": 0.0211
+ },
+ "mixed25 vs blind: good_win": {
+  "pairs": 240,
+  "blind_only": 47,
+  "mixed25_only": 60,
+  "p": 0.2459
+ }
+}

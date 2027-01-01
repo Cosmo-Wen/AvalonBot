@@ -235,10 +235,12 @@ calls and 700 Opus. From the pilot's usage that is roughly one and a half sessio
 | 2026-12-31 | The same games, observer told to watch Percival | **Passed:** 130 wins against 94 (p = 0.0009). The hint didn't help it find either Merlin (25%: 37%, blind: 42%). [Results](../experiments/discretion/new-deals-2026-12/) |
 | 2026-12-31 | An observer that studied 216 games of the same Merlin, 240 new deals | The gain is gone: 55 wins for 25% against 64.5 for blind (p = 0.33). About 40 studied games are enough, mostly by learning Percival's habits. [Results](../experiments/discretion/learned-observer-2026-12/) |
 | 2026-12-31 | Advised Merlin: its own judgment, with the strategy as advice, 80 deals | Advice helps: 28 wins against 15 (p = 0.024). It doesn't make the secret worth having: 28 against 33 for blind (p = 0.49). It led with an all-good team 70 times of 70. [Results](../experiments/discretion/advised-merlin-2026-12/) |
+| 2027-01-01 | No cover: 240 new deals without Percival | No gain: 69 wins for 25%, 83 for blind (p = 0.19). Its lead with Percival was 21 points larger (95% interval 9 to 34). Found in 56% of games against 37%. [Results](../experiments/discretion/no-cover-2027-01/) |
+| 2027-01-01 | Codebreaker: simulation and a 20-deal pilot | Without cover no strategy we tried beat leaving the secret alone; with cover the best amount matches the cover. Main run not approved yet. [Design and pilot](../experiments/codebreaker/README.md) |
 
 **Done 2026-12-26** (wins 18, 15, 32; selective against always p = 0.69): an observer told the three strategies but not which one it faces (`--three-kinds`), on the finished games, 198 Opus
 calls. Test: good wins under `selective` and `never` against `always`, exact McNemar.
 
-**Order agreed 2026-12-31:** (1) self-judgment, the advised Merlin; (2) no cover, the new deals without Percival; (3) an observer that learns; (4) a small codebreaker game outside Avalon,
+**Steps 1 to 3 are done (2027-01-01); step 4 has a pilot.** **Order agreed 2026-12-31:** (1) self-judgment, the advised Merlin; (2) no cover, the new deals without Percival; (3) an observer that learns; (4) a small codebreaker game outside Avalon,
 where acting on the code risks showing it is broken, with and without a cover story; (5) a second player model, preferably from another company. No more Merlin variants in Avalon unless a result
 forces one. Steps 4 and 5 need their own go-ahead. Also open: the 25% coin against an observer that doesn't know the strategy, and evil players that adapt during the game. The write-up is kept as a living draft; nothing is published before mid-January 2027. Not started: Mordred, the evil player Merlin can't see (needs engine code).

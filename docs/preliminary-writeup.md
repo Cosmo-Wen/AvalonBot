@@ -1,6 +1,6 @@
 # Can an AI use a secret without giving it away?
 
-*Preliminary write-up, December 31, 2026. A working draft, written with AI help, to be rewritten by hand before it is published.*
+*Preliminary write-up, January 1, 2027. A working draft, written with AI help, to be rewritten by hand before it is published.*
 
 ## The short version
 
@@ -19,7 +19,7 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
 - **A little of the secret beat none.** On 240 new deals, the 25% version won 124 games and a Merlin with no secret won 87, against an observer that knew how each one worked.
 - **Being studied undid the gain.** A simple program that had learned from about 40 of the same Merlin's games erased it.
 - **The model couldn't do it alone.** That strategy was a coin in our code. Explained to the model as advice, it won 28 of 80: better than "blend in" (15), no better than having no secret (33).
-- **It also leaned on the players around it.** Without Percival and Morgana at the table, the 50% version's 40 wins fell to 21, no better than never using the secret (27).
+- **A secret needs cover.** Without Percival, a good player who also looks well informed, the 25% version's gain disappeared: 69 wins of 240, against 83 with no secret.
 
 ## Two different secrets
 
@@ -145,7 +145,18 @@ Merlin seems to need the cover. It was found in 63% of games instead of 44%, tho
 got through the quests less often, so Percival was helping as well as hiding. At this table the secret still helped on the quests, but we saw no sign that
 it was worth having overall: 21 wins against 27 without it (13 deals to 19, p = 0.38).
 
-We can't say how much of the rise is the secret leaking. With no Percival to suspect, any Merlin is easier to guess, even one with no secret.
+**Then we ran the stronger test:** the 25% Merlin and the blind one, on the 240 new deals, without Percival. One test, fixed in advance.
+
+| Out of 240, observer knows how Merlin plays | 25%, with Percival | Blind, with | 25%, without | Blind, without |
+|---|---|---|---|---|
+| Good passes three quests | 205 | 161 | 157 | 132 |
+| Observer finds Merlin | 40% | 46% | **56%** | 37% |
+| Good wins | **124** | 87 | **69** | 83 |
+
+The gain is gone: 69 wins against 83 (p = 0.19). Cover was worth 21 points to the secret (95% interval 9 to 34). The secret still got good through more quests, but now it also gave Merlin away. With Percival
+at the table, being right too often could be Percival. Without, it could only be Merlin.
+
+Percival did two jobs, though. He also helped good win quests, so not all of the 21 points is hiding.
 
 ## What gave Merlin away
 
@@ -169,8 +180,9 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
 
 1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
-2. **Does the gain survive a table without Percival?** The 50% Merlin's didn't seem to, on 80 deals.
+2. **Is it true outside Avalon that a secret is worth only as much as its cover can explain?** We have built [a small convoy game](../experiments/codebreaker/README.md) to find out. In simulation it is;
+   the real run hasn't been played.
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [advised Merlin](../experiments/discretion/advised-merlin-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [advised Merlin](../experiments/discretion/advised-merlin-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [no cover](../experiments/discretion/no-cover-2027-01/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
 Closest earlier work: [related work](related-work.md).

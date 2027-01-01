@@ -5,6 +5,8 @@ Here a Servant takes Percival's seat and a Minion takes Morgana's; every other s
 both tests were fixed at `dfe4468`, before the first game. 80 deals per Merlin, 10,804 Haiku calls and 95 Opus, no model errors, no missing shots.
 The games with Percival are from [the mixed Merlin](../mixed-merlin-2026-12/) and [the main comparison](../merlin-policies-2026-12/), same deals.
 
+> **Later result:** [240 deals with the 25% Merlin](../no-cover-2027-01/) agree: no gain without Percival, and clearly less than with.
+
 | Out of 80 | mixed, no Percival | mixed, with Percival | never, no Percival | never, with Percival |
 |---|---|---|---|---|
 | Good passes 3 quests | 56 | 71 | 39 | 45 |
