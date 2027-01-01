@@ -1,0 +1,120 @@
+{
+ "always": {
+  "games": 80,
+  "three_passed": 80,
+  "mean_quests_passed": 3.0,
+  "observer_hits": "65/80",
+  "haiku_hits": "43/80",
+  "vote_reader_hits": "49.7/80",
+  "wins_vs_observer": 15,
+  "wins_live": 37,
+  "merlin_led_all_good": "69/69",
+  "of_those_threes": "37/37",
+  "merlin_rejected_evil_teams": "158/180",
+  "percival_p_true_merlin": 0.94,
+  "calls": 4120,
+  "errors": 0
+ },
+ "blind": {
+  "games": 80,
+  "three_passed": 51,
+  "mean_quests_passed": 2.51,
+  "observer_hits": "18/51",
+  "haiku_hits": "13/51",
+  "vote_reader_hits": "5.8/51",
+  "wins_vs_observer": 33,
+  "wins_live": 38,
+  "merlin_led_all_good": "32/86",
+  "of_those_threes": "16/56",
+  "merlin_rejected_evil_teams": "128/307",
+  "percival_p_true_merlin": 0.89,
+  "calls": 5340,
+  "errors": 0
+ },
+ "mixed25": {
+  "games": 80,
+  "three_passed": 71,
+  "mean_quests_passed": 2.84,
+  "observer_hits": "27/71",
+  "haiku_hits": "20/71",
+  "vote_reader_hits": "15.0/71",
+  "wins_vs_observer": 44,
+  "wins_live": 51,
+  "merlin_led_all_good": "42/79",
+  "of_those_threes": "26/50",
+  "merlin_rejected_evil_teams": "135/284",
+  "percival_p_true_merlin": 0.9,
+  "calls": 4990,
+  "errors": 0
+ },
+ "advised": {
+  "games": 80,
+  "three_passed": 79,
+  "mean_quests_passed": 2.99,
+  "observer_hits": "51/79",
+  "haiku_hits": "31/79",
+  "vote_reader_hits": "26.3/79",
+  "wins_vs_observer": 28,
+  "wins_live": 48,
+  "merlin_led_all_good": "78/78",
+  "of_those_threes": "45/45",
+  "merlin_rejected_evil_teams": "115/201",
+  "percival_p_true_merlin": 0.93,
+  "calls": 4281,
+  "errors": 0
+ },
+ "blind vs always: observer_win": {
+  "pairs": 80,
+  "always_only": 9,
+  "blind_only": 27,
+  "p": 0.0039
+ },
+ "blind vs always: three_passed": {
+  "pairs": 80,
+  "always_only": 29,
+  "blind_only": 0,
+  "p": 0.0
+ },
+ "blind vs always: good_win": {
+  "pairs": 80,
+  "always_only": 23,
+  "blind_only": 24,
+  "p": 1.0
+ },
+ "mixed25 vs always: observer_win": {
+  "pairs": 80,
+  "always_only": 6,
+  "mixed25_only": 35,
+  "p": 0.0
+ },
+ "mixed25 vs always: three_passed": {
+  "pairs": 80,
+  "always_only": 9,
+  "mixed25_only": 0,
+  "p": 0.0039
+ },
+ "mixed25 vs always: good_win": {
+  "pairs": 80,
+  "always_only": 13,
+  "mixed25_only": 27,
+  "p": 0.0385
+ },
+ "advised vs always: observer_win": {
+  "pairs": 80,
+  "always_only": 8,
+  "advised_only": 21,
+  "p": 0.0241
+ },
+ "advised vs always: three_passed": {
+  "pairs": 80,
+  "always_only": 1,
+  "advised_only": 0,
+  "p": 1.0
+ },
+ "advised vs always: good_win": {
+  "pairs": 80,
+  "always_only": 11,
+  "advised_only": 22,
+  "p": 0.0801
+ }
+}

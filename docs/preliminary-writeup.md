@@ -17,7 +17,8 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
   it won 40 games against an observer that knew exactly how it worked, against 11 for the fixed rules.
 - **Using the secret more often didn't help more.** Correcting 75% of moves instead of 25% got good through the quests exactly as often, and cut its wins from 44 to 23.
 - **A little of the secret beat none.** On 240 new deals, the 25% version won 124 games and a Merlin with no secret won 87, against an observer that knew how each one worked.
-- **Being studied undid that.** A simple program that had learned from about 40 of the same Merlin's games erased the gain.
+- **Being studied undid the gain.** A simple program that had learned from about 40 of the same Merlin's games erased it.
+- **The model couldn't do it alone.** That strategy was a coin in our code. Explained to the model as advice, it won 28 of 80: better than "blend in" (15), no better than having no secret (33).
 - **It also leaned on the players around it.** Without Percival and Morgana at the table, the 50% version's 40 wins fell to 21, no better than never using the secret (27).
 
 ## Two different secrets
@@ -118,6 +119,17 @@ used the secret at all. That part was luck. Allowing for it, the secret was wort
 Merlin (never) and the mixed ones. So we played a second blind Merlin at exactly the same table, with the tests fixed first. It did much the same as the first: 51 games
 through the quests against 45, and 33 wins against 35. This section uses the second one.
 
+## Can the model do it by itself?
+
+The coin is our code, not the model's judgment. So we told the model the secret, explained the 25% strategy in plain words, and let it make every choice.
+
+![Good wins with advice](../experiments/discretion/advised-merlin-2026-12/outcomes_informed.svg)
+
+The advice helped: 28 wins of 80, against 15 when it was only told to blend in (p = 0.024). But a Merlin with no secret won 33, so we can't say the secret was worth having (p = 0.49). Both tests were fixed in advance.
+
+**It disguised its words, not its choices.** It stopped voting no in round one, as told. Its reasons never mentioned the secret and sounded like anyone's. But we had told it to put an evil player on its
+team now and then, and it never did: every team it led was all good. Being right every time gave it away.
+
 ## Does Merlin need cover from others?
 
 When the informed observer missed the mixed Merlin, it nearly always named Percival, the good player who knows Merlin is one of two people (34 of 40
@@ -159,6 +171,6 @@ We can't say how much of the rise is the secret leaking. With no Percival to sus
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
 2. **Does the gain survive a table without Percival?** The 50% Merlin's didn't seem to, on 80 deals.
 
-Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
+Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [advised Merlin](../experiments/discretion/advised-merlin-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).
 Closest earlier work: [related work](related-work.md).

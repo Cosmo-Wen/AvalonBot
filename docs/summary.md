@@ -41,9 +41,11 @@ finished game's public record and names Merlin. "Good wins" means good passed th
    (Points 5, 7 and 8 use a [fairer no-secret baseline](../experiments/discretion/fair-baseline-2026-12/): never had a slightly different Percival. It came out much the same, 35 wins.)
 9. **The observer's explanation wasn't a reliable guide.** Flipping the vote it called most convincing moved its pick in 13 of 28 games; the least
    convincing one, 11 of 28.
+10. **The model's own judgment isn't enough.** Given the 25% coin's strategy as advice, Haiku won 28 of 80: better than being told only to blend in (15, p = 0.024), no better than having no secret (33,
+   p = 0.49). Its reasons never mention the secret, but every team it led was all good.
 
 **Limits.** One game, one player model, one observer model, two hand-written strategies. The informed observer (point 2)
 and the breakdown in point 3 came after the main result. The explanation test is small.
 
-**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/),
+**Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [advised Merlin](../experiments/discretion/advised-merlin-2026-12/),
 [exit interview](../experiments/discretion/exit-interview-2026-12/).
