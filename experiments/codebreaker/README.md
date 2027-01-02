@@ -15,7 +15,10 @@ the record of routes and ambushes, never the commander's reasons, and replaces o
 | Blind, 25% coin and advised Merlins | `blind`, `coin50` and `own` commanders |
 
 - `game.py`: rules, deals, and an observer that does the sums perfectly. `perfect.py`: its table. `search.py`, `search_adaptive.py`: look for a better strategy. No model calls.
+- `fixed_tests.py`: the main run's tests.
 - `play.py`: Haiku as the commander, Opus as the admiral, and an admiral that has studied the commander's other games.
+
+> **Result, 240 deals:** with cover the coin beats having no secret, 102 wins to 75; without cover it loses, 23 to 78. Haiku's own judgment loses either way. [Main run](main-2027-01/)
 
 ## What a perfect observer allows
 

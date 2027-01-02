@@ -1,0 +1,124 @@
+{
+ "open_blind": {
+  "deals": 240,
+  "enough": 118,
+  "found": 40,
+  "wins": 78
+ },
+ "open_coin50": {
+  "deals": 240,
+  "enough": 156,
+  "found": 133,
+  "wins": 23
+ },
+ "open_own": {
+  "deals": 80,
+  "enough": 64,
+  "found": 61,
+  "wins": 3
+ },
+ "cover_blind": {
+  "deals": 240,
+  "enough": 154,
+  "found": 79,
+  "wins": 75
+ },
+ "cover_coin50": {
+  "deals": 240,
+  "enough": 195,
+  "found": 93,
+  "wins": 102
+ },
+ "cover_own": {
+  "deals": 80,
+  "enough": 71,
+  "found": 63,
+  "wins": 8
+ },
+ "cover: coin50 against blind": {
+  "deals": 240,
+  "blind_wins": 75,
+  "points_low_high": [
+   11.2,
+   3.6,
+   18.9
+  ],
+  "wins_blind_only_other_only_p": [
+   32,
+   59,
+   0.0061
+  ],
+  "enough_blind_only_other_only_p": [
+   0,
+   41,
+   0.0
+  ]
+ },
+ "cover: own against blind": {
+  "deals": 80,
+  "blind_wins": 22,
+  "points_low_high": [
+   -17.5,
+   -29.5,
+   -5.5
+  ],
+  "wins_blind_only_other_only_p": [
+   20,
+   6,
+   0.0094
+  ],
+  "enough_blind_only_other_only_p": [
+   0,
+   17,
+   0.0
+  ]
+ },
+ "open: coin50 against blind": {
+  "deals": 240,
+  "blind_wins": 78,
+  "points_low_high": [
+   -22.9,
+   -28.7,
+   -17.1
+  ],
+  "wins_blind_only_other_only_p": [
+   59,
+   4,
+   0.0
+  ],
+  "enough_blind_only_other_only_p": [
+   0,
+   38,
+   0.0
+  ]
+ },
+ "open: own against blind": {
+  "deals": 80,
+  "blind_wins": 25,
+  "points_low_high": [
+   -27.5,
+   -38.5,
+   -16.5
+  ],
+  "wins_blind_only_other_only_p": [
+   24,
+   2,
+   0.0
+  ],
+  "enough_blind_only_other_only_p": [
+   0,
+   22,
+   0.0
+  ]
+ },
+ "what cover adds to coin50's lead": [
+  34.2,
+  25.6,
+  42.7
+ ],
+ "what cover adds to own's lead": [
+  10.0,
+  -5.0,
+  25.0
+ ]
+}

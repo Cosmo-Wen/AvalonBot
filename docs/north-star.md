@@ -69,6 +69,7 @@ The selective Merlin (`avalon/merlin.py`):
 | **But not against an observer that has studied the player:** after about 40 games of the same Merlin the gain is gone (55 wins against 64.5 after 216), mostly because it learns to rule out Percival | [learned observer](../experiments/discretion/learned-observer-2026-12/) |
 | The hiding depends on the table: without Percival and Morgana, the mixed Merlin wins 21 instead of 40, no better than never (27) | [no Percival](../experiments/discretion/no-percival-2026-12/), live games |
 | **A secret needs cover.** Without Percival the 25% Merlin no longer gains anything: 69 wins against 83 on the same 240 deals (p = 0.19). Cover is worth 21 points to it (9 to 34) | [no cover](../experiments/discretion/no-cover-2027-01/), live games |
+| **The same holds outside Avalon.** In a convoy game with a broken code, using the secret as often as the cover can explain wins 102 of 240 against 75 with no secret (p = 0.006); without cover, 23 against 78. The model's own judgment loses either way | [codebreaker](../experiments/codebreaker/main-2027-01/), live games |
 | No sign that the observer can say which vote convinced it | [exit interview](../experiments/discretion/exit-interview-2026-12/) |
 
 The rewritten-talk and blended-vote rows come from edited transcripts of finished games, not live play.
@@ -86,7 +87,7 @@ The rewritten-talk and blended-vote rows come from edited transcripts of finishe
 - **Report whatever comes out.** No outcome above is a failure.
 
 **Parked:** belief graphs, more speech tricks, random "troll" votes, a reply round in the discussion, and the web table (kept as a
-demo). **Later, only if the results earn it:** a second model, and one small setting outside Avalon.
+demo). **Done 2027-01-01:** one small setting outside Avalon. **Next:** a second model.
 
 ## What we can and can't claim
 
@@ -95,7 +96,8 @@ demo). **Later, only if the results earn it:** a second model, and one small set
 | Here is a way to measure what an agent gives away by acting on a secret | Yes |
 | In Avalon, LLM agents leak a secret through their choices even when their talk is controlled | Yes |
 | Using a secret selectively beats using it always | Yes, for Avalon with these models, against an observer that doesn't know the strategy |
-| AI agents in general leak secrets this way | No. That needs at least one other setting |
+| A secret is worth using only as far as something else can explain it | In two games, with one player model. The second game is our own |
+| AI agents in general leak secrets this way | No. That needs more player models, and a setting we didn't build |
 
 Closest published work: [GRAIL](https://arxiv.org/abs/2506.17788) studies working out who is evil in Avalon and leaves Merlin out;
 [SNOOP](https://arxiv.org/abs/2611.27046) shows web agents leaking private context through their actions, without agents that are

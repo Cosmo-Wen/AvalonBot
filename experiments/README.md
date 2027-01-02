@@ -31,7 +31,7 @@ counts, and the shots or votes behind them. Game logs are not in git; they are a
 
 ## `codebreaker/`: the same question outside Avalon
 
-A small convoy game with a broken code to protect, a perfect observer to check against, and a 20-deal pilot: [README](codebreaker/README.md).
+A small convoy game with a broken code to protect, a perfect observer to check against, a 20-deal pilot, and the [main run](codebreaker/main-2027-01/) on 240 deals: [README](codebreaker/README.md).
 
 ## `earlier/`: do belief graphs help good find the spies?
 

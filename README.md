@@ -21,7 +21,8 @@ helped, and how much of it leaked.
   proposals did. These were tests on finished games.
 - **Using the secret selectively works, until the observer knows the rules.** On 80 deals, good beat a warned observer 39 times with a selective
   Merlin and 16 with one that always uses the secret. Told the rules, the observer cut 39 to 11. A Merlin that lets a hidden coin decide
-  when to use the secret still won 40 against an observer that knew exactly that, but only 21 at a table without Percival. A little of the secret beats none only when Percival is there as cover. [One-page summary](docs/summary.md),
+  when to use the secret still won 40 against an observer that knew exactly that, but only 21 at a table without Percival. A little of the secret beats none only when Percival is there as cover, and
+  [a second game](experiments/codebreaker/main-2027-01/) about a broken code shows the same. [One-page summary](docs/summary.md),
   [preliminary write-up](docs/preliminary-writeup.md)
 
 ## Layout

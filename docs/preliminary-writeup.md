@@ -20,6 +20,7 @@ wins anyway. We had language models play 80 deals with three kinds of Merlin, th
 - **Being studied undid the gain.** A simple program that had learned from about 40 of the same Merlin's games erased it.
 - **The model couldn't do it alone.** That strategy was a coin in our code. Explained to the model as advice, it won 28 of 80: better than "blend in" (15), no better than having no secret (33).
 - **A secret needs cover.** Without Percival, a good player who also looks well informed, the 25% version's gain disappeared: 69 wins of 240, against 83 with no secret.
+- **It held in a second game.** We built a small convoy game with a broken enemy code. With cover, using the secret won 102 games against 75; without cover, 23 against 78.
 
 ## Two different secrets
 
@@ -158,6 +159,26 @@ at the table, being right too often could be Percival. Without, it could only be
 
 Percival did two jobs, though. He also helped good win quests, so not all of the 21 points is hiding.
 
+## Is it only Avalon?
+
+We built a second game to find out. A commander sends convoys through three seas for eight days, and its side has broken the enemy's code for one of them. Dodging every ambush there brings in more cargo. But at the
+end an enemy admiral reads the record and replaces one code. The commander wins if enough cargo arrives and the admiral picks the wrong one.
+
+Cover here is a lookout in another sea, who sees the truth on half the days. The admiral knows there is a lookout, but not where. Two tests were fixed in advance.
+
+| Wins, admiral told how the commander works | No secret | Secret used on half the days | The model's own judgment |
+|---|---|---|---|
+| With cover | 75 of 240 | **102 of 240** | 8 of 80 |
+| Without cover | 78 of 240 | **23 of 240** | 3 of 80 |
+
+**With cover the secret paid** (p = 0.006), **and without cover it backfired.** The game is small enough to work out what a perfect observer would do, and the same rule comes out: the best amount of the secret to use
+is about what the cover can explain. Without cover, that is none. We tried other strategies in simulation and found nothing better, though that isn't a proof.
+
+**Left to itself, the model did worse than if it had never known** (8 wins against 22 on the same 80 deals, p = 0.009). It sometimes wrote that it was taking a loss to avoid suspicion. But in the sea
+whose code it had, it made the right choice more than nine times in ten.
+
+The second game is our own, built to show this trade-off clearly, so it supports the Avalon result more than it widens it. The full results are [here](../experiments/codebreaker/main-2027-01/).
+
 ## What gave Merlin away
 
 - **Votes.** A simple program reading only votes and quest results finds the always Merlin about three times in four.
@@ -169,7 +190,7 @@ Percival did two jobs, though. He also helped good win quests, so not all of the
 
 ## What this doesn't show
 
-- It is one game, with one model playing and one observing. Nothing here is about AI agents in general.
+- It is two games, one of them our own, with one model playing and one observing. Nothing here is about AI agents in general.
 - No humans took part, so "a normal game with strangers" is an analogy. These agents rarely troll, which makes an early "no" more telling than it
   would be at a real table.
 - The two observers that know the rules were added after the main result. Each one's wording and test were fixed before its first answer.
@@ -180,8 +201,7 @@ Percival did two jobs, though. He also helped good win quests, so not all of the
 
 1. **How vague can the observer's idea be?** Selective wins when the observer knows only that Merlin may hide, and loses its edge when the exact
    rules are on a list of three. We haven't tested anything in between, such as "some Merlins go along early on purpose".
-2. **Is it true outside Avalon that a secret is worth only as much as its cover can explain?** We have built [a small convoy game](../experiments/codebreaker/README.md) to find out. In simulation it is;
-   the real run hasn't been played.
+2. **Would a different model be more discreet?** Every player here was Claude Haiku.
 
 Data and code: [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [mixed Merlin](../experiments/discretion/mixed-merlin-2026-12/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [advised Merlin](../experiments/discretion/advised-merlin-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [no cover](../experiments/discretion/no-cover-2027-01/), [exit interview](../experiments/discretion/exit-interview-2026-12/),
 [votes and proposals alone](../experiments/discretion/role-reader-2026-12/).

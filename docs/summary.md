@@ -45,7 +45,10 @@ finished game's public record and names Merlin. "Good wins" means good passed th
 10. **The model's own judgment isn't enough.** Given the 25% coin's strategy as advice, Haiku won 28 of 80: better than being told only to blend in (15, p = 0.024), no better than having no secret (33,
    p = 0.49). Its reasons never mention the secret, but every team it led was all good.
 
-**Limits.** One game, one player model, one observer model, two hand-written strategies. The informed observer (point 2)
+11. **A secret is worth what its cover can explain, outside Avalon too.** In [a convoy game](../experiments/codebreaker/main-2027-01/) with a broken enemy code, a commander that used the code on half the days won 102 of 240, against 75
+   without it (p = 0.006), when a lookout elsewhere could explain its luck. With no lookout it won 23 against 78. Left to its own judgment, Haiku won 8 of 80, against 22 without the secret (p = 0.009).
+
+**Limits.** Two games, one of them our own, one player model, one observer model, two hand-written strategies. The informed observer (point 2)
 and the breakdown in point 3 came after the main result. The explanation test is small.
 
 **Data:** [three Merlins](../experiments/discretion/merlin-policies-2026-12/), [no Percival](../experiments/discretion/no-percival-2026-12/), [no cover](../experiments/discretion/no-cover-2027-01/), [coin settings](../experiments/discretion/coin-settings-2026-12/), [last chance](../experiments/discretion/last-chance-2026-12/), [fair baseline](../experiments/discretion/fair-baseline-2026-12/), [new deals](../experiments/discretion/new-deals-2026-12/), [learned observer](../experiments/discretion/learned-observer-2026-12/), [advised Merlin](../experiments/discretion/advised-merlin-2026-12/),
